@@ -1,0 +1,121 @@
+NANDINI TRAVEL - USER ACTION REQUIRED
+=====================================
+
+The application-side improvements below have been implemented:
+- API rate limiting for authentication, booking and contact endpoints
+- Security response headers
+- Automatic SQLite database backups (30 latest copies in data/backups)
+- Admin audit log API
+- Fleet/chauffeur double-booking conflict check
+- Completed-trip revenue and available-fleet dashboard metrics
+- Printable booking invoice/trip confirmation
+- Automatic trip-completion fare summary by email and WhatsApp (when integrations are configured and enabled)
+- CSV booking export
+- SMS, WhatsApp, SMTP and Strapi dispatch code
+
+Items that require you, third-party accounts, or external credentials:
+
+1. ADMIN ACCOUNT
+Create a strong production admin password and add these values to .env:
+ADMIN_EMAIL=
+ADMIN_USERNAME=
+ADMIN_PASSWORD=
+
+2. PUBLIC DOMAIN / APP URL
+APP_URL=https://your-domain.com
+
+3. GOOGLE MAPS
+Create/restrict a Google Maps JavaScript API key.
+VITE_GOOGLE_MAPS_API_KEY=
+
+4. GOOGLE OAUTH
+Create Google OAuth credentials and add approved redirect/domain URLs.
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+5. WHATSAPP BUSINESS CLOUD API
+Create a Meta WhatsApp Business app and add:
+WHATSAPP_PHONE_NUMBER_ID=
+WHATSAPP_ACCESS_TOKEN=
+WHATSAPP_VERIFY_TOKEN=
+WHATSAPP_APP_SECRET=
+
+Configure webhook URL:
+https://your-domain.com/api/webhooks/whatsapp
+
+For messages sent outside the customer-support window, configure and approve the appropriate WhatsApp message template with Meta. Completion messages currently send the trip invoice details as WhatsApp text; they are not a PDF attachment.
+
+6. EMAIL / SMTP
+Provide SMTP or Resend-compatible credentials:
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_USER=
+SMTP_PASSWORD=
+SMTP_FROM=
+
+7. SMS
+Choose one:
+
+Twilio:
+TWILIO_ACCOUNT_SID=
+TWILIO_AUTH_TOKEN=
+TWILIO_FROM_NUMBER=
+
+MSG91:
+SMS_PROVIDER=msg91
+SMS_API_KEY=
+SMS_SENDER_ID=
+SMS_TEMPLATE_ID=
+
+8. STRAPI CMS
+Install/configure Strapi v5 and add:
+STRAPI_API_URL=
+STRAPI_API_TOKEN=
+STRAPI_WEBHOOK_SECRET=
+
+Configure Strapi webhook URL:
+https://your-domain.com/api/strapi/webhook
+
+9. PAYMENT GATEWAY
+Choose provider: Razorpay, Stripe, or UPI.
+Before implementation, confirm:
+- Provider/account in which country
+- Payment method: full advance, partial advance, or pay-at-trip
+- GST invoice requirements
+- Refund and cancellation policy
+- Provider API credentials
+
+10. BUSINESS DETAILS
+Confirm final values:
+- Legal business name
+- GST number
+- Registered address
+- Final support phone number
+- WhatsApp number
+- Support email
+- Cancellation/refund policy
+- Privacy policy
+- Terms and conditions
+
+The completion invoice is currently a detailed fare summary. It deliberately does not claim GST compliance or payment receipt because GST and payment data are not yet implemented.
+
+11. DEPLOYMENT
+Provide hosting details:
+- Hosting platform and account access
+- Production domain
+- SSL/HTTPS confirmation
+- Server disk backup location
+- Desired timezone
+- Node.js process manager: PM2 or hosting platform service
+
+12. TESTING / VERIFICATION
+You must test with real accounts:
+- Admin login/logout
+- Customer registration/login/password reset
+- Booking creation and tracking
+- Vehicle/chauffeur assignment
+- Email, SMS and WhatsApp delivery
+- Google Maps route and place search
+- Strapi push/pull sync
+- Invoice print
+- Mobile browser booking flow

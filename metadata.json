@@ -1,0 +1,6 @@
+{
+  "name": "Nandini Travel",
+  "description": "Premium car rental and chauffeur-driven travel booking platform with customer enquiry tracking and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
