@@ -32,6 +32,7 @@ import {
   getRecentStrapiSyncLogs,
   pushEntityToStrapi,
   runBidirectionalStrapiSync,
+  upsertCmsEntryFromStrapi,
   upsertBookingFromStrapi,
 } from './strapi.ts';
 import {
@@ -1984,6 +1985,9 @@ apiRouter.post('/strapi/webhook', (req, res) => {
         INSERT INTO strapi_sync_logs (direction, entity_type, status, detail)
         VALUES ('webhook_from_strapi', 'bookings', 'synced', ?)
       `).run(`Applied ${event} from Strapi for booking ${entry.bookingId || entry.documentId || ''}`);
+    } else if (['vehicle-category', 'vehicle', 'driver', 'testimonial'].includes(model) && event !== 'entry.delete') {
+      const applied = upsertCmsEntryFromStrapi(model, entry);
+      db.prepare(`INSERT INTO strapi_sync_logs (direction, entity_type, status, detail) VALUES ('webhook_from_strapi', ?, ?, ?)`).run(model, applied ? 'synced' : 'skipped', applied ? `Applied ${event} from Strapi` : 'Entry missing required fields');
     } else if (model === 'website-setting' && entry) {
       db.prepare(`
         UPDATE website_settings

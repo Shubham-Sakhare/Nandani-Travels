@@ -1,0 +1,11 @@
+{
+  "kind": "collectionType", "collectionName": "vehicle_categories",
+  "info": { "singularName": "vehicle-category", "pluralName": "vehicle-categories", "displayName": "Vehicle Category" },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "name": { "type": "string", "required": true, "unique": true },
+    "slug": { "type": "uid", "targetField": "name" },
+    "description": { "type": "text" },
+    "sortOrder": { "type": "integer", "default": 0 }
+  }
+}

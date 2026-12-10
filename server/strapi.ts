@@ -254,6 +254,45 @@ export function upsertBookingFromStrapi(entry: Record<string, any>) {
   return true;
 }
 
+/** Apply CMS-managed catalogue records received from a Strapi webhook. */
+export function upsertCmsEntryFromStrapi(model: string, entry: Record<string, any>): boolean {
+  const value = entry.attributes || entry;
+  const documentId = String(entry.documentId || entry.id || '');
+  if (!documentId) return false;
+
+  if (model === 'vehicle-category' && value.name) {
+    const slug = String(value.slug || value.name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const found = db.prepare('SELECT id FROM vehicle_categories WHERE strapi_document_id = ? OR name = ?').get(documentId, value.name) as { id: number } | undefined;
+    if (found) db.prepare('UPDATE vehicle_categories SET name=?, slug=?, description=?, sort_order=?, strapi_document_id=? WHERE id=?').run(value.name, slug, value.description || '', Number(value.sortOrder) || 0, documentId, found.id);
+    else db.prepare('INSERT INTO vehicle_categories (name, slug, description, sort_order, strapi_document_id) VALUES (?, ?, ?, ?, ?)').run(value.name, slug, value.description || '', Number(value.sortOrder) || 0, documentId);
+    return true;
+  }
+  if (model === 'vehicle' && value.name && value.model) {
+    const category = db.prepare('SELECT id FROM vehicle_categories ORDER BY sort_order, id LIMIT 1').get() as { id: number } | undefined;
+    if (!category) return false;
+    const found = db.prepare('SELECT id FROM vehicles WHERE strapi_document_id = ?').get(documentId) as { id: number } | undefined;
+    const params = [value.name, value.model, Number(value.seatingCapacity) || 4, Number(value.luggageCapacity) || 2, Number(value.ratePerKm) || 0, Number(value.baseFare) || 0, value.imageUrl || '', value.features || '', value.isAvailable === false ? 0 : 1, documentId];
+    if (found) db.prepare('UPDATE vehicles SET name=?, model=?, seating_capacity=?, luggage_capacity=?, rate_per_km=?, base_fare=?, image_url=?, features=?, is_available=?, strapi_document_id=? WHERE id=?').run(...params, found.id);
+    else db.prepare('INSERT INTO vehicles (name, category_id, model, seating_capacity, luggage_capacity, rate_per_km, base_fare, image_url, features, is_available, strapi_document_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)').run(value.name, category.id, ...params.slice(1));
+    return true;
+  }
+  if (model === 'driver' && value.licenseNumber) {
+    const found = db.prepare('SELECT id FROM drivers WHERE strapi_document_id = ? OR license_number = ?').get(documentId, value.licenseNumber) as { id: number } | undefined;
+    const params = [value.fullName || 'Driver', value.phone || '', value.licenseNumber, Number(value.experienceYears) || 0, value.languages || '', value.status || 'Available', documentId];
+    if (found) db.prepare('UPDATE drivers SET full_name=?, phone=?, license_number=?, experience_years=?, languages=?, status=?, strapi_document_id=? WHERE id=?').run(...params, found.id);
+    else db.prepare('INSERT INTO drivers (full_name, phone, license_number, experience_years, languages, status, strapi_document_id) VALUES (?, ?, ?, ?, ?, ?, ?)').run(...params);
+    return true;
+  }
+  if (model === 'testimonial' && value.customerName && value.quote) {
+    const found = db.prepare('SELECT id FROM testimonials WHERE strapi_document_id = ?').get(documentId) as { id: number } | undefined;
+    const params = [value.customerName, value.roleOrCompany || '', value.tripRoute || '', Number(value.rating) || 5, value.quote, value.isPublished === false ? 0 : 1, documentId];
+    if (found) db.prepare('UPDATE testimonials SET customer_name=?, role_or_company=?, trip_route=?, rating=?, quote=?, is_published=?, strapi_document_id=? WHERE id=?').run(...params, found.id);
+    else db.prepare('INSERT INTO testimonials (customer_name, role_or_company, trip_route, rating, quote, is_published, strapi_document_id) VALUES (?, ?, ?, ?, ?, ?, ?)').run(...params);
+    return true;
+  }
+  return false;
+}
+
 /**
  * Full Bidirectional Sync:
  * 1) Pull latest Bookings & Website Settings from Strapi -> Local SQLite

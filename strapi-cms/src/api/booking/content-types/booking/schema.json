@@ -1,0 +1,25 @@
+{
+  "kind": "collectionType",
+  "collectionName": "bookings",
+  "info": { "singularName": "booking", "pluralName": "bookings", "displayName": "Booking" },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "bookingId": { "type": "string", "required": true, "unique": true },
+    "customerName": { "type": "string", "required": true },
+    "customerEmail": { "type": "email", "required": true },
+    "customerPhone": { "type": "string", "required": true },
+    "pickupLocation": { "type": "string", "required": true },
+    "destination": { "type": "string", "required": true },
+    "journeyType": { "type": "enumeration", "enum": ["One Way", "Round Trip", "Local", "Outstation"], "required": true },
+    "pickupDate": { "type": "date", "required": true },
+    "pickupTime": { "type": "time", "required": true },
+    "returnDate": { "type": "date" },
+    "passengers": { "type": "integer", "min": 1, "required": true },
+    "vehiclePreference": { "type": "string", "required": true },
+    "estimatedPrice": { "type": "decimal" },
+    "additionalRequirements": { "type": "text" },
+    "bookingStatus": { "type": "enumeration", "enum": ["New Enquiry", "Pending", "Accepted", "Rejected", "Confirmed", "In Progress", "Completed", "Cancelled"], "default": "New Enquiry" },
+    "adminNotes": { "type": "text" },
+    "rejectionReason": { "type": "text" }
+  }
+}

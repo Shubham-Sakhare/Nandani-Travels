@@ -1,0 +1,16 @@
+{
+  "kind": "collectionType", "collectionName": "vehicles",
+  "info": { "singularName": "vehicle", "pluralName": "vehicles", "displayName": "Vehicle" },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "model": { "type": "string", "required": true },
+    "seatingCapacity": { "type": "integer", "required": true },
+    "luggageCapacity": { "type": "integer", "required": true },
+    "ratePerKm": { "type": "decimal" },
+    "baseFare": { "type": "decimal" },
+    "imageUrl": { "type": "string" },
+    "features": { "type": "text" },
+    "isAvailable": { "type": "boolean", "default": true }
+  }
+}

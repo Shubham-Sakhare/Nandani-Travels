@@ -1,0 +1,10 @@
+{
+  "kind": "singleType", "collectionName": "website_settings",
+  "info": { "singularName": "website-setting", "pluralName": "website-settings", "displayName": "Website Settings" },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "brandName": { "type": "string", "default": "NANDINI TRAVEL" }, "heroHeading": { "type": "string" },
+    "heroSubheading": { "type": "string" }, "contactPhone": { "type": "string" },
+    "whatsappNumber": { "type": "string" }, "contactEmail": { "type": "email" }, "businessAddress": { "type": "text" }
+  }
+}

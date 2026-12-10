@@ -1,0 +1,10 @@
+{
+  "kind": "collectionType", "collectionName": "drivers",
+  "info": { "singularName": "driver", "pluralName": "drivers", "displayName": "Driver" },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "fullName": { "type": "string", "required": true }, "phone": { "type": "string", "required": true },
+    "licenseNumber": { "type": "string", "required": true, "unique": true }, "experienceYears": { "type": "integer" },
+    "languages": { "type": "string" }, "status": { "type": "enumeration", "enum": ["Available", "On Trip", "Off Duty"], "default": "Available" }
+  }
+}
