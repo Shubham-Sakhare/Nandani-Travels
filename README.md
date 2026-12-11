@@ -1,6 +1,24 @@
 # Nandini Travel
 
-Nandini Travel is a full-stack chauffeur booking and dispatch platform built with React, Vite, Express, SQLite, and Gmail SMTP.
+Nandini Travel is a full-stack chauffeur booking and dispatch platform built with React, Vite, Express, SQLite, Strapi, and Gmail SMTP.
+
+## Project Structure
+
+```
+frontend/        Complete Vite + React app (customer site + admin dashboards)
+  src/            App source
+  dist/           Production build output (npm run build)
+  .env            VITE_GOOGLE_MAPS_API_KEY (browser key)
+
+backend/         Complete backend
+  server.ts      Express API server (port 3000)
+  api/           Auth, bookings, notifications, Strapi sync
+  data/          SQLite database, vehicle uploads, backups
+  strapi/         Strapi v5 CMS (port 1337)
+  .env            SMTP, WhatsApp, SMS, Google OAuth, Strapi tokens
+
+Root             Orchestrator scripts only (npm run dev:frontend etc.)
+```
 
 ## Features
 
@@ -19,58 +37,53 @@ Nandini Travel is a full-stack chauffeur booking and dispatch platform built wit
 
 ## Local Setup
 
-1. Install dependencies:
+1. Install all dependencies (frontend + backend):
 
    ```bash
-   npm install
+   npm run install:all
    ```
 
-2. Copy the environment template:
+2. Configure environment files (copy from the `.env.example` in each folder):
+
+   - `frontend/.env` — `VITE_GOOGLE_MAPS_API_KEY`
+   - `backend/.env` — SMTP, WhatsApp, SMS, Google OAuth, admin credentials, Strapi tokens
+
+   Never commit real secrets.
+
+3. Start the backend API (port 3000):
 
    ```bash
-   copy .env.example .env
+   npm run dev:backend
    ```
 
-   On Linux/macOS:
+4. In a separate terminal, start the frontend dev server (port 5173):
 
    ```bash
-   cp .env.example .env
+   npm run dev:frontend
    ```
 
-3. Configure the required values in `.env`. Never commit real secrets.
+   The Vite dev server proxies `/api` and `/uploads` to the backend automatically.
 
-4. Start the development server:
+5. (Optional) Start the Strapi CMS (port 1337):
 
    ```bash
-   npm run dev
+   npm run strapi:dev
    ```
 
-5. Open `http://localhost:3000`.
+## Production Build
+
+```bash
+npm run build
+```
+
+This builds the frontend into `frontend/dist`. Run the backend with `NODE_ENV=production` and it will serve the built frontend from `frontend/dist` on port 3000.
 
 ## Scripts
 
-- `npm run dev` - start the Express and Vite development server
-- `npm run build` - create the production client build
-- `npm run lint` - run TypeScript validation
-- `npm run preview` - preview the Vite production build
-
-## Environment
-
-Use `.env.example` as the complete configuration reference. Important values include:
-
-- `ADMIN_EMAIL` - recipient for admin enquiries and completion invoices
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` - Gmail or SMTP credentials
-- `SMTP_FROM` - branded sender address
-- `APP_URL` - public application URL
-- `VITE_GOOGLE_MAPS_API_KEY` - Google Maps and Places API key
-- WhatsApp, SMS, and Strapi provider variables, when enabled
-
-## Git Safety
-
-The following local and sensitive files are intentionally excluded:
-
-- `.env` and runtime environment files
-- `data/` and SQLite database files
-- Uploaded vehicle images
-- Database backups
-- `node_modules`, `dist`, logs, and zip archives
+| Command | Description |
+|---|---|
+| `npm run install:all` | Install frontend and backend dependencies |
+| `npm run dev:frontend` | Vite dev server on port 5173 |
+| `npm run dev:backend` | Express API on port 3000 |
+| `npm run strapi:dev` | Strapi CMS on port 1337 |
+| `npm run build` | Production build of the frontend |
