@@ -332,7 +332,37 @@ export async function dispatchEmail(
   htmlBody?: string,
   attachments?: Array<{ filename: string; content: Buffer; contentType: string }>
 ): Promise<{ status: 'sent' | 'not_configured' | 'failed'; note: string }> {
-  // If RESEND_API_KEY is set, use Resend HTTP API directly (bypasses SMTP port restrictions)
+  // Priority 1: Brevo HTTP API (bypasses all SMTP port restrictions on Render/cloud)
+  const brevoKey = process.env.BREVO_API_KEY;
+  if (brevoKey) {
+    const from = process.env.SMTP_FROM || 'Nandini Travel <noreply@nandinitravel.com>';
+    const fromMatch = from.match(/^(.*?)\s*<(.+?)>$/);
+    const fromName = fromMatch ? fromMatch[1].trim() : 'Nandini Travel';
+    const fromEmail = fromMatch ? fromMatch[2].trim() : from;
+    try {
+      const body: Record<string, unknown> = {
+        sender: { name: fromName, email: fromEmail },
+        to: [{ email: to }],
+        subject,
+        textContent: textBody,
+      };
+      if (htmlBody) body.htmlContent = htmlBody;
+      const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST',
+        headers: { 'api-key': brevoKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) {
+        const err = await res.text();
+        return { status: 'failed', note: `Brevo API error ${res.status}: ${err.slice(0, 200)}` };
+      }
+      return { status: 'sent', note: 'Delivered via Brevo API' };
+    } catch (err: any) {
+      return { status: 'failed', note: err?.message || 'Brevo API request failed' };
+    }
+  }
+
+  // Priority 2: Resend HTTP API
   const resendKey = process.env.RESEND_API_KEY;
   if (resendKey) {
     const from = process.env.SMTP_FROM || 'Nandini Travel <onboarding@resend.dev>';
