@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, ShieldCheck, Phone, Mail } from 'lucide-react';
+import { Menu, X, Phone, Mail } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 
 interface NavbarProps {
@@ -9,7 +9,6 @@ interface NavbarProps {
   onNavigateHome: () => void;
   onOpenCustomerAuth: () => void;
   onOpenCustomerDashboard: () => void;
-  onOpenAdminPortal: () => void;
   onScrollToBooking: () => void;
 }
 
@@ -20,7 +19,6 @@ export function Navbar({
   onNavigateHome,
   onOpenCustomerAuth,
   onOpenCustomerDashboard,
-  onOpenAdminPortal,
   onScrollToBooking,
 }: NavbarProps) {
   const { customer } = useAuth();
@@ -131,15 +129,6 @@ export function Navbar({
             </button>
           )}
 
-          <button
-            type="button"
-            onClick={onOpenAdminPortal}
-            className="inline-flex items-center gap-1 text-xs font-bold text-[#111827] hover:opacity-75 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Admin</span>
-          </button>
-
           {scrolled && (
             <button
               type="button"
@@ -191,7 +180,7 @@ export function Navbar({
               <Phone className="w-3.5 h-3.5 text-[#F59E0B]" />
               <span>{contactPhone}</span>
             </a>
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 gap-2.5">
               <button
                 type="button"
                 onClick={() => {
@@ -202,17 +191,6 @@ export function Navbar({
                 className="py-2.5 px-4 text-xs font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-full transition-colors cursor-pointer"
               >
                 {customer ? 'My Portal' : 'Sign In'}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onOpenAdminPortal();
-                }}
-                className="py-2.5 px-4 text-xs font-bold text-slate-800 border border-slate-200 hover:border-[#F59E0B] rounded-full transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-[#F59E0B]" />
-                <span>Admin Panel</span>
               </button>
             </div>
             <button

@@ -8,7 +8,6 @@ import {
   Calendar,
   ArrowRight,
   CheckCircle2,
-  ShieldCheck,
 } from 'lucide-react';
 import { AuthProvider, useAuth } from './context/AuthContext.tsx';
 import { apiRequest, buildWhatsAppLink } from './lib/api.ts';
@@ -96,9 +95,15 @@ const HOW_IT_WORKS = [
 ];
 
 function NandiniTravelApp() {
-  const { customer } = useAuth();
+  const { customer, adminToken, admin, authLoading } = useAuth();
 
-  const [view, setView] = useState<ActiveView>('home');
+  // URL-based routing — /admin opens admin portal, everything else is home/customer
+  const getInitialView = (): ActiveView => {
+    if (window.location.pathname === '/admin') return 'admin-portal';
+    return 'home';
+  };
+
+  const [view, setView] = useState<ActiveView>(getInitialView);
   const [categories, setCategories] = useState<VehicleCategory[]>([]);
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
@@ -145,6 +150,35 @@ function NandiniTravelApp() {
     loadBootstrap();
   }, [loadBootstrap]);
 
+  // Keep URL in sync with view state
+  useEffect(() => {
+    const path = view === 'admin-portal' ? '/admin' : view === 'customer-dashboard' ? '/dashboard' : '/';
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path);
+    }
+  }, [view]);
+
+  // Handle browser back/forward buttons
+  useEffect(() => {
+    const onPopState = () => {
+      if (window.location.pathname === '/admin') setView('admin-portal');
+      else if (window.location.pathname === '/dashboard') setView(customer ? 'customer-dashboard' : 'home');
+      else setView('home');
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [customer]);
+
+  // Auto-restore views after refresh if token is valid
+  useEffect(() => {
+    if (authLoading) return;
+    if (adminToken && admin && window.location.pathname === '/admin') {
+      setView('admin-portal');
+    } else if (customer && window.location.pathname === '/dashboard') {
+      setView('customer-dashboard');
+    }
+  }, [authLoading, adminToken, admin, customer]);
+
   function openBookingPopup(prefill: BookingModalPrefill = {}) {
     setBookingPrefill(prefill);
     setBookingModalOpen(true);
@@ -165,6 +199,14 @@ function NandiniTravelApp() {
       destination: quickDest.trim(),
       pickupDate: quickDate || today,
     });
+  }
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-[#FFB703] border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
   }
 
   if (view === 'customer-dashboard' && customer) {
@@ -218,7 +260,6 @@ function NandiniTravelApp() {
           setAuthModalOpen(true);
         }}
         onOpenCustomerDashboard={() => setView('customer-dashboard')}
-        onOpenAdminPortal={() => setView('admin-portal')}
         onScrollToBooking={() => openBookingPopup()}
       />
 
@@ -305,14 +346,6 @@ function NandiniTravelApp() {
                   <MessageCircle className="w-3.5 h-3.5 text-[#FFE082]" />
                   <span>WhatsApp Enquiry</span>
                 </a>
-                <button
-                  type="button"
-                  onClick={() => setView('admin-portal')}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-white/80 hover:text-white transition-colors cursor-pointer lg:hidden"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#FFE082]" />
-                  <span>Admin</span>
-                </button>
               </div>
             </motion.div>
 
