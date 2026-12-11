@@ -802,6 +802,98 @@ apiRouter.get('/auth/me', requireCustomerAuth, (req: AuthRequest, res) => {
   res.json({ user: req.user });
 });
 
+// ==========================================
+// OTP EMAIL LOGIN
+// ==========================================
+
+// Step 1 — Send OTP to email
+apiRouter.post('/auth/otp/send', async (req, res) => {
+  const schema = z.object({ email: z.string().trim().email('Valid email required') });
+  const parsed = schema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: 'Enter a valid email address.' });
+
+  const email = parsed.data.email.toLowerCase();
+  const user = db.prepare(`SELECT id, full_name, email FROM users WHERE role = 'customer' AND LOWER(email) = ?`).get(email) as { id: number; full_name: string; email: string } | undefined;
+
+  // Always return success to avoid email enumeration
+  if (!user) {
+    return res.json({ message: 'If an account with that email exists, a login code has been sent.' });
+  }
+
+  const otp = String(Math.floor(100000 + Math.random() * 900000)); // 6-digit OTP
+  const tokenHash = hashToken(otp);
+  const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString(); // 10 min expiry
+
+  // Reuse password_resets table for OTP storage
+  db.prepare(`DELETE FROM password_resets WHERE user_id = ?`).run(user.id);
+  db.prepare(`INSERT INTO password_resets (user_id, token_hash, expires_at) VALUES (?, ?, ?)`).run(user.id, tokenHash, expiresAt);
+
+  const { dispatchEmail } = await import('./notifications.ts');
+  await dispatchEmail(
+    user.email,
+    `Your Nandini Travel Login Code: ${otp}`,
+    `Hello ${user.full_name},\n\nYour one-time login code is: ${otp}\n\nThis code expires in 10 minutes.\n\nIf you did not request this, please ignore this email.\n\nNandini Travel Team`,
+    `<div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;padding:24px;">
+      <h2 style="color:#073B4C;margin-bottom:4px;">Your Login Code</h2>
+      <p style="color:#6B7280;font-size:14px;margin-bottom:24px;">Use this code to sign in to your Nandini Travel account</p>
+      <div style="background:#F4F4F5;border-radius:12px;padding:24px;text-align:center;margin-bottom:24px;">
+        <span style="font-size:36px;font-weight:800;letter-spacing:8px;color:#073B4C;">${otp}</span>
+      </div>
+      <p style="color:#6B7280;font-size:13px;">This code expires in <strong>10 minutes</strong>. If you did not request this, please ignore this email.</p>
+      <hr style="border:none;border-top:1px solid #E5E7EB;margin:20px 0;" />
+      <p style="color:#9CA3AF;font-size:12px;">Nandini Travel &mdash; Premium Chauffeur Service</p>
+    </div>`
+  );
+
+  res.json({ message: 'A 6-digit login code has been sent to your email address. Please check your inbox.' });
+});
+
+// Step 2 — Verify OTP and login
+apiRouter.post('/auth/otp/verify', (req, res) => {
+  const schema = z.object({
+    email: z.string().trim().email(),
+    otp: z.string().trim().length(6, 'Enter the 6-digit code'),
+  });
+  const parsed = schema.safeParse(req.body);
+  if (!parsed.success) return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid input.' });
+
+  const email = parsed.data.email.toLowerCase();
+  const user = db.prepare(`
+    SELECT u.*, cp.address, cp.city FROM users u
+    LEFT JOIN customer_profiles cp ON cp.user_id = u.id
+    WHERE u.role = 'customer' AND LOWER(u.email) = ?
+  `).get(email) as Record<string, any> | undefined;
+
+  if (!user) return res.status(401).json({ error: 'Invalid or expired code. Please request a new one.' });
+
+  const tokenHash = hashToken(parsed.data.otp);
+  const reset = db.prepare(`
+    SELECT id, expires_at FROM password_resets
+    WHERE user_id = ? AND token_hash = ? AND used = 0
+  `).get(user.id, tokenHash) as { id: number; expires_at: string } | undefined;
+
+  if (!reset || new Date(reset.expires_at) < new Date()) {
+    return res.status(401).json({ error: 'Invalid or expired code. Please request a new one.' });
+  }
+
+  db.prepare(`UPDATE password_resets SET used = 1 WHERE id = ?`).run(reset.id);
+
+  if (!user.is_active) {
+    return res.status(403).json({ error: 'This account is suspended. Contact support.' });
+  }
+
+  const token = createSession(user.id, 'customer');
+  res.json({
+    token,
+    user: {
+      id: user.id, fullName: user.full_name, username: user.username,
+      email: user.email, phone: user.phone, role: user.role,
+      authProvider: user.auth_provider, isActive: Boolean(user.is_active),
+      createdAt: user.created_at, address: user.address || '', city: user.city || '',
+    },
+  });
+});
+
 apiRouter.patch('/auth/profile', requireCustomerAuth, (req: AuthRequest, res) => {
   const schema = z.object({
     fullName: z.string().trim().min(2).max(120),
