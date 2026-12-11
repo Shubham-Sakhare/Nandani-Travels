@@ -39,8 +39,27 @@ async function startServer() {
   createDatabaseBackup();
   setInterval(createDatabaseBackup, 24 * 60 * 60 * 1000).unref();
 
+  const PORT = Number(process.env.PORT) || 3000;
   const app = express();
-  const PORT = 3000;
+
+  // CORS — when frontend is on a separate domain (e.g. Vercel) set ALLOWED_ORIGINS env var
+  const allowedOrigins = new Set(
+    (process.env.ALLOWED_ORIGINS || '')
+      .split(',')
+      .map((o) => o.trim())
+      .filter(Boolean)
+  );
+  app.use((req, res, next) => {
+    const origin = req.headers.origin || '';
+    if (!origin || allowedOrigins.has(origin) || allowedOrigins.has('*') || process.env.NODE_ENV !== 'production') {
+      if (origin) res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PATCH,DELETE,OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization');
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+    }
+    if (req.method === 'OPTIONS') return res.sendStatus(204);
+    next();
+  });
 
   const rateBuckets = new Map<string, { count: number; resetAt: number }>();
   app.use((req, res, next) => {
