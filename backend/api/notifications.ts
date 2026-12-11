@@ -242,7 +242,7 @@ export function getIntegrationStatus(): IntegrationStatus {
     strapiUrl: getStrapiBaseUrl(),
     googleOAuthConfigured: Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET),
     whatsappConfigured: Boolean(process.env.WHATSAPP_PHONE_NUMBER_ID && process.env.WHATSAPP_ACCESS_TOKEN),
-    smtpConfigured: Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASSWORD),
+    smtpConfigured: Boolean(process.env.RESEND_API_KEY) || Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASSWORD),
     smsConfigured: Boolean(
       process.env.SMS_API_KEY ||
       (process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN && process.env.TWILIO_FROM_NUMBER)
@@ -332,13 +332,42 @@ export async function dispatchEmail(
   htmlBody?: string,
   attachments?: Array<{ filename: string; content: Buffer; contentType: string }>
 ): Promise<{ status: 'sent' | 'not_configured' | 'failed'; note: string }> {
+  // If RESEND_API_KEY is set, use Resend HTTP API directly (bypasses SMTP port restrictions)
+  const resendKey = process.env.RESEND_API_KEY;
+  if (resendKey) {
+    const from = process.env.SMTP_FROM || 'Nandini Travel <onboarding@resend.dev>';
+    try {
+      const body: Record<string, unknown> = { from, to, subject, text: textBody };
+      if (htmlBody) body.html = htmlBody;
+      if (attachments?.length) {
+        body.attachments = attachments.map((a) => ({
+          filename: a.filename,
+          content: a.content.toString('base64'),
+        }));
+      }
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${resendKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) {
+        const err = await res.text();
+        return { status: 'failed', note: `Resend API error ${res.status}: ${err.slice(0, 200)}` };
+      }
+      return { status: 'sent', note: 'Delivered via Resend API' };
+    } catch (err: any) {
+      return { status: 'failed', note: err?.message || 'Resend API request failed' };
+    }
+  }
+
+  // Fallback: SMTP via nodemailer
   const host = process.env.SMTP_HOST;
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASSWORD;
   if (!host || !user || !pass) {
     return {
       status: 'not_configured',
-      note: 'SMTP credentials not configured (set SMTP_HOST, SMTP_USER, SMTP_PASSWORD in environment).',
+      note: 'Email not configured. Set RESEND_API_KEY (recommended) or SMTP_HOST/SMTP_USER/SMTP_PASSWORD.',
     };
   }
 
