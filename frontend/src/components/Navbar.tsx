@@ -177,22 +177,15 @@ export function Navbar({
             )}
           </div>
 
-          {/* ── Mobile hamburger — ONLY mobile, never desktop ── */}
-          <button type="button" onClick={() => setMobileOpen((p) => !p)}
-            className="lg:hidden ml-auto mr-3 w-10 h-10 rounded-full cursor-pointer transition-all hover:scale-105 active:scale-95 btn-amber-pill flex items-center justify-center"
-            style={{ color: '#111827', display: isDesktop ? 'none' : 'flex' }}
-            aria-label="Toggle menu" aria-expanded={mobileOpen}>
-            <AnimatePresence mode="wait" initial={false}>
-              {mobileOpen
-                ? <motion.span key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}>
-                    <X className="w-5 h-5" />
-                  </motion.span>
-                : <motion.span key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.15 }}>
-                    <Menu className="w-5 h-5" />
-                  </motion.span>
-              }
-            </AnimatePresence>
-          </button>
+          {/* ── Mobile hamburger — only show when menu is CLOSED ── */}
+          {!mobileOpen && (
+            <button type="button" onClick={() => setMobileOpen(true)}
+              className="lg:hidden ml-auto mr-3 w-10 h-10 rounded-full cursor-pointer transition-all hover:scale-105 active:scale-95 btn-amber-pill flex items-center justify-center"
+              style={{ color: '#111827', display: isDesktop ? 'none' : 'flex' }}
+              aria-label="Open menu">
+              <Menu className="w-5 h-5" />
+            </button>
+          )}
         </div>
       </div>
 
@@ -212,13 +205,20 @@ export function Navbar({
               border: '1px solid rgba(255,255,255,0.6)',
             }}
           >
-            {/* Logo row */}
+            {/* Logo row + close button */}
             <div className="flex items-center gap-3 px-5 py-4 border-b border-slate-100">
               <NTLogo size={34} />
-              <div>
+              <div className="flex-1">
                 <p className="font-black text-[#0D2347] text-sm leading-tight">{brandName}</p>
                 <p className="text-[9px] text-[#F59E0B] font-bold uppercase tracking-widest mt-0.5">Premium Chauffeur</p>
               </div>
+              {/* X close button — top right of menu panel */}
+              <button type="button" onClick={() => setMobileOpen(false)}
+                className="w-9 h-9 rounded-full btn-amber-pill flex items-center justify-center cursor-pointer transition-all hover:scale-105 active:scale-95 shrink-0"
+                style={{ color: '#111827' }}
+                aria-label="Close menu">
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
             {/* Nav links */}
