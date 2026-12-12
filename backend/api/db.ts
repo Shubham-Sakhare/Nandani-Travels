@@ -287,11 +287,13 @@ export function initializeDatabase() {
   // Migrate old placeholder phone/WhatsApp defaults to 9096337434 if not customized by admin
   db.prepare(`
     UPDATE website_settings
-    SET contact_phone = CASE WHEN contact_phone = '+91 98204 51100' THEN '+91 90963 37434' ELSE contact_phone END,
-        whatsapp_number = CASE WHEN whatsapp_number = '919820451100' THEN '919096337434' ELSE whatsapp_number END,
-        admin_notification_phone = CASE WHEN admin_notification_phone = '+91 98204 51100' THEN '+91 90963 37434' ELSE admin_notification_phone END,
+    SET contact_phone = CASE WHEN contact_phone IN ('+91 98204 51100', '+91 90963 37434') THEN '+91 77218 05987' ELSE contact_phone END,
+        whatsapp_number = CASE WHEN whatsapp_number IN ('919820451100', '919096337434') THEN '917721805987' ELSE whatsapp_number END,
+        admin_notification_phone = CASE WHEN admin_notification_phone IN ('+91 98204 51100', '+91 90963 37434') THEN '+91 77218 05987' ELSE admin_notification_phone END,
+        contact_email = CASE WHEN contact_email IN ('concierge@nandinitravel.com', 'dispatch@nandinitravel.com') THEN 'nandinimh2463@gmail.com' ELSE contact_email END,
+        admin_notification_whatsapp = CASE WHEN admin_notification_whatsapp IN ('919820451100', '919096337434') THEN '917721805987' ELSE admin_notification_whatsapp END,
         updated_at = datetime('now')
-    WHERE id = 1 AND (whatsapp_number = '919820451100' OR contact_phone = '+91 98204 51100')
+    WHERE id = 1
   `).run();
 }
 
@@ -311,15 +313,15 @@ function seedInitialCatalog() {
         'Book your perfect ride with Nandini Travel.',
         'Chauffeur-Driven Precision Across Every Mile',
         'Nandini Travel delivers punctual, private ground transportation for airport transfers, executive schedules, outstation itineraries, and family journeys. Every reservation is personally reviewed by our dispatch desk to pair you with a vetted chauffeur and immaculate vehicle.',
-        '+91 90963 37434',
-        '919096337434',
-        'concierge@nandinitravel.com',
+        '+91 77218 05987',
+        '917721805987',
+        'nandinimh2463@gmail.com',
         'Suite 402, Meridian Business Plaza, Bandra Kurla Complex, Mumbai 400051',
         '24/7 Dispatch & Concierge Desk',
         1, 1, 1,
-        '919096337434',
-        'dispatch@nandinitravel.com',
-        '+91 90963 37434'
+        '917721805987',
+        'nandinimh2463@gmail.com',
+        '+91 77218 05987'
       )
     `).run();
   }
