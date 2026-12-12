@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import { CheckCircle2, AlertCircle, XCircle, MessageCircle, ExternalLink } from 'lucide-react';
 import type { IntegrationStatus, NotificationLog, WebsiteSettings } from '../../types/index.ts';
 import { apiRequest, buildWhatsAppLink } from '../../lib/api.ts';
@@ -138,7 +138,7 @@ export function AdminSettingsTab({
       {/* Admin booking alert destination preview */}
       <div className="bg-[#09090B] text-white border border-[#242429] rounded-lg p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C6A15B]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F59E0B]">
             New Booking Alert Destinations
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-1 pt-1">
@@ -157,7 +157,7 @@ export function AdminSettingsTab({
           href={whatsappTestUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#09090B] bg-[#C6A15B] hover:bg-[#D5B26E] rounded-md transition-colors whitespace-nowrap shrink-0"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold btn-amber-pill rounded-xl transition-colors whitespace-nowrap shrink-0"
         >
           <MessageCircle className="w-4 h-4" />
           <span>Open WhatsApp Destination</span>
@@ -166,7 +166,7 @@ export function AdminSettingsTab({
       </div>
 
       {/* Main Website & Notification Settings Form */}
-      <form onSubmit={handleSave} className="bg-white border border-[#E6E2D8] rounded-lg p-6 sm:p-8 space-y-6">
+      <form onSubmit={handleSave} className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 space-y-6">
         <div>
           <h2 className="font-serif-display text-2xl font-semibold text-[#111113]">
             Homepage Content, Contact &amp; Notification Settings
@@ -177,13 +177,13 @@ export function AdminSettingsTab({
         </div>
 
         {error && (
-          <div className="flex items-center gap-2 p-3.5 bg-red-50 border border-red-200 rounded-md text-xs text-red-800">
+          <div className="flex items-center gap-2 p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-800">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
         {message && (
-          <div className="flex items-center gap-2 p-3.5 bg-emerald-50 border border-emerald-200 rounded-md text-xs text-emerald-800">
+          <div className="flex items-center gap-2 p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{message}</span>
           </div>
@@ -197,7 +197,7 @@ export function AdminSettingsTab({
               required
               value={currentForm.brandName}
               onChange={(e) => updateForm('brandName', e.target.value)}
-              className="w-full px-3.5 py-2 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+              className="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
             />
           </div>
           <div>
@@ -207,7 +207,7 @@ export function AdminSettingsTab({
               required
               value={currentForm.operatingHours}
               onChange={(e) => updateForm('operatingHours', e.target.value)}
-              className="w-full px-3.5 py-2 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+              className="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
             />
           </div>
           <div>
@@ -217,7 +217,7 @@ export function AdminSettingsTab({
               required
               value={currentForm.heroHeading}
               onChange={(e) => updateForm('heroHeading', e.target.value)}
-              className="w-full px-3.5 py-2 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+              className="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
             />
           </div>
           <div>
@@ -227,7 +227,7 @@ export function AdminSettingsTab({
               required
               value={currentForm.heroSubheading}
               onChange={(e) => updateForm('heroSubheading', e.target.value)}
-              className="w-full px-3.5 py-2 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+              className="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
             />
           </div>
           <div className="md:col-span-2">
@@ -237,7 +237,7 @@ export function AdminSettingsTab({
               required
               value={currentForm.aboutHeading}
               onChange={(e) => updateForm('aboutHeading', e.target.value)}
-              className="w-full px-3.5 py-2 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+              className="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
             />
           </div>
           <div className="md:col-span-2">
@@ -247,12 +247,12 @@ export function AdminSettingsTab({
               required
               value={currentForm.aboutDescription}
               onChange={(e) => updateForm('aboutDescription', e.target.value)}
-              className="w-full px-3.5 py-2 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+              className="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
             />
           </div>
         </div>
 
-        <div className="pt-4 border-t border-[#EFECE5] grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="pt-4 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold text-neutral-700 mb-1">Public Phone Number</label>
             <input
@@ -260,7 +260,7 @@ export function AdminSettingsTab({
               required
               value={currentForm.contactPhone}
               onChange={(e) => updateForm('contactPhone', e.target.value)}
-              className="w-full px-3.5 py-2 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md tabular-nums focus:outline-none focus:border-[#8A6A2C]"
+              className="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl tabular-nums focus:outline-none focus:border-[#F59E0B]"
             />
           </div>
           <div>
@@ -272,7 +272,7 @@ export function AdminSettingsTab({
               required
               value={currentForm.whatsappNumber}
               onChange={(e) => updateForm('whatsappNumber', e.target.value)}
-              className="w-full px-3.5 py-2 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md tabular-nums focus:outline-none focus:border-[#8A6A2C]"
+              className="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl tabular-nums focus:outline-none focus:border-[#F59E0B]"
             />
             <p className="text-[11px] text-neutral-500 mt-1">
               Used by public website WhatsApp enquiry buttons. Admin booking alerts use the separate destination below.
@@ -285,7 +285,7 @@ export function AdminSettingsTab({
               required
               value={currentForm.contactEmail}
               onChange={(e) => updateForm('contactEmail', e.target.value)}
-              className="w-full px-3.5 py-2 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+              className="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
             />
           </div>
           <div>
@@ -295,12 +295,12 @@ export function AdminSettingsTab({
               required
               value={currentForm.businessAddress}
               onChange={(e) => updateForm('businessAddress', e.target.value)}
-              className="w-full px-3.5 py-2 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+              className="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
             />
           </div>
         </div>
 
-        <div className="pt-4 border-t border-[#EFECE5] space-y-4">
+        <div className="pt-4 border-t border-slate-100 space-y-4">
           <p className="text-xs font-semibold text-neutral-700">
             Automated Notification Channels (Customer Auto-Reply &amp; Admin Alerts)
           </p>
@@ -346,7 +346,7 @@ export function AdminSettingsTab({
                 inputMode="tel"
                 value={currentForm.adminNotificationWhatsApp}
                 onChange={(e) => updateForm('adminNotificationWhatsApp', e.target.value)}
-                className="w-full px-3.5 py-2 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md tabular-nums focus:outline-none focus:border-[#8A6A2C]"
+                className="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl tabular-nums focus:outline-none focus:border-[#F59E0B]"
               />
             </div>
             <div>
@@ -356,7 +356,7 @@ export function AdminSettingsTab({
                 required
                 value={currentForm.adminNotificationEmail}
                 onChange={(e) => updateForm('adminNotificationEmail', e.target.value)}
-                className="w-full px-3.5 py-2 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+                className="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
               />
             </div>
             <div>
@@ -366,7 +366,7 @@ export function AdminSettingsTab({
                 required
                 value={currentForm.adminNotificationPhone}
                 onChange={(e) => updateForm('adminNotificationPhone', e.target.value)}
-                className="w-full px-3.5 py-2 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md tabular-nums focus:outline-none focus:border-[#8A6A2C]"
+                className="w-full px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl tabular-nums focus:outline-none focus:border-[#F59E0B]"
               />
             </div>
           </div>
@@ -375,14 +375,14 @@ export function AdminSettingsTab({
         <button
           type="submit"
           disabled={saving}
-          className="px-6 py-2.5 text-sm font-semibold text-[#09090B] bg-[#C6A15B] hover:bg-[#D5B26E] disabled:opacity-60 rounded-md transition-colors cursor-pointer"
+          className="px-6 py-2.5 text-sm font-semibold btn-amber-pill rounded-xl disabled:opacity-60 rounded-xl transition-colors cursor-pointer"
         >
           {saving ? 'Saving Settings...' : 'Save Website & Notification Settings'}
         </button>
       </form>
 
       {/* External Provider Configuration Status */}
-      <div className="bg-white border border-[#E6E2D8] rounded-lg p-6 space-y-4">
+      <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
         <div>
           <h3 className="font-serif-display text-2xl font-semibold text-[#111113]">
             External Provider Configuration
@@ -418,8 +418,8 @@ export function AdminSettingsTab({
       </div>
 
       {/* Real Notification & Auto-Reply Dispatch Audit Log */}
-      <div className="bg-white border border-[#E6E2D8] rounded-lg overflow-hidden">
-        <div className="px-6 pt-5 pb-4 border-b border-[#EFECE5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+        <div className="px-6 pt-5 pb-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="font-serif-display text-2xl font-semibold text-[#111113]">
               Notification &amp; Auto-Reply Log
@@ -433,7 +433,7 @@ export function AdminSettingsTab({
             value={channelFilter}
             onChange={(e) => setChannelFilter(e.target.value as LogChannelFilter)}
             aria-label="Filter by notification channel"
-            className="px-3 py-1.5 text-xs font-medium bg-[#FAF9F6] border border-[#DDD7CB] rounded-md self-start sm:self-auto"
+            className="px-3 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-xl self-start sm:self-auto"
           >
             <option value="all">All Channels</option>
             <option value="whatsapp">WhatsApp</option>
@@ -443,7 +443,7 @@ export function AdminSettingsTab({
         </div>
 
         {/* Segmented Audience Filter */}
-        <div className="px-6 pt-2 border-b border-[#EFECE5] flex items-center gap-2 overflow-x-auto bg-[#FAF9F6]/60">
+        <div className="px-6 pt-2 border-b border-slate-100 flex items-center gap-2 overflow-x-auto bg-white/60">
           {(
             [
               { id: 'all', label: 'All Events', count: notifications.length },
@@ -458,7 +458,7 @@ export function AdminSettingsTab({
                 type="button"
                 onClick={() => setAudienceFilter(tab.id)}
                 className={`px-3 py-2 text-xs font-semibold border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  active ? 'border-[#C6A15B] text-[#111113]' : 'border-transparent text-neutral-500 hover:text-[#111113]'
+                  active ? 'border-[#F59E0B] text-[#111113]' : 'border-transparent text-neutral-500 hover:text-[#111113]'
                 }`}
               >
                 {tab.label} <span className="font-mono text-[11px] text-neutral-400 ml-1">{tab.count}</span>
@@ -476,7 +476,7 @@ export function AdminSettingsTab({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#FAF9F6] border-b border-[#E6E2D8] text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+              <thead className="bg-white border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
                 <tr>
                   <th className="px-4 py-3">Ref</th>
                   <th className="px-4 py-3">Recipient</th>
@@ -487,7 +487,7 @@ export function AdminSettingsTab({
               </thead>
               <tbody className="divide-y divide-[#EFECE5]">
                 {filteredNotifications.map((n) => (
-                  <tr key={n.id} className="hover:bg-[#FAF9F6]/60">
+                  <tr key={n.id} className="hover:bg-white/60">
                     <td className="px-4 py-3 font-mono font-semibold text-[#111113] whitespace-nowrap tabular-nums">
                       {n.bookingId || '—'}
                     </td>
@@ -505,7 +505,7 @@ export function AdminSettingsTab({
                           n.deliveryStatus === 'sent'
                             ? 'text-emerald-700'
                             : n.deliveryStatus === 'logged'
-                            ? 'text-[#8A6A2C]'
+                            ? 'text-[#D97706]'
                             : n.deliveryStatus === 'failed'
                             ? 'text-red-700'
                             : 'text-neutral-500'

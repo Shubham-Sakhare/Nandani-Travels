@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+﻿import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Loader2, MapPin, Plus, Search, Trash2 } from 'lucide-react';
 import { apiRequest } from '../../lib/api.ts';
 
@@ -103,7 +103,7 @@ export function AdminLocationsTab({ adminToken, onToast }: AdminLocationsTabProp
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-semibold tracking-[0.16em] text-[#8A6A2C] uppercase">Catalog</p>
+        <p className="text-xs font-semibold tracking-[0.16em] text-[#D97706] uppercase">Catalog</p>
         <h2 className="mt-1 text-2xl font-semibold text-[#111113]">Place Directory</h2>
         <p className="mt-1 text-sm text-neutral-600">
           Add countries, states, cities, towns, and villages to customer place suggestions. Customers can still type a place that is not listed.
@@ -111,12 +111,12 @@ export function AdminLocationsTab({ adminToken, onToast }: AdminLocationsTabProp
       </div>
 
       {error && (
-        <div role="alert" className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
           {error}
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="grid gap-4 rounded-lg border border-[#E6E2D8] bg-white p-5 md:grid-cols-2">
+      <form onSubmit={handleSubmit} className="grid gap-4 rounded-lg border border-slate-200 bg-white p-5 md:grid-cols-2">
         <label className="text-sm font-medium text-neutral-700">
           Place name
           <input
@@ -126,7 +126,7 @@ export function AdminLocationsTab({ adminToken, onToast }: AdminLocationsTabProp
             value={name}
             onChange={(event) => setName(event.target.value)}
             placeholder="e.g. Panaji"
-            className="mt-1.5 w-full rounded-md border border-[#DDD7CB] bg-[#FAF9F6] px-3 py-2.5 text-sm text-[#111113] focus:border-[#8A6A2C] focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#111113] focus:border-[#F59E0B] focus:outline-none"
           />
         </label>
         <label className="text-sm font-medium text-neutral-700">
@@ -134,7 +134,7 @@ export function AdminLocationsTab({ adminToken, onToast }: AdminLocationsTabProp
           <select
             value={placeType}
             onChange={(event) => setPlaceType(event.target.value as PlaceType)}
-            className="mt-1.5 w-full rounded-md border border-[#DDD7CB] bg-[#FAF9F6] px-3 py-2.5 text-sm text-[#111113] focus:border-[#8A6A2C] focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#111113] focus:border-[#F59E0B] focus:outline-none"
           >
             {PLACE_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}
           </select>
@@ -148,7 +148,7 @@ export function AdminLocationsTab({ adminToken, onToast }: AdminLocationsTabProp
                 value={stateOrRegion}
                 onChange={(event) => setStateOrRegion(event.target.value)}
                 placeholder="e.g. Goa"
-                className="mt-1.5 w-full rounded-md border border-[#DDD7CB] bg-[#FAF9F6] px-3 py-2.5 text-sm text-[#111113] focus:border-[#8A6A2C] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#111113] focus:border-[#F59E0B] focus:outline-none"
               />
             </label>
             <label className="text-sm font-medium text-neutral-700">
@@ -160,7 +160,7 @@ export function AdminLocationsTab({ adminToken, onToast }: AdminLocationsTabProp
                 value={country}
                 onChange={(event) => setCountry(event.target.value)}
                 placeholder="India"
-                className="mt-1.5 w-full rounded-md border border-[#DDD7CB] bg-[#FAF9F6] px-3 py-2.5 text-sm text-[#111113] focus:border-[#8A6A2C] focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-[#111113] focus:border-[#F59E0B] focus:outline-none"
               />
             </label>
           </>
@@ -169,7 +169,7 @@ export function AdminLocationsTab({ adminToken, onToast }: AdminLocationsTabProp
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-md bg-[#111113] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#111113] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
             Add place
@@ -177,8 +177,8 @@ export function AdminLocationsTab({ adminToken, onToast }: AdminLocationsTabProp
         </div>
       </form>
 
-      <section className="overflow-hidden rounded-lg border border-[#E6E2D8] bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFECE5] p-4">
+      <section className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-4">
           <div>
             <h3 className="font-semibold text-[#111113]">Saved places</h3>
             <p className="text-xs text-neutral-500">{locations.length} active place{locations.length === 1 ? '' : 's'}</p>
@@ -189,7 +189,7 @@ export function AdminLocationsTab({ adminToken, onToast }: AdminLocationsTabProp
               value={filter}
               onChange={(event) => setFilter(event.target.value)}
               placeholder="Search places"
-              className="w-full rounded-md border border-[#DDD7CB] bg-[#FAF9F6] py-2 pl-9 pr-3 text-sm focus:border-[#8A6A2C] focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm focus:border-[#F59E0B] focus:outline-none"
             />
           </label>
         </div>
@@ -207,7 +207,7 @@ export function AdminLocationsTab({ adminToken, onToast }: AdminLocationsTabProp
             {filteredLocations.map((place) => (
               <li key={place.id} className="flex items-center justify-between gap-3 px-4 py-3">
                 <div className="flex min-w-0 items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8A6A2C]" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]" />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-[#111113]">{place.name}</p>
                     <p className="truncate text-xs text-neutral-500">
@@ -222,7 +222,7 @@ export function AdminLocationsTab({ adminToken, onToast }: AdminLocationsTabProp
                   aria-label={`Remove ${place.name}`}
                   disabled={deletingId === place.id}
                   onClick={() => void handleDelete(place)}
-                  className="rounded-md p-2 text-neutral-500 transition-colors hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
+                  className="rounded-xl p-2 text-neutral-500 transition-colors hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
                 >
                   {deletingId === place.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
                 </button>

@@ -583,7 +583,7 @@ export function AdminDashboard({
   );
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#F0F4FF] flex flex-col lg:flex-row">
       {/* Desktop Sticky Sidebar */}
       <aside className="hidden lg:block lg:w-[264px] lg:sticky lg:top-0 lg:h-screen bg-[#0F172A] text-white shrink-0 border-r border-slate-800">
         {sidebarContent}
@@ -699,11 +699,11 @@ export function AdminDashboard({
             <>
               {/* Live Due Pickup Reminder Alert Banner */}
               {dueReminders.length > 0 && (
-                <div className="bg-[#09090B] text-white border border-[#C6A15B] rounded-lg p-4 sm:p-5 space-y-3">
+                <div className="bg-[#09090B] text-white border border-[#F59E0B] rounded-lg p-4 sm:p-5 space-y-3">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
-                      <Bell className="w-4 h-4 text-[#C6A15B] shrink-0" />
-                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#C6A15B]">
+                      <Bell className="w-4 h-4 text-[#F59E0B] shrink-0" />
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F59E0B]">
                         WhatsApp Pickup Reminder Active ({dueReminders.length})
                       </p>
                     </div>
@@ -725,7 +725,7 @@ export function AdminDashboard({
                         >
                           <div className="text-xs space-y-0.5">
                             <p className="text-sm font-semibold text-white">
-                              <span className="font-mono text-[#E5C989] mr-2">{rem.bookingId}</span>
+                              <span className="font-mono text-[#FFC300] mr-2">{rem.bookingId}</span>
                               {rem.customerName} — {rem.pickupLocation} &rarr; {rem.destination}
                             </p>
                             <p className="text-neutral-400 tabular-nums">
@@ -738,7 +738,7 @@ export function AdminDashboard({
                               href={rem.whatsappReminderUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/15 rounded-md whitespace-nowrap"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/15 rounded-xl whitespace-nowrap"
                             >
                               <MessageCircle className="w-3.5 h-3.5" />
                               <span>Open WhatsApp</span>
@@ -746,15 +746,15 @@ export function AdminDashboard({
                             <button
                               type="button"
                               onClick={() => void handleQuickReminderAction(rem.bookingRowId, 'remind_later', stage)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#18181D] border border-[#32323A] hover:border-white rounded-md cursor-pointer whitespace-nowrap"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#18181D] border border-[#32323A] hover:border-white rounded-xl cursor-pointer whitespace-nowrap"
                             >
-                              <Clock className="w-3.5 h-3.5 text-[#C6A15B]" />
+                              <Clock className="w-3.5 h-3.5 text-[#F59E0B]" />
                               <span>Remind Me Later</span>
                             </button>
                             <button
                               type="button"
                               onClick={() => void handleQuickReminderAction(rem.bookingRowId, 'dont_remind', stage)}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-[#09090B] bg-[#C6A15B] hover:bg-[#D5B26E] rounded-md cursor-pointer whitespace-nowrap"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold btn-amber-pill rounded-xl cursor-pointer whitespace-nowrap"
                             >
                               <BellOff className="w-3.5 h-3.5" />
                               <span>Don&apos;t Remind Me</span>
@@ -768,7 +768,7 @@ export function AdminDashboard({
               )}
 
               {/* Clickable KPI Strip */}
-              <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-px bg-slate-200 border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+              <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-px bg-slate-100 border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
                 {[
                   {
                     label: 'Total Enquiries',
@@ -866,8 +866,8 @@ export function AdminDashboard({
               </div>
 
               {/* Quick Status Filter Tabs + Search + CSV Export */}
-              <div className="surface-card rounded-xl overflow-hidden">
-                <div className="px-4 pt-3 border-b border-[#EFECE5] flex items-center gap-1 overflow-x-auto">
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div className="px-4 pt-3 border-b border-slate-100 flex items-center gap-1 overflow-x-auto">
                   {QUICK_STATUS_TABS.map((status) => {
                     const active = statusFilter === status;
                     return (
@@ -877,7 +877,7 @@ export function AdminDashboard({
                         onClick={() => setStatusFilter(status)}
                         className={`px-3 py-2 text-xs font-semibold border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           active
-                            ? 'border-[#C6A15B] text-[#111113]'
+                            ? 'border-[#F59E0B] text-[#0F172A] font-bold'
                             : 'border-transparent text-neutral-500 hover:text-[#111113]'
                         }`}
                       >
@@ -895,7 +895,7 @@ export function AdminDashboard({
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                       placeholder="Search by Booking ID, customer name, or mobile number..."
-                      className="w-full h-10 pl-10 pr-3.5 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md focus:outline-none focus:bg-white focus:border-[#8A6A2C] focus:ring-2 focus:ring-[#C6A15B]/25"
+                      className="w-full h-10 pl-10 pr-3.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B] focus:ring-2 focus:ring-[#F59E0B]/20 shadow-sm"
                     />
                   </div>
                   <input
@@ -903,7 +903,7 @@ export function AdminDashboard({
                     value={dateFilter}
                     onChange={(e) => setDateFilter(e.target.value)}
                     aria-label="Filter by pickup date"
-                    className="h-10 px-3.5 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md tabular-nums focus:outline-none focus:bg-white focus:border-[#8A6A2C] focus:ring-2 focus:ring-[#C6A15B]/25"
+                    className="h-10 px-3.5 text-sm bg-white border border-slate-200 rounded-xl tabular-nums focus:outline-none focus:border-[#F59E0B] focus:ring-2 focus:ring-[#F59E0B]/20 shadow-sm"
                   />
                   {(search || statusFilter !== 'All' || dateFilter) && (
                     <button
@@ -913,7 +913,7 @@ export function AdminDashboard({
                         setStatusFilter('All');
                         setDateFilter('');
                       }}
-                      className="h-10 px-3.5 text-xs font-semibold text-neutral-600 hover:text-[#111113] border border-[#E6E2D8] rounded-md cursor-pointer whitespace-nowrap shrink-0"
+                      className="h-10 px-3.5 text-xs font-semibold text-slate-600 hover:text-slate-900 border border-slate-200 hover:border-slate-400 rounded-xl cursor-pointer whitespace-nowrap shrink-0 bg-white"
                     >
                       Reset Filters
                     </button>
@@ -921,7 +921,7 @@ export function AdminDashboard({
                   <button
                     type="button"
                     onClick={handleExportCsv}
-                    className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 text-xs font-semibold text-[#111113] bg-[#FAF9F6] border border-[#DDD7CB] hover:border-[#111113] rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                    className="inline-flex items-center justify-center gap-1.5 h-10 px-3.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:border-[#F59E0B] hover:text-[#D97706] rounded-xl transition-all cursor-pointer whitespace-nowrap shrink-0 shadow-sm"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Export CSV</span>
@@ -930,9 +930,9 @@ export function AdminDashboard({
               </div>
 
               {/* Bookings Table */}
-              <div className="surface-card rounded-xl overflow-hidden">
+              <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                 {loading && bookings.length === 0 ? (
-                  <div className="divide-y divide-[#EFECE5]">
+                  <div className="divide-y divide-slate-100">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <div key={i} className="px-5 py-4 flex items-center justify-between gap-4 animate-pulse">
                         <div className="space-y-2 flex-1">
@@ -963,7 +963,7 @@ export function AdminDashboard({
                             setStatusFilter('All');
                             setDateFilter('');
                           }}
-                          className="px-4 py-2 text-xs font-semibold text-[#111113] border border-[#DDD7CB] hover:border-[#111113] rounded-md cursor-pointer"
+                          className="px-4 py-2 text-xs font-semibold text-[#111113] border border-slate-200 hover:border-[#111113] rounded-xl cursor-pointer"
                         >
                           Clear Filters
                         </button>
@@ -971,7 +971,7 @@ export function AdminDashboard({
                       <button
                         type="button"
                         onClick={() => setNewBookingOpen(true)}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#09090B] bg-[#C6A15B] hover:bg-[#D5B26E] rounded-md cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold btn-amber-pill rounded-xl cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Log Manual Booking</span>
@@ -981,7 +981,7 @@ export function AdminDashboard({
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                      <thead className="bg-[#FAF9F6] border-b border-[#E6E2D8] text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+                      <thead className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                         <tr>
                           <th className="px-4 py-3.5">Booking ID</th>
                           <th className="px-4 py-3.5">Customer</th>
@@ -991,7 +991,7 @@ export function AdminDashboard({
                           <th className="px-4 py-3.5 text-right">Dispatch Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#EFECE5]">
+                      <tbody className="divide-y divide-slate-100">
                         {bookings.map((b) => {
                           const customerWaUrl = buildWhatsAppLink(
                             b.customerPhone,
@@ -1000,12 +1000,12 @@ export function AdminDashboard({
                           const isBusy = busyBookingId === b.id;
 
                           return (
-                            <tr key={b.id} className="hover:bg-[#FAF9F6]/70 transition-colors">
+                            <tr key={b.id} className="hover:bg-amber-50/30 transition-colors">
                               <td className="px-4 py-3.5 whitespace-nowrap align-top">
                                 <button
                                   type="button"
                                   onClick={() => setInspectingBooking(b)}
-                                  className="font-mono text-xs font-semibold text-[#111113] hover:text-[#8A6A2C] tabular-nums cursor-pointer"
+                                  className="font-mono text-xs font-semibold text-[#111113] hover:text-[#D97706] tabular-nums cursor-pointer"
                                 >
                                   {b.bookingId}
                                 </button>
@@ -1051,7 +1051,7 @@ export function AdminDashboard({
                                   <a
                                     href={`tel:${b.customerPhone.replace(/\s+/g, '')}`}
                                     title={`Call ${b.customerName}`}
-                                    className="inline-flex items-center justify-center w-8 h-8 text-neutral-500 hover:text-[#111113] border border-[#E6E2D8] hover:border-[#111113] rounded-md transition-colors"
+                                    className="inline-flex items-center justify-center w-8 h-8 text-neutral-500 hover:text-[#111113] border border-slate-200 hover:border-[#111113] rounded-xl transition-colors"
                                   >
                                     <Phone className="w-3.5 h-3.5" />
                                   </a>
@@ -1060,7 +1060,7 @@ export function AdminDashboard({
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     title={`WhatsApp ${b.customerName}`}
-                                    className="inline-flex items-center justify-center w-8 h-8 text-emerald-700 hover:bg-emerald-50 border border-emerald-200 rounded-md transition-colors"
+                                    className="inline-flex items-center justify-center w-8 h-8 text-emerald-700 hover:bg-emerald-50 border border-emerald-200 rounded-xl transition-colors"
                                   >
                                     <MessageCircle className="w-3.5 h-3.5" />
                                   </a>
@@ -1072,7 +1072,7 @@ export function AdminDashboard({
                                         disabled={isBusy}
                                         onClick={() => quickDecision(b, 'Accepted')}
                                         title="Accept Booking"
-                                        className="inline-flex items-center gap-1 h-8 px-2.5 text-xs font-semibold text-emerald-800 border border-emerald-200 hover:bg-emerald-50 rounded-md transition-colors cursor-pointer disabled:opacity-50"
+                                        className="inline-flex items-center gap-1 h-8 px-2.5 text-xs font-semibold text-emerald-800 border border-emerald-200 hover:bg-emerald-50 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
                                       >
                                         <CheckCircle2 className="w-3.5 h-3.5" />
                                         <span>Accept</span>
@@ -1082,7 +1082,7 @@ export function AdminDashboard({
                                         disabled={isBusy}
                                         onClick={() => quickDecision(b, 'Rejected')}
                                         title="Reject Enquiry"
-                                        className="inline-flex items-center gap-1 h-8 px-2.5 text-xs font-semibold text-red-700 border border-red-200 hover:bg-red-50 rounded-md transition-colors cursor-pointer disabled:opacity-50"
+                                        className="inline-flex items-center gap-1 h-8 px-2.5 text-xs font-semibold text-red-700 border border-red-200 hover:bg-red-50 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
                                       >
                                         <XCircle className="w-3.5 h-3.5" />
                                         <span>Reject</span>
@@ -1093,9 +1093,9 @@ export function AdminDashboard({
                                   <button
                                     type="button"
                                     onClick={() => setInspectingBooking(b)}
-                                    className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold text-white bg-[#111113] hover:bg-neutral-800 rounded-md transition-colors cursor-pointer"
+                                    className="inline-flex items-center gap-1.5 h-8 px-3 text-xs font-semibold text-white bg-[#0F172A] hover:bg-[#1E293B] rounded-xl transition-colors cursor-pointer"
                                   >
-                                    <SlidersHorizontal className="w-3 h-3 text-[#C6A15B]" />
+                                    <SlidersHorizontal className="w-3 h-3 text-[#F59E0B]" />
                                     <span>Manage</span>
                                   </button>
                                 </div>
@@ -1114,7 +1114,7 @@ export function AdminDashboard({
           {/* CUSTOMERS TAB */}
           {activeTab === 'customers' && (
             <div className="space-y-6">
-              <div className="bg-white border border-[#E6E2D8] rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="bg-white border border-slate-200 rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="relative flex-1 max-w-md">
                   <Search className="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
@@ -1122,7 +1122,7 @@ export function AdminDashboard({
                     value={customerSearch}
                     onChange={(e) => setCustomerSearch(e.target.value)}
                     placeholder="Search customers by name, phone, email, or username..."
-                    className="w-full pl-10 pr-3.5 py-2 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+                    className="w-full pl-10 pr-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
                   />
                 </div>
                 <p className="text-xs text-neutral-500 font-mono tabular-nums">
@@ -1130,7 +1130,7 @@ export function AdminDashboard({
                 </p>
               </div>
 
-              <div className="bg-white border border-[#E6E2D8] rounded-lg overflow-hidden">
+              <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
                 {filteredCustomers.length === 0 ? (
                   <div className="p-12 text-center text-sm text-neutral-500">
                     {customers.length === 0
@@ -1140,7 +1140,7 @@ export function AdminDashboard({
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                      <thead className="bg-[#FAF9F6] border-b border-[#E6E2D8] text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+                      <thead className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                         <tr>
                           <th className="px-5 py-3.5">Customer</th>
                           <th className="px-5 py-3.5">Contact</th>
@@ -1149,9 +1149,9 @@ export function AdminDashboard({
                           <th className="px-5 py-3.5 text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#EFECE5]">
+                      <tbody className="divide-y divide-slate-100">
                         {filteredCustomers.map((c) => (
-                          <tr key={c.id} className="hover:bg-[#FAF9F6]/60">
+                          <tr key={c.id} className="hover:bg-white/60">
                             <td className="px-5 py-3.5">
                               <p className="font-semibold text-[#111113]">{c.fullName}</p>
                               <p className="text-xs font-mono text-neutral-500">@{c.username}</p>
@@ -1173,7 +1173,7 @@ export function AdminDashboard({
                                 <a
                                   href={`tel:${c.phone.replace(/\s+/g, '')}`}
                                   title={`Call ${c.fullName}`}
-                                  className="p-1.5 text-neutral-500 hover:text-[#111113] border border-[#E6E2D8] rounded"
+                                  className="p-1.5 text-neutral-500 hover:text-[#111113] border border-slate-200 rounded"
                                 >
                                   <Phone className="w-3.5 h-3.5" />
                                 </a>
@@ -1192,14 +1192,14 @@ export function AdminDashboard({
                                 <button
                                   type="button"
                                   onClick={() => inspectCustomer(c)}
-                                  className="px-2.5 py-1 text-xs font-semibold text-[#8A6A2C] hover:underline cursor-pointer"
+                                  className="px-2.5 py-1 text-xs font-semibold text-[#D97706] hover:underline cursor-pointer"
                                 >
                                   History
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => toggleCustomerActive(c)}
-                                  className="px-2.5 py-1 text-xs font-medium text-neutral-600 hover:text-[#111113] border border-[#E6E2D8] rounded cursor-pointer"
+                                  className="px-2.5 py-1 text-xs font-medium text-neutral-600 hover:text-[#111113] border border-slate-200 rounded cursor-pointer"
                                 >
                                   {c.isActive ? 'Suspend' : 'Activate'}
                                 </button>
@@ -1214,7 +1214,7 @@ export function AdminDashboard({
               </div>
 
               {selectedCustomer && (
-                <div className="bg-white border border-[#C6A15B] rounded-lg p-6 space-y-4">
+                <div className="bg-white border border-[#F59E0B] rounded-lg p-6 space-y-4">
                   <div className="flex items-center justify-between gap-4">
                     <div>
                       <h3 className="font-serif-display text-2xl font-semibold text-[#111113]">
@@ -1236,14 +1236,14 @@ export function AdminDashboard({
                   {customerBookings.length === 0 ? (
                     <p className="text-sm text-neutral-500">This customer has not submitted any booking enquiries yet.</p>
                   ) : (
-                    <div className="divide-y divide-[#EFECE5] text-sm">
+                    <div className="divide-y divide-slate-100 text-sm">
                       {customerBookings.map((b) => (
                         <div key={b.id} className="py-3 flex flex-wrap items-center justify-between gap-3">
                           <div>
                             <button
                               type="button"
                               onClick={() => setInspectingBooking(b)}
-                              className="font-mono text-xs font-semibold text-[#111113] hover:text-[#8A6A2C] cursor-pointer"
+                              className="font-mono text-xs font-semibold text-[#111113] hover:text-[#D97706] cursor-pointer"
                             >
                               {b.bookingId}
                             </button>
@@ -1281,8 +1281,8 @@ export function AdminDashboard({
           )}
 
           {activeTab === 'drivers' && (
-            <div className="bg-white border border-[#E6E2D8] rounded-lg overflow-hidden">
-              <div className="px-6 py-4 border-b border-[#EFECE5] flex flex-wrap items-center justify-between gap-3">
+            <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+              <div className="px-6 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="font-serif-display text-2xl font-semibold text-[#111113]">
                     Chauffeur Roster ({drivers.length})
@@ -1294,7 +1294,7 @@ export function AdminDashboard({
                 <button
                   type="button"
                   onClick={() => setShowDriverForm((v) => !v)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#09090B] bg-[#C6A15B] hover:bg-[#D5B26E] rounded-md cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold btn-amber-pill rounded-xl cursor-pointer whitespace-nowrap"
                 >
                   {showDriverForm ? <X className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
                   <span>{showDriverForm ? 'Close Form' : 'Add Chauffeur'}</span>
@@ -1304,7 +1304,7 @@ export function AdminDashboard({
               {showDriverForm && (
                 <form
                   onSubmit={handleAddDriver}
-                  className="p-6 bg-[#FAF9F6] border-b border-[#E6E2D8] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3"
+                  className="p-6 bg-white border-b border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3"
                 >
                   <input
                     type="text"
@@ -1312,7 +1312,7 @@ export function AdminDashboard({
                     placeholder="Chauffeur full name"
                     value={driverForm.fullName}
                     onChange={(e) => setDriverForm((f) => ({ ...f, fullName: e.target.value }))}
-                    className="px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md"
+                    className="px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl"
                   />
                   <input
                     type="tel"
@@ -1322,7 +1322,7 @@ export function AdminDashboard({
                     placeholder="10-digit mobile or +91"
                     value={driverForm.phone}
                     onChange={(e) => setDriverForm((f) => ({ ...f, phone: e.target.value }))}
-                    className="px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md tabular-nums"
+                    className="px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl tabular-nums"
                   />
                   <input
                     type="text"
@@ -1330,7 +1330,7 @@ export function AdminDashboard({
                     placeholder="License number"
                     value={driverForm.licenseNumber}
                     onChange={(e) => setDriverForm((f) => ({ ...f, licenseNumber: e.target.value }))}
-                    className="px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md"
+                    className="px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl"
                   />
                   <input
                     type="number"
@@ -1339,7 +1339,7 @@ export function AdminDashboard({
                     placeholder="Experience (yrs)"
                     value={driverForm.experienceYears}
                     onChange={(e) => setDriverForm((f) => ({ ...f, experienceYears: Number(e.target.value) }))}
-                    className="px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md tabular-nums"
+                    className="px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl tabular-nums"
                   />
                   <input
                     type="text"
@@ -1347,11 +1347,11 @@ export function AdminDashboard({
                     placeholder="Languages"
                     value={driverForm.languages}
                     onChange={(e) => setDriverForm((f) => ({ ...f, languages: e.target.value }))}
-                    className="px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md"
+                    className="px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl"
                   />
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#09090B] bg-[#C6A15B] hover:bg-[#D5B26E] rounded-md cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold btn-amber-pill rounded-xl cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Save Chauffeur</span>
@@ -1361,7 +1361,7 @@ export function AdminDashboard({
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="bg-[#FAF9F6] text-[11px] font-semibold uppercase tracking-wider text-neutral-500 border-b border-[#E6E2D8]">
+                  <thead className="bg-white text-[11px] font-semibold uppercase tracking-wider text-neutral-500 border-b border-slate-200">
                     <tr>
                       <th className="px-5 py-3.5">Chauffeur</th>
                       <th className="px-4 py-3.5">License &amp; Experience</th>
@@ -1370,9 +1370,9 @@ export function AdminDashboard({
                       <th className="px-5 py-3.5 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#EFECE5]">
+                  <tbody className="divide-y divide-slate-100">
                     {drivers.map((d) => (
-                      <tr key={d.id} className="hover:bg-[#FAF9F6]/60">
+                      <tr key={d.id} className="hover:bg-white/60">
                         <td className="px-5 py-3.5">
                           <p className="font-semibold text-[#111113]">{d.fullName}</p>
                           <p className="text-xs text-neutral-500 tabular-nums">{d.phone}</p>
@@ -1394,7 +1394,7 @@ export function AdminDashboard({
                               showToast(`${d.fullName} status updated to ${nextStatus}.`);
                               loadBookingsAndStats();
                             }}
-                            className="px-2.5 py-1 text-xs font-medium bg-[#FAF9F6] border border-[#DDD7CB] rounded cursor-pointer"
+                            className="px-2.5 py-1 text-xs font-medium bg-white border border-slate-200 rounded cursor-pointer"
                           >
                             <option value="Available">Available</option>
                             <option value="On Trip">On Trip</option>
@@ -1406,7 +1406,7 @@ export function AdminDashboard({
                             <a
                               href={`tel:${d.phone.replace(/\s+/g, '')}`}
                               title={`Call ${d.fullName}`}
-                              className="p-1.5 text-neutral-500 hover:text-[#111113] border border-[#E6E2D8] rounded"
+                              className="p-1.5 text-neutral-500 hover:text-[#111113] border border-slate-200 rounded"
                             >
                               <Phone className="w-3.5 h-3.5" />
                             </a>
@@ -1438,7 +1438,7 @@ export function AdminDashboard({
           {/* TESTIMONIALS & CONTACT INBOX TAB */}
           {activeTab === 'content' && (
             <div className="space-y-8">
-              <div className="bg-white border border-[#E6E2D8] rounded-lg p-6 space-y-5">
+              <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-5">
                 <div>
                   <h2 className="font-serif-display text-2xl font-semibold text-[#111113]">
                     Customer Testimonials
@@ -1455,7 +1455,7 @@ export function AdminDashboard({
                     placeholder="Client full name"
                     value={testimonialForm.customerName}
                     onChange={(e) => setTestimonialForm((f) => ({ ...f, customerName: e.target.value }))}
-                    className="px-3.5 py-2 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md"
+                    className="px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl"
                   />
                   <input
                     type="text"
@@ -1463,7 +1463,7 @@ export function AdminDashboard({
                     placeholder="Role & Company"
                     value={testimonialForm.roleOrCompany}
                     onChange={(e) => setTestimonialForm((f) => ({ ...f, roleOrCompany: e.target.value }))}
-                    className="px-3.5 py-2 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md"
+                    className="px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl"
                   />
                   <input
                     type="text"
@@ -1471,7 +1471,7 @@ export function AdminDashboard({
                     placeholder="Trip Route (e.g. Mumbai to Pune)"
                     value={testimonialForm.tripRoute}
                     onChange={(e) => setTestimonialForm((f) => ({ ...f, tripRoute: e.target.value }))}
-                    className="px-3.5 py-2 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md"
+                    className="px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl"
                   />
                   <textarea
                     rows={2}
@@ -1479,17 +1479,17 @@ export function AdminDashboard({
                     placeholder="Client review quote..."
                     value={testimonialForm.quote}
                     onChange={(e) => setTestimonialForm((f) => ({ ...f, quote: e.target.value }))}
-                    className="md:col-span-2 px-3.5 py-2 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md"
+                    className="md:col-span-2 px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl"
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 text-xs font-semibold text-[#09090B] bg-[#C6A15B] hover:bg-[#D5B26E] rounded-md cursor-pointer"
+                    className="px-4 py-2 text-xs font-semibold btn-amber-pill rounded-xl cursor-pointer"
                   >
                     Publish Testimonial
                   </button>
                 </form>
 
-                <div className="divide-y divide-[#EFECE5] pt-2">
+                <div className="divide-y divide-slate-100 pt-2">
                   {testimonials.map((t) => (
                     <div key={t.id} className="py-4 flex items-start justify-between gap-4">
                       <div>
@@ -1497,7 +1497,7 @@ export function AdminDashboard({
                           {t.customerName}{' '}
                           <span className="font-normal text-neutral-500">· {t.roleOrCompany}</span>
                         </p>
-                        <p className="text-xs text-[#8A6A2C] mt-0.5">{t.tripRoute}</p>
+                        <p className="text-xs text-[#D97706] mt-0.5">{t.tripRoute}</p>
                         <p className="text-sm text-neutral-600 mt-1.5">&ldquo;{t.quote}&rdquo;</p>
                       </div>
                       <button
@@ -1521,7 +1521,7 @@ export function AdminDashboard({
                 </div>
               </div>
 
-              <div className="bg-white border border-[#E6E2D8] rounded-lg p-6 space-y-4">
+              <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
                 <div>
                   <h2 className="font-serif-display text-2xl font-semibold text-[#111113]">
                     Contact Form Enquiries ({contactEnquiries.length})
@@ -1534,7 +1534,7 @@ export function AdminDashboard({
                 {contactEnquiries.length === 0 ? (
                   <p className="text-sm text-neutral-500">No contact form submissions yet.</p>
                 ) : (
-                  <div className="divide-y divide-[#EFECE5]">
+                  <div className="divide-y divide-slate-100">
                     {contactEnquiries.map((ce) => (
                       <div key={ce.id} className="py-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                         <div className="space-y-1">
@@ -1548,14 +1548,14 @@ export function AdminDashboard({
                           <a
                             href={`tel:${ce.phone.replace(/\s+/g, '')}`}
                             title={`Call ${ce.fullName}`}
-                            className="p-1.5 text-neutral-500 hover:text-[#111113] border border-[#E6E2D8] rounded"
+                            className="p-1.5 text-neutral-500 hover:text-[#111113] border border-slate-200 rounded"
                           >
                             <Phone className="w-3.5 h-3.5" />
                           </a>
                           <a
                             href={`mailto:${ce.email}?subject=${encodeURIComponent(`Re: ${ce.subject}`)}`}
                             title={`Email ${ce.fullName}`}
-                            className="p-1.5 text-neutral-500 hover:text-[#111113] border border-[#E6E2D8] rounded"
+                            className="p-1.5 text-neutral-500 hover:text-[#111113] border border-slate-200 rounded"
                           >
                             <Mail className="w-3.5 h-3.5" />
                           </a>
@@ -1571,7 +1571,7 @@ export function AdminDashboard({
                               showToast(`Enquiry marked as ${nextStatus}.`);
                               loadSecondaryData();
                             }}
-                            className="px-3 py-1.5 text-xs font-medium bg-[#FAF9F6] border border-[#DDD7CB] rounded-md cursor-pointer"
+                            className="px-3 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-xl cursor-pointer"
                           >
                             <option value="New">New</option>
                             <option value="Reviewed">Reviewed</option>
@@ -1669,9 +1669,9 @@ export function AdminDashboard({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.18 }}
-            className="fixed bottom-5 right-5 z-50 max-w-sm bg-[#09090B] text-white border border-[#C6A15B]/50 rounded-lg px-4 py-3 shadow-xl flex items-center gap-3"
+            className="fixed bottom-5 right-5 z-50 max-w-sm bg-[#09090B] text-white border border-[#F59E0B]/50 rounded-lg px-4 py-3 shadow-xl flex items-center gap-3"
           >
-            <CheckCircle2 className="w-4 h-4 text-[#C6A15B] shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#F59E0B] shrink-0" />
             <p className="text-xs font-medium leading-snug">{toast}</p>
             <button
               type="button"

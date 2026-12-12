@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import {
   X,
@@ -270,12 +270,12 @@ export function AdminBookingInspector({
         initial={{ x: '100%' }}
         animate={{ x: 0 }}
         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-        className="bg-white border-l border-[#E6E2D8] w-full max-w-2xl h-full flex flex-col overflow-hidden shadow-2xl"
+        className="bg-white border-l border-slate-200 w-full max-w-2xl h-full flex flex-col overflow-hidden shadow-2xl"
       >
         {/* Obsidian Drawer Header */}
         <div className="px-6 py-5 bg-[#09090B] text-white flex items-center justify-between gap-4 shrink-0 border-b border-[#242429]">
           <div>
-            <p className="text-[11px] font-semibold tracking-[0.16em] text-[#C6A15B]">
+            <p className="text-[11px] font-semibold tracking-[0.16em] text-[#F59E0B]">
               Dispatch Inspector
             </p>
             <div className="flex items-center gap-3 mt-1">
@@ -288,7 +288,7 @@ export function AdminBookingInspector({
           <button
             type="button"
             onClick={onClose}
-            className="w-10 h-10 inline-flex items-center justify-center rounded-md text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="w-10 h-10 inline-flex items-center justify-center rounded-xl text-neutral-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Close booking inspector"
           >
             <X className="w-5 h-5" />
@@ -298,14 +298,14 @@ export function AdminBookingInspector({
         {/* Scrollable Body */}
         <div className="p-6 overflow-y-auto flex-1 space-y-6 text-sm">
           {error && (
-            <div className="flex items-start gap-2.5 p-3.5 bg-red-50 border border-red-200 rounded-md text-xs text-red-800" role="alert">
+            <div className="flex items-start gap-2.5 p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-800" role="alert">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
           )}
 
           {/* Quick Decision & Progression Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#EFECE5]">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-100">
             <div>
               <p className="text-xs font-semibold text-[#111113]">Quick Dispatch Action</p>
               <p className="text-xs text-neutral-500 mt-0.5">
@@ -319,7 +319,7 @@ export function AdminBookingInspector({
                     type="button"
                     disabled={saving || (status === 'Completed' && (!estimatedPrice || Number(estimatedPrice) <= 0))}
                     onClick={() => void saveChanges('Accepted')}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 rounded-md cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 rounded-xl cursor-pointer whitespace-nowrap"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>Accept Booking</span>
@@ -328,7 +328,7 @@ export function AdminBookingInspector({
                     type="button"
                     disabled={saving}
                     onClick={() => void saveChanges('Rejected')}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-red-700 hover:bg-red-800 disabled:opacity-50 rounded-md cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-red-700 hover:bg-red-800 disabled:opacity-50 rounded-xl cursor-pointer whitespace-nowrap"
                   >
                     <XCircle className="w-4 h-4" />
                     <span>Reject</span>
@@ -340,7 +340,7 @@ export function AdminBookingInspector({
                   type="button"
                   disabled={saving}
                   onClick={() => void saveChanges(nextStepAction.next)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#09090B] bg-[#C6A15B] hover:bg-[#D5B26E] disabled:opacity-50 rounded-md cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold btn-amber-pill rounded-xl disabled:opacity-50 rounded-xl cursor-pointer whitespace-nowrap"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>{nextStepAction.label}</span>
@@ -350,13 +350,13 @@ export function AdminBookingInspector({
           </div>
 
           {/* WhatsApp Pickup Reminder Controls (1 hr · 30 min · 15 min · 5 min) */}
-          <div className="p-4 bg-[#FAF9F6] border border-[#E6E2D8] rounded-md space-y-2.5">
+          <div className="p-4 bg-white border border-slate-200 rounded-xl space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 {remindersStopped ? (
                   <BellOff className="w-4 h-4 text-emerald-700 shrink-0" />
                 ) : (
-                  <Bell className="w-4 h-4 text-[#8A6A2C] shrink-0" />
+                  <Bell className="w-4 h-4 text-[#D97706] shrink-0" />
                 )}
                 <div>
                   <p className="text-xs font-semibold text-[#111113]">
@@ -374,16 +374,16 @@ export function AdminBookingInspector({
                   type="button"
                   disabled={reminderBusy}
                   onClick={() => void handleReminderChoice('remind_later')}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[#111113] bg-white border border-[#DDD7CB] hover:border-[#111113] rounded cursor-pointer disabled:opacity-50 whitespace-nowrap"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[#111113] bg-white border border-slate-200 hover:border-[#111113] rounded cursor-pointer disabled:opacity-50 whitespace-nowrap"
                 >
-                  <Clock className="w-3 h-3 text-[#8A6A2C]" />
+                  <Clock className="w-3 h-3 text-[#D97706]" />
                   <span>Remind Me Later</span>
                 </button>
                 <button
                   type="button"
                   disabled={reminderBusy || remindersStopped}
                   onClick={() => void handleReminderChoice('dont_remind')}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-[#09090B] bg-[#C6A15B] hover:bg-[#D5B26E] disabled:opacity-50 rounded cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold btn-amber-pill rounded-xl disabled:opacity-50 rounded cursor-pointer whitespace-nowrap"
                 >
                   <BellOff className="w-3 h-3" />
                   <span>{remindersStopped ? 'Stopped' : "Don't Remind Me"}</span>
@@ -396,7 +396,7 @@ export function AdminBookingInspector({
           </div>
 
           {/* Customer & Route Overview */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pb-6 border-b border-[#EFECE5]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pb-6 border-b border-slate-100">
             <div className="space-y-2">
               <p className="text-xs font-semibold text-neutral-500">Customer Contact</p>
               <p className="font-semibold text-[#111113] text-base">{booking.customerName}</p>
@@ -405,32 +405,32 @@ export function AdminBookingInspector({
               <div className="flex flex-wrap gap-2 pt-2">
                 <a
                   href={`tel:${booking.customerPhone.replace(/\s+/g, '')}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#111113] bg-[#FAF9F6] border border-[#DDD7CB] hover:border-[#111113] rounded transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#111113] bg-white border border-slate-200 hover:border-[#111113] rounded transition-colors"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#8A6A2C]" />
+                  <Phone className="w-3.5 h-3.5 text-[#D97706]" />
                   <span>Call</span>
                 </a>
                 <a
                   href={buildWhatsAppLink(booking.customerPhone, customerReplyMsg)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#111113] bg-[#FAF9F6] border border-[#DDD7CB] hover:border-[#111113] rounded transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#111113] bg-white border border-slate-200 hover:border-[#111113] rounded transition-colors"
                 >
-                  <MessageCircle className="w-3.5 h-3.5 text-[#8A6A2C]" />
+                  <MessageCircle className="w-3.5 h-3.5 text-[#D97706]" />
                   <span>WhatsApp</span>
                 </a>
                 <a
                   href={buildSmsLink(booking.customerPhone, customerReplyMsg)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#111113] bg-[#FAF9F6] border border-[#DDD7CB] hover:border-[#111113] rounded transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#111113] bg-white border border-slate-200 hover:border-[#111113] rounded transition-colors"
                 >
-                  <MessageSquare className="w-3.5 h-3.5 text-[#8A6A2C]" />
+                  <MessageSquare className="w-3.5 h-3.5 text-[#D97706]" />
                   <span>SMS</span>
                 </a>
                 <a
                   href={`mailto:${booking.customerEmail}?subject=${encodeURIComponent(`Booking ${booking.bookingId} — ${brandName}`)}&body=${encodeURIComponent(customerReplyMsg)}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#111113] bg-[#FAF9F6] border border-[#DDD7CB] hover:border-[#111113] rounded transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#111113] bg-white border border-slate-200 hover:border-[#111113] rounded transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#8A6A2C]" />
+                  <Mail className="w-3.5 h-3.5 text-[#D97706]" />
                   <span>Email</span>
                 </a>
               </div>
@@ -439,7 +439,7 @@ export function AdminBookingInspector({
             <div className="space-y-2.5">
               <p className="text-xs font-semibold text-neutral-500">Trip Details</p>
               <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-[#8A6A2C] shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
                 <p className="font-semibold text-[#111113] leading-snug">
                   {booking.pickupLocation} &rarr; {booking.destination}
                 </p>
@@ -455,7 +455,7 @@ export function AdminBookingInspector({
                 {booking.passengers} Passengers · Requested: <strong>{booking.vehiclePreference}</strong>
               </p>
               {(booking.distanceKm || booking.durationText) && (
-                <div className="flex items-center gap-1.5 text-xs text-[#8A6A2C] font-mono tabular-nums">
+                <div className="flex items-center gap-1.5 text-xs text-[#D97706] font-mono tabular-nums">
                   <Navigation className="w-3.5 h-3.5 shrink-0" />
                   <span>
                     {booking.distanceKm ? `${booking.distanceKm} km` : ''}
@@ -473,10 +473,10 @@ export function AdminBookingInspector({
           </div>
 
           {/* Invoice preview and completion delivery */}
-          <section className="overflow-hidden rounded-xl border border-[#E6E2D8] bg-[#FAF9F6]">
-            <div className="flex items-start justify-between gap-4 border-b border-[#E6E2D8] px-5 py-4">
+          <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+            <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8A6A2C]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D97706]">
                   Trip invoice summary
                 </p>
                 <p className="mt-1 font-mono text-sm font-bold text-[#111113]">{booking.bookingId}</p>
@@ -522,7 +522,7 @@ export function AdminBookingInspector({
                   id="insp-status"
                   value={status}
                   onChange={(e) => setStatus(e.target.value as BookingStatus)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
                 >
                   {BOOKING_STATUSES.map((st) => (
                     <option key={st} value={st}>
@@ -545,7 +545,7 @@ export function AdminBookingInspector({
                   value={estimatedPrice}
                   onChange={(e) => setEstimatedPrice(e.target.value)}
                   placeholder="e.g. 6500"
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md tabular-nums focus:outline-none focus:border-[#8A6A2C]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl tabular-nums focus:outline-none focus:border-[#F59E0B]"
                 />
                 {status === 'Completed' && (!estimatedPrice || Number(estimatedPrice) <= 0) && (
                   <p className="mt-1.5 text-[11px] font-semibold text-red-700">
@@ -556,14 +556,14 @@ export function AdminBookingInspector({
 
               <div>
                 <label htmlFor="insp-veh" className="flex items-center gap-1.5 text-xs font-semibold text-neutral-700 mb-1.5">
-                  <Car className="w-3.5 h-3.5 text-[#8A6A2C]" />
+                  <Car className="w-3.5 h-3.5 text-[#D97706]" />
                   <span>Assign Customer-Requested Vehicle</span>
                 </label>
                 <select
                   id="insp-veh"
                   value={assignedVehicleId}
                   onChange={(e) => handleVehicleChange(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
                 >
                   <option value="">Unassigned</option>
                   {assignedVehicleObj && !currentVehicleMatchesRequest && (
@@ -589,14 +589,14 @@ export function AdminBookingInspector({
 
               <div>
                 <label htmlFor="insp-drv" className="flex items-center gap-1.5 text-xs font-semibold text-neutral-700 mb-1.5">
-                  <UserCheck className="w-3.5 h-3.5 text-[#8A6A2C]" />
+                  <UserCheck className="w-3.5 h-3.5 text-[#D97706]" />
                   <span>Assign Chauffeur</span>
                 </label>
                 <select
                   id="insp-drv"
                   value={assignedDriverId}
                   onChange={(e) => setAssignedDriverId(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
                 >
                   <option value="">Unassigned</option>
                   {drivers.map((d) => (
@@ -618,7 +618,7 @@ export function AdminBookingInspector({
                 value={rejectionReason}
                 onChange={(e) => setRejectionReason(e.target.value)}
                 placeholder="Optional: e.g. Requested vehicle unavailable on selected date"
-                className="w-full px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+                className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
               />
             </div>
 
@@ -632,14 +632,14 @@ export function AdminBookingInspector({
                 value={adminNotes}
                 onChange={(e) => setAdminNotes(e.target.value)}
                 placeholder="Highway toll estimate, VIP preferences, flight landing buffer, payment terms..."
-                className="w-full px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+                className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
               />
             </div>
           </div>
         </div>
 
         {/* Sticky Footer */}
-        <div className="px-6 py-4 bg-[#FAF9F6] border-t border-[#E6E2D8] flex items-center justify-between gap-3 shrink-0">
+        <div className="px-6 py-4 bg-white border-t border-slate-200 flex items-center justify-between gap-3 shrink-0">
           <span className="text-xs text-neutral-500 tabular-nums">
             Created {booking.createdAt}
           </span>
@@ -648,7 +648,7 @@ export function AdminBookingInspector({
               <button
                 type="button"
                 onClick={() => void downloadInvoicePdf()}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white bg-[#124ea2] border border-[#124ea2] rounded-md hover:bg-[#0d3d82] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white bg-[#124ea2] border border-[#124ea2] rounded-xl hover:bg-[#0d3d82] cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 Download PDF
@@ -657,7 +657,7 @@ export function AdminBookingInspector({
             <button
               type="button"
               onClick={printBookingInvoice}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-neutral-700 border border-[#DDD7CB] rounded-md hover:border-[#111113] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-neutral-700 border border-slate-200 rounded-xl hover:border-[#111113] cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               Print Invoice
@@ -665,7 +665,7 @@ export function AdminBookingInspector({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 text-xs font-semibold text-neutral-700 border border-[#DDD7CB] rounded-md hover:border-[#111113] cursor-pointer"
+              className="px-4 py-2.5 text-xs font-semibold text-neutral-700 border border-slate-200 rounded-xl hover:border-[#111113] cursor-pointer"
             >
               Close
             </button>
@@ -673,7 +673,7 @@ export function AdminBookingInspector({
               type="button"
               disabled={saving}
               onClick={() => void saveChanges()}
-              className="px-5 py-2.5 text-xs font-semibold text-[#09090B] bg-[#C6A15B] hover:bg-[#D5B26E] disabled:opacity-60 rounded-md cursor-pointer whitespace-nowrap"
+              className="px-5 py-2.5 text-xs font-semibold btn-amber-pill rounded-xl disabled:opacity-60 rounded-xl cursor-pointer whitespace-nowrap"
             >
               {saving ? 'Saving Changes...' : 'Save & Notify Customer'}
             </button>

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+﻿import { useState, useEffect, useCallback } from 'react';
 import {
   ArrowLeftRight,
   RefreshCw,
@@ -95,10 +95,10 @@ export function AdminStrapiSyncTab({ adminToken, onSyncComplete }: AdminStrapiSy
   return (
     <div className="space-y-8">
       {/* Connection & Control Header */}
-      <div className="bg-white border border-[#E6E2D8] rounded-lg p-6 sm:p-8 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 pb-6 border-b border-[#EFECE5]">
+      <div className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 space-y-6">
+        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 pb-6 border-b border-slate-100">
           <div className="space-y-1">
-            <p className="text-xs font-semibold tracking-[0.16em] text-[#8A6A2C]">
+            <p className="text-xs font-semibold tracking-[0.16em] text-[#D97706]">
               Bidirectional CMS Bridge
             </p>
             <h2 className="font-serif-display text-2xl sm:text-3xl font-semibold text-[#111113]">
@@ -114,7 +114,7 @@ export function AdminStrapiSyncTab({ adminToken, onSyncComplete }: AdminStrapiSy
               type="button"
               disabled={loading}
               onClick={() => void loadStatus()}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#111113] border border-[#DDD7CB] hover:border-[#111113] rounded-md cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#111113] border border-slate-200 hover:border-[#111113] rounded-xl cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Check Status</span>
@@ -123,7 +123,7 @@ export function AdminStrapiSyncTab({ adminToken, onSyncComplete }: AdminStrapiSy
               type="button"
               disabled={syncing}
               onClick={() => void handleRunSync()}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-[#09090B] bg-[#C6A15B] hover:bg-[#D5B26E] disabled:opacity-60 rounded-md cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold btn-amber-pill rounded-xl disabled:opacity-60 rounded-xl cursor-pointer"
             >
               <ArrowLeftRight className={`w-4 h-4 ${syncing ? 'animate-pulse' : ''}`} />
               <span>{syncing ? 'Syncing with Strapi...' : 'Sync Now (Push & Pull)'}</span>
@@ -133,7 +133,7 @@ export function AdminStrapiSyncTab({ adminToken, onSyncComplete }: AdminStrapiSy
 
         {syncBanner && (
           <div
-            className={`p-4 rounded-md border text-xs flex items-start gap-2.5 ${
+            className={`p-4 rounded-xl border text-xs flex items-start gap-2.5 ${
               syncBanner.ok
                 ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
                 : 'bg-amber-50 border-amber-200 text-amber-900'
@@ -150,10 +150,10 @@ export function AdminStrapiSyncTab({ adminToken, onSyncComplete }: AdminStrapiSy
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Active Strapi Endpoint */}
-          <div className="p-5 bg-[#FAF9F6] border border-[#E6E2D8] rounded-md space-y-3">
+          <div className="p-5 bg-white border border-slate-200 rounded-xl space-y-3">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-xs font-semibold text-[#111113]">
-                <Server className="w-4 h-4 text-[#8A6A2C]" />
+                <Server className="w-4 h-4 text-[#D97706]" />
                 <span>Active Strapi Endpoint (STRAPI_API_URL)</span>
               </div>
               {health?.reachable ? (
@@ -168,7 +168,7 @@ export function AdminStrapiSyncTab({ adminToken, onSyncComplete }: AdminStrapiSy
                 </span>
               )}
             </div>
-            <p className="font-mono text-sm text-[#111113] bg-white border border-[#DDD7CB] rounded px-3 py-2 break-all">
+            <p className="font-mono text-sm text-[#111113] bg-white border border-slate-200 rounded px-3 py-2 break-all">
               {health?.strapiUrl || 'http://localhost:1337'}
             </p>
             <p className="text-xs text-neutral-600 leading-relaxed">
@@ -178,22 +178,22 @@ export function AdminStrapiSyncTab({ adminToken, onSyncComplete }: AdminStrapiSy
           </div>
 
           {/* Incoming Strapi -> Frontend Webhook */}
-          <div className="p-5 bg-[#FAF9F6] border border-[#E6E2D8] rounded-md space-y-3">
+          <div className="p-5 bg-white border border-slate-200 rounded-xl space-y-3">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-xs font-semibold text-[#111113]">
-                <Webhook className="w-4 h-4 text-[#8A6A2C]" />
+                <Webhook className="w-4 h-4 text-[#D97706]" />
                 <span>Strapi &rarr; Admin Webhook Endpoint</span>
               </div>
               <button
                 type="button"
                 onClick={() => void copyWebhook()}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#8A6A2C] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#D97706] hover:underline cursor-pointer"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? 'Copied' : 'Copy URL'}</span>
               </button>
             </div>
-            <p className="font-mono text-xs text-[#111113] bg-white border border-[#DDD7CB] rounded px-3 py-2 break-all">
+            <p className="font-mono text-xs text-[#111113] bg-white border border-slate-200 rounded px-3 py-2 break-all">
               {webhookUrl}
             </p>
             <p className="text-xs text-neutral-600 leading-relaxed">
@@ -204,7 +204,7 @@ export function AdminStrapiSyncTab({ adminToken, onSyncComplete }: AdminStrapiSy
       </div>
 
       {/* Sync Audit Table */}
-      <div className="bg-white border border-[#E6E2D8] rounded-lg p-6 space-y-4">
+      <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
         <h3 className="font-serif-display text-2xl font-semibold text-[#111113]">
           Two-Way Strapi Sync Log
         </h3>
@@ -216,7 +216,7 @@ export function AdminStrapiSyncTab({ adminToken, onSyncComplete }: AdminStrapiSy
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#FAF9F6] border-b border-[#E6E2D8] text-neutral-600">
+              <thead className="bg-white border-b border-slate-200 text-neutral-600">
                 <tr>
                   <th className="px-3.5 py-2.5">Direction</th>
                   <th className="px-3.5 py-2.5">Collection</th>
@@ -242,7 +242,7 @@ export function AdminStrapiSyncTab({ adminToken, onSyncComplete }: AdminStrapiSy
                           log.status === 'synced'
                             ? 'text-emerald-700'
                             : log.status === 'skipped'
-                            ? 'text-[#8A6A2C]'
+                            ? 'text-[#D97706]'
                             : 'text-red-700'
                         }
                       >

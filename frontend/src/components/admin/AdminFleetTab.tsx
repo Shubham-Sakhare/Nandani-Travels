@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo } from 'react';
+﻿import React, { useState, useRef, useMemo } from 'react';
 import {
   Trash2,
   Plus,
@@ -353,7 +353,7 @@ export function AdminFleetTab({
 
       {error && (
         <div
-          className="flex items-start gap-2.5 p-4 bg-red-50 border border-red-200 rounded-md text-sm text-red-800"
+          className="flex items-start gap-2.5 p-4 bg-red-50 border border-red-200 rounded-xl text-sm text-red-800"
           role="alert"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -362,8 +362,8 @@ export function AdminFleetTab({
       )}
 
       {/* Fleet Vehicles Primary Card */}
-      <div className="bg-white border border-[#E6E2D8] rounded-lg overflow-hidden">
-        <div className="px-6 py-5 border-b border-[#EFECE5] flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+        <div className="px-6 py-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="font-serif-display text-2xl font-semibold text-[#111113]">
               Active Fleet Catalog ({vehicles.length})
@@ -382,7 +382,7 @@ export function AdminFleetTab({
                 setShowVehicleForm(true);
               }
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-[#09090B] bg-[#C6A15B] hover:bg-[#D5B26E] rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold btn-amber-pill rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             {showVehicleForm && !editingId ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
             <span>{showVehicleForm && !editingId ? 'Close Form' : 'Add Vehicle'}</span>
@@ -391,7 +391,7 @@ export function AdminFleetTab({
 
         {/* Collapsible Add / Edit Vehicle Panel with Manual Photo Uploader */}
         {showVehicleForm && (
-          <form onSubmit={handleSaveVehicle} className="p-6 bg-[#FAF9F6] border-b border-[#E6E2D8] space-y-6">
+          <form onSubmit={handleSaveVehicle} className="p-6 bg-white border-b border-slate-200 space-y-6">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-base font-semibold text-[#111113]">
@@ -416,7 +416,7 @@ export function AdminFleetTab({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Left Column: Manual Photo Studio Uploader */}
               <div className="lg:col-span-4 space-y-3">
-                <div className="relative aspect-[4/3] rounded-md overflow-hidden bg-[#121215] border border-[#DDD7CB]">
+                <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-[#121215] border border-slate-200">
                   {vehForm.imageUrl && !previewFailed ? (
                     <img
                       src={vehForm.imageUrl}
@@ -427,21 +427,21 @@ export function AdminFleetTab({
                     />
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center text-neutral-400 p-4 text-center">
-                      <Car className="w-8 h-8 text-[#C6A15B] mb-2" />
+                      <Car className="w-8 h-8 text-[#F59E0B] mb-2" />
                       <p className="text-xs">Upload a photo or paste a valid image URL</p>
                     </div>
                   )}
 
                   {uploadingPhoto && (
                     <div className="absolute inset-0 bg-[#09090B]/75 flex flex-col items-center justify-center text-white gap-2">
-                      <Loader2 className="w-6 h-6 text-[#C6A15B] animate-spin" />
+                      <Loader2 className="w-6 h-6 text-[#F59E0B] animate-spin" />
                       <span className="text-xs font-medium">Uploading photo...</span>
                     </div>
                   )}
                 </div>
 
                 {/* Photo Source Mode Switcher */}
-                <div className="grid grid-cols-3 gap-1 p-1 bg-[#EFECE5] rounded-md">
+                <div className="grid grid-cols-3 gap-1 p-1 bg-[#EFECE5] rounded-xl">
                   {(
                     [
                       { id: 'upload', label: 'Upload', icon: Upload },
@@ -481,9 +481,9 @@ export function AdminFleetTab({
                       void handleFormFileSelected(file);
                     }}
                     onClick={() => fileInputRef.current?.click()}
-                    className={`border border-dashed rounded-md p-4 text-center cursor-pointer transition-colors ${
+                    className={`border border-dashed rounded-xl p-4 text-center cursor-pointer transition-colors ${
                       dragActive
-                        ? 'border-[#C6A15B] bg-[#C6A15B]/10'
+                        ? 'border-[#F59E0B] btn-amber-pill/10'
                         : 'border-[#CFC8B9] bg-white hover:border-[#8A6A2C]'
                     }`}
                   >
@@ -494,7 +494,7 @@ export function AdminFleetTab({
                       onChange={(e) => void handleFormFileSelected(e.target.files?.[0])}
                       className="hidden"
                     />
-                    <Camera className="w-5 h-5 text-[#8A6A2C] mx-auto mb-1.5" />
+                    <Camera className="w-5 h-5 text-[#D97706] mx-auto mb-1.5" />
                     <p className="text-xs font-semibold text-[#111113]">
                       Click to choose or drop car photo here
                     </p>
@@ -520,7 +520,7 @@ export function AdminFleetTab({
                         setPreviewFailed(false);
                         setVehForm((f) => ({ ...f, imageUrl: e.target.value }));
                       }}
-                      className="w-full px-3 py-2 text-xs bg-white border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+                      className="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
                     />
                     <p className="text-[11px] text-neutral-500">
                       Paste any direct HTTPS photo link of your vehicle.
@@ -542,7 +542,7 @@ export function AdminFleetTab({
                             setVehForm((f) => ({ ...f, imageUrl: img.url }));
                           }}
                           className={`aspect-[4/3] rounded overflow-hidden border-2 transition-colors cursor-pointer ${
-                            selected ? 'border-[#C6A15B]' : 'border-transparent hover:border-neutral-400'
+                            selected ? 'border-[#F59E0B]' : 'border-transparent hover:border-neutral-400'
                           }`}
                         >
                           <img
@@ -568,7 +568,7 @@ export function AdminFleetTab({
                     placeholder="e.g. Innova Crysta Captain"
                     value={vehForm.name}
                     onChange={(e) => setVehForm((f) => ({ ...f, name: e.target.value }))}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
                   />
                 </div>
                 <div>
@@ -576,7 +576,7 @@ export function AdminFleetTab({
                   <select
                     value={vehForm.categoryId}
                     onChange={(e) => setVehForm((f) => ({ ...f, categoryId: Number(e.target.value) }))}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
                   >
                     {categories.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -593,7 +593,7 @@ export function AdminFleetTab({
                     placeholder="e.g. Toyota Innova Crysta ZX"
                     value={vehForm.model}
                     onChange={(e) => setVehForm((f) => ({ ...f, model: e.target.value }))}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
                   />
                 </div>
 
@@ -608,7 +608,7 @@ export function AdminFleetTab({
                       aria-label="Seating capacity"
                       value={vehForm.seatingCapacity}
                       onChange={(e) => setVehForm((f) => ({ ...f, seatingCapacity: Number(e.target.value) }))}
-                      className="w-full px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md tabular-nums"
+                      className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl tabular-nums"
                     />
                     <input
                       type="number"
@@ -618,7 +618,7 @@ export function AdminFleetTab({
                       aria-label="Luggage capacity"
                       value={vehForm.luggageCapacity}
                       onChange={(e) => setVehForm((f) => ({ ...f, luggageCapacity: Number(e.target.value) }))}
-                      className="w-full px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md tabular-nums"
+                      className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl tabular-nums"
                     />
                   </div>
                 </div>
@@ -628,7 +628,7 @@ export function AdminFleetTab({
                   <select
                     value={vehForm.transmission}
                     onChange={(e) => setVehForm((f) => ({ ...f, transmission: e.target.value }))}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl"
                   >
                     <option value="Automatic">Automatic</option>
                     <option value="Manual">Manual</option>
@@ -640,7 +640,7 @@ export function AdminFleetTab({
                   <select
                     value={vehForm.fuelType}
                     onChange={(e) => setVehForm((f) => ({ ...f, fuelType: e.target.value }))}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl"
                   >
                     <option value="Diesel">Diesel</option>
                     <option value="Petrol">Petrol</option>
@@ -658,7 +658,7 @@ export function AdminFleetTab({
                     required
                     value={vehForm.baseFare}
                     onChange={(e) => setVehForm((f) => ({ ...f, baseFare: Number(e.target.value) }))}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md tabular-nums"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl tabular-nums"
                   />
                 </div>
                 <div>
@@ -669,7 +669,7 @@ export function AdminFleetTab({
                     required
                     value={vehForm.ratePerKm}
                     onChange={(e) => setVehForm((f) => ({ ...f, ratePerKm: Number(e.target.value) }))}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md tabular-nums"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl tabular-nums"
                   />
                 </div>
 
@@ -682,7 +682,7 @@ export function AdminFleetTab({
                     placeholder="e.g. 18"
                     value={vehForm.ratePerKmAc}
                     onChange={(e) => setVehForm((f) => ({ ...f, ratePerKmAc: e.target.value }))}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md tabular-nums"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl tabular-nums"
                   />
                 </div>
                 <div>
@@ -694,7 +694,7 @@ export function AdminFleetTab({
                     placeholder="e.g. 14"
                     value={vehForm.ratePerKmNonAc}
                     onChange={(e) => setVehForm((f) => ({ ...f, ratePerKmNonAc: e.target.value }))}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md tabular-nums"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl tabular-nums"
                   />
                 </div>
                 <div>
@@ -706,7 +706,7 @@ export function AdminFleetTab({
                     placeholder="e.g. 300"
                     value={vehForm.driverBetta}
                     onChange={(e) => setVehForm((f) => ({ ...f, driverBetta: e.target.value }))}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md tabular-nums"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl tabular-nums"
                   />
                 </div>
 
@@ -728,7 +728,7 @@ export function AdminFleetTab({
                     placeholder="Captain Seats, Dual AC, Bottled Water, Wi-Fi..."
                     value={vehForm.features}
                     onChange={(e) => setVehForm((f) => ({ ...f, features: e.target.value }))}
-                    className="w-full px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md"
+                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl"
                   />
                 </div>
 
@@ -736,7 +736,7 @@ export function AdminFleetTab({
                   <button
                     type="submit"
                     disabled={saving || uploadingPhoto}
-                    className="w-full px-4 py-2.5 text-xs font-semibold text-white bg-[#111113] hover:bg-neutral-800 disabled:opacity-60 rounded-md transition-colors cursor-pointer"
+                    className="w-full px-4 py-2.5 text-xs font-semibold text-white bg-[#0F172A] hover:bg-[#1E293B] disabled:opacity-60 rounded-xl transition-colors cursor-pointer"
                   >
                     {saving ? 'Saving...' : editingId ? 'Save Vehicle Changes' : 'Publish Vehicle'}
                   </button>
@@ -747,7 +747,7 @@ export function AdminFleetTab({
         )}
 
         {/* Search, Category Filter & Grid/Table View Toggle */}
-        <div className="px-6 py-4 border-b border-[#EFECE5] bg-[#FAF9F6]/60 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="px-6 py-4 border-b border-slate-100 bg-white/60 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex flex-1 flex-col sm:flex-row gap-2.5">
             <div className="relative flex-1 max-w-sm">
               <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -756,14 +756,14 @@ export function AdminFleetTab({
                 value={fleetSearch}
                 onChange={(e) => setFleetSearch(e.target.value)}
                 placeholder="Search fleet by name or model..."
-                className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-[#DDD7CB] rounded-md focus:outline-none focus:border-[#8A6A2C]"
+                className="w-full pl-9 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-[#F59E0B]"
               />
             </div>
             <select
               value={fleetCatFilter}
               onChange={(e) => setFleetCatFilter(e.target.value)}
               aria-label="Filter fleet by category"
-              className="px-3 py-1.5 text-xs bg-white border border-[#DDD7CB] rounded-md"
+              className="px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-xl"
             >
               <option value="All">All Categories ({vehicles.length})</option>
               {categories.map((c) => (
@@ -774,7 +774,7 @@ export function AdminFleetTab({
             </select>
           </div>
 
-          <div className="inline-flex items-center gap-1 p-1 bg-[#EFECE5] rounded-md self-start md:self-auto">
+          <div className="inline-flex items-center gap-1 p-1 bg-[#EFECE5] rounded-xl self-start md:self-auto">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
@@ -811,7 +811,7 @@ export function AdminFleetTab({
               return (
                 <div
                   key={v.id}
-                  className="bg-white border border-[#E6E2D8] rounded-lg overflow-hidden flex flex-col justify-between group"
+                  className="bg-white border border-slate-200 rounded-lg overflow-hidden flex flex-col justify-between group"
                 >
                   <div>
                     <div className="relative aspect-[16/10] bg-[#121215] overflow-hidden">
@@ -828,7 +828,7 @@ export function AdminFleetTab({
                           type="button"
                           disabled={isReplacing}
                           onClick={() => triggerQuickPhotoReplace(v)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-[#09090B] bg-[#C6A15B] hover:bg-[#D5B26E] rounded transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-60"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold btn-amber-pill rounded-xl rounded transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-60"
                         >
                           {isReplacing ? (
                             <Loader2 className="w-3 h-3 animate-spin" />
@@ -859,7 +859,7 @@ export function AdminFleetTab({
                         </button>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-neutral-600 tabular-nums pt-2 border-t border-[#EFECE5]">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-neutral-600 tabular-nums pt-2 border-t border-slate-100">
                         <span>{v.seatingCapacity} Seats</span>
                         <span aria-hidden="true">·</span>
                         <span>{v.luggageCapacity} Bags</span>
@@ -871,11 +871,11 @@ export function AdminFleetTab({
                     </div>
                   </div>
 
-                  <div className="px-4 py-3 bg-[#FAF9F6] border-t border-[#EFECE5] flex items-center justify-between gap-2">
+                  <div className="px-4 py-3 bg-white border-t border-slate-100 flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => startEdit(v)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111113] hover:text-[#8A6A2C] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111113] hover:text-[#D97706] cursor-pointer"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                       <span>Edit Details</span>
@@ -897,7 +897,7 @@ export function AdminFleetTab({
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#FAF9F6] text-[11px] font-semibold uppercase tracking-wider text-neutral-500 border-b border-[#E6E2D8]">
+              <thead className="bg-white text-[11px] font-semibold uppercase tracking-wider text-neutral-500 border-b border-slate-200">
                 <tr>
                   <th className="px-5 py-3">Vehicle &amp; Photo</th>
                   <th className="px-4 py-3">Category</th>
@@ -911,14 +911,14 @@ export function AdminFleetTab({
                 {filteredVehicles.map((v) => {
                   const isReplacing = quickReplacingId === v.id;
                   return (
-                    <tr key={v.id} className="hover:bg-[#FAF9F6]/80 transition-colors">
+                    <tr key={v.id} className="hover:bg-white/80 transition-colors">
                       <td className="px-5 py-3">
                         <div className="flex items-center gap-3.5">
                           <button
                             type="button"
                             onClick={() => triggerQuickPhotoReplace(v)}
                             title="Click to upload a new photo"
-                            className="relative w-16 h-11 rounded overflow-hidden border border-[#E6E2D8] shrink-0 bg-[#121215] group/thumb cursor-pointer"
+                            className="relative w-16 h-11 rounded overflow-hidden border border-slate-200 shrink-0 bg-[#121215] group/thumb cursor-pointer"
                           >
                             <img
                               src={v.imageUrl}
@@ -928,7 +928,7 @@ export function AdminFleetTab({
                             />
                             <span className="absolute inset-0 bg-black/55 opacity-0 group-hover/thumb:opacity-100 flex items-center justify-center transition-opacity">
                               {isReplacing ? (
-                                <Loader2 className="w-4 h-4 text-[#C6A15B] animate-spin" />
+                                <Loader2 className="w-4 h-4 text-[#F59E0B] animate-spin" />
                               ) : (
                                 <Camera className="w-4 h-4 text-white" />
                               )}
@@ -963,7 +963,7 @@ export function AdminFleetTab({
                           type="button"
                           disabled={isReplacing}
                           onClick={() => triggerQuickPhotoReplace(v)}
-                          className="p-2 text-[#8A6A2C] hover:text-[#111113] rounded hover:bg-[#EFECE5] cursor-pointer"
+                          className="p-2 text-[#D97706] hover:text-[#111113] rounded hover:bg-[#EFECE5] cursor-pointer"
                           title="Upload custom photo"
                           aria-label={`Upload photo for ${v.name}`}
                         >
@@ -996,7 +996,7 @@ export function AdminFleetTab({
       </div>
 
       {/* Vehicle Categories */}
-      <div className="bg-white border border-[#E6E2D8] rounded-lg p-6 space-y-5">
+      <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-5">
         <div>
           <h2 className="font-serif-display text-2xl font-semibold text-[#111113]">Vehicle Categories</h2>
           <p className="text-xs text-neutral-500 mt-0.5">
@@ -1004,7 +1004,7 @@ export function AdminFleetTab({
           </p>
         </div>
 
-        <div className="divide-y divide-[#EFECE5] border-t border-[#EFECE5]">
+        <div className="divide-y divide-[#EFECE5] border-t border-slate-100">
           {categories.map((cat) => {
             const count = vehicles.filter((v) => v.categoryId === cat.id).length;
             return (
@@ -1031,25 +1031,25 @@ export function AdminFleetTab({
           })}
         </div>
 
-        <form onSubmit={handleAddCategory} className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-[#EFECE5]">
+        <form onSubmit={handleAddCategory} className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-100">
           <input
             type="text"
             required
             placeholder="New category name"
             value={catForm.name}
             onChange={(e) => setCatForm((f) => ({ ...f, name: e.target.value }))}
-            className="px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md"
+            className="px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl"
           />
           <input
             type="text"
             placeholder="Short description"
             value={catForm.description}
             onChange={(e) => setCatForm((f) => ({ ...f, description: e.target.value }))}
-            className="px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md"
+            className="px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-xl"
           />
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white bg-[#111113] hover:bg-neutral-800 rounded-md cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-white bg-[#0F172A] hover:bg-[#1E293B] rounded-xl cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add Category</span>

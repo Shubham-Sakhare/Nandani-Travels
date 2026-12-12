@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import {
   Bell,
   BellOff,
@@ -51,7 +51,7 @@ function formatCountdown(minutesUntilPickup: number | null): string {
 function stageStatusLabel(status: string): { label: string; className: string } {
   switch (status) {
     case 'sent':
-      return { label: 'Sent · Awaiting Choice', className: 'text-[#8A6A2C] font-semibold' };
+      return { label: 'Sent · Awaiting Choice', className: 'text-[#D97706] font-semibold' };
     case 'snoozed':
       return { label: 'Remind Later', className: 'text-sky-700 font-semibold' };
     case 'stopped':
@@ -144,7 +144,7 @@ export function AdminRemindersTab({
       <div className="bg-[#09090B] text-white border border-[#242429] rounded-lg p-6 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C6A15B]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F59E0B]">
               Automated WhatsApp Pickup Reminders
             </p>
             <h2 className="font-serif-display text-2xl sm:text-3xl font-semibold text-white">
@@ -160,9 +160,9 @@ export function AdminRemindersTab({
             </p>
           </div>
 
-          <div className="text-xs shrink-0 space-y-1 bg-[#121215] border border-[#242429] rounded-md px-4 py-3">
+          <div className="text-xs shrink-0 space-y-1 bg-[#121215] border border-[#242429] rounded-xl px-4 py-3">
             <p className="text-neutral-400">WhatsApp Cloud API</p>
-            <p className={whatsappConfigured ? 'text-emerald-400 font-semibold' : 'text-[#C6A15B] font-semibold'}>
+            <p className={whatsappConfigured ? 'text-emerald-400 font-semibold' : 'text-[#F59E0B] font-semibold'}>
               {whatsappConfigured ? 'Connected (Auto Interactive Buttons)' : 'Manual 1-Click + Admin Console Active'}
             </p>
           </div>
@@ -184,9 +184,9 @@ export function AdminRemindersTab({
                 // ignore clipboard failure
               }
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-neutral-200 border border-[#32323A] hover:border-[#C6A15B] rounded cursor-pointer self-start sm:self-auto whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-neutral-200 border border-[#32323A] hover:border-[#F59E0B] rounded cursor-pointer self-start sm:self-auto whitespace-nowrap"
           >
-            {copiedWebhook ? <Check className="w-3.5 h-3.5 text-[#C6A15B]" /> : <Copy className="w-3.5 h-3.5" />}
+            {copiedWebhook ? <Check className="w-3.5 h-3.5 text-[#F59E0B]" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copiedWebhook ? 'Copied URL' : 'Copy Webhook URL'}</span>
           </button>
         </div>
@@ -194,8 +194,8 @@ export function AdminRemindersTab({
 
       {/* Active Booking Reminder Schedules */}
       {reminders.length === 0 ? (
-        <div className="bg-white border border-[#E6E2D8] rounded-lg p-12 text-center space-y-2">
-          <Bell className="w-7 h-7 text-[#C6A15B] mx-auto" />
+        <div className="bg-white border border-slate-200 rounded-lg p-12 text-center space-y-2">
+          <Bell className="w-7 h-7 text-[#F59E0B] mx-auto" />
           <p className="font-serif-display text-2xl font-semibold text-[#111113]">
             No Active Pickup Reminders
           </p>
@@ -216,11 +216,11 @@ export function AdminRemindersTab({
               <div
                 key={group.bookingRowId}
                 className={`bg-white border rounded-lg overflow-hidden ${
-                  group.activeAwaitingStage ? 'border-[#C6A15B]' : 'border-[#E6E2D8]'
+                  group.activeAwaitingStage ? 'border-[#F59E0B]' : 'border-slate-200'
                 }`}
               >
                 {/* Header Row */}
-                <div className="px-5 py-4 border-b border-[#EFECE5] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div className="px-5 py-4 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   <div className="space-y-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
                       <span className="font-mono font-semibold text-[#111113] tabular-nums">
@@ -230,7 +230,7 @@ export function AdminRemindersTab({
                       <StatusText status={group.bookingStatus} />
                       <span className="text-neutral-300" aria-hidden="true">·</span>
                       <span className="inline-flex items-center gap-1 font-mono text-neutral-600 tabular-nums">
-                        <Clock className="w-3.5 h-3.5 text-[#8A6A2C]" />
+                        <Clock className="w-3.5 h-3.5 text-[#D97706]" />
                         <span>{formatCountdown(group.minutesUntilPickup)}</span>
                       </span>
                     </div>
@@ -256,7 +256,7 @@ export function AdminRemindersTab({
                           type="button"
                           disabled={busyKey === `${group.bookingRowId}-resume`}
                           onClick={() => void handleResume(group.bookingRowId)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-neutral-700 border border-[#DDD7CB] hover:border-[#111113] rounded-md cursor-pointer whitespace-nowrap"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-neutral-700 border border-slate-200 hover:border-[#111113] rounded-xl cursor-pointer whitespace-nowrap"
                         >
                           <RotateCcw className="w-3.5 h-3.5" />
                           <span>Resume Alerts</span>
@@ -274,9 +274,9 @@ export function AdminRemindersTab({
                               group.activeAwaitingStage?.stageMinutes || selectedTestStage
                             )
                           }
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#111113] bg-[#FAF9F6] border border-[#DDD7CB] hover:border-[#111113] rounded-md transition-colors cursor-pointer whitespace-nowrap disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#111113] bg-white border border-slate-200 hover:border-[#111113] rounded-xl transition-colors cursor-pointer whitespace-nowrap disabled:opacity-50"
                         >
-                          <Clock className="w-3.5 h-3.5 text-[#8A6A2C]" />
+                          <Clock className="w-3.5 h-3.5 text-[#D97706]" />
                           <span>Remind Me Later</span>
                         </button>
                         <button
@@ -289,7 +289,7 @@ export function AdminRemindersTab({
                               group.activeAwaitingStage?.stageMinutes || selectedTestStage
                             )
                           }
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#09090B] bg-[#C6A15B] hover:bg-[#D5B26E] rounded-md transition-colors cursor-pointer whitespace-nowrap disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold btn-amber-pill rounded-xl transition-colors cursor-pointer whitespace-nowrap disabled:opacity-50"
                         >
                           <BellOff className="w-3.5 h-3.5" />
                           <span>Don&apos;t Remind Me</span>
@@ -300,7 +300,7 @@ export function AdminRemindersTab({
                 </div>
 
                 {/* 4-Stage Checkpoint Timeline (1 hr · 30 min · 15 min · 5 min) */}
-                <div className="px-5 py-4 grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#FAF9F6]/60">
+                <div className="px-5 py-4 grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white/60">
                   {STAGE_LIST.map((stageMin) => {
                     const row = group.stages.find((s) => s.stageMinutes === stageMin);
                     const meta = stageStatusLabel(row?.status || 'scheduled');
@@ -308,15 +308,15 @@ export function AdminRemindersTab({
                     return (
                       <div
                         key={stageMin}
-                        className={`p-3 rounded-md border bg-white ${
-                          isActiveAlert ? 'border-[#C6A15B]' : 'border-[#EFECE5]'
+                        className={`p-3 rounded-xl border bg-white ${
+                          isActiveAlert ? 'border-[#F59E0B]' : 'border-slate-100'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-mono text-xs font-semibold text-[#111113] tabular-nums">
                             {stageShort(stageMin)} before
                           </span>
-                          {isActiveAlert && <Bell className="w-3.5 h-3.5 text-[#8A6A2C]" />}
+                          {isActiveAlert && <Bell className="w-3.5 h-3.5 text-[#D97706]" />}
                         </div>
                         <p className={`text-[11px] mt-1 ${meta.className}`}>{meta.label}</p>
                         {row?.respondedAt && row.responseChoice && (
@@ -330,7 +330,7 @@ export function AdminRemindersTab({
                 </div>
 
                 {/* WhatsApp Send & Stage Test Footer */}
-                <div className="px-5 py-3 bg-white border-t border-[#EFECE5] flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="px-5 py-3 bg-white border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-neutral-500">Test / Fire stage:</span>
                     <select
@@ -342,7 +342,7 @@ export function AdminRemindersTab({
                         }))
                       }
                       aria-label="Select reminder checkpoint stage"
-                      className="px-2.5 py-1 text-xs bg-[#FAF9F6] border border-[#DDD7CB] rounded font-mono"
+                      className="px-2.5 py-1 text-xs bg-white border border-slate-200 rounded font-mono"
                     >
                       <option value={60}>1 hr (60m)</option>
                       <option value={30}>30 min</option>
@@ -353,9 +353,9 @@ export function AdminRemindersTab({
                       type="button"
                       disabled={busyKey === `${group.bookingRowId}-trigger`}
                       onClick={() => void handleTriggerNow(group.bookingRowId, selectedTestStage)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-white bg-[#111113] hover:bg-neutral-800 rounded cursor-pointer disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold text-white bg-[#0F172A] hover:bg-[#1E293B] rounded cursor-pointer disabled:opacity-50"
                     >
-                      <Send className="w-3 h-3 text-[#C6A15B]" />
+                      <Send className="w-3 h-3 text-[#F59E0B]" />
                       <span>Send Reminder Now</span>
                     </button>
                   </div>
