@@ -161,18 +161,25 @@ export function Navbar({
               )}
             </div>
 
-            {/* ── Mobile: hamburger only (no logo) ── */}
-            <button type="button" onClick={() => setMobileOpen(true)}
-              className="lg:hidden ml-auto mr-3 w-10 h-10 rounded-full cursor-pointer transition-all hover:scale-105 active:scale-95 btn-amber-pill items-center justify-center"
-              style={{ color: '#111827', display: isDesktop ? 'none' : 'flex' }}
-              aria-label="Open menu">
-              <Menu className="w-5 h-5" />
-            </button>
+            {/* ── Mobile: logo behind + hamburger ── */}
+            <div className="lg:hidden ml-auto flex items-center pr-3" style={{ display: isDesktop ? 'none' : 'flex' }}>
+              {/* Logo — faded behind hamburger */}
+              <div className="absolute left-3 opacity-80 pointer-events-none">
+                <NTLogo size={42} />
+              </div>
+              {/* Hamburger */}
+              <button type="button" onClick={() => setMobileOpen(true)}
+                className="relative z-10 w-10 h-10 rounded-full cursor-pointer transition-all hover:scale-105 active:scale-95 btn-amber-pill flex items-center justify-center"
+                style={{ color: '#111827' }}
+                aria-label="Open menu">
+                <Menu className="w-5 h-5" />
+              </button>
+            </div>
           </div>
         </div>
       </header>
 
-      {/* ── Mobile full-screen overlay menu ── */}
+      {/* ── Mobile curved card menu — top positioned ── */}
       <AnimatePresence>
         {mobileOpen && !isDesktop && (
           <>
@@ -186,18 +193,20 @@ export function Navbar({
               onClick={() => setMobileOpen(false)}
             />
 
-            {/* Menu panel — slides down from top */}
+            {/* Curved card — from top */}
             <motion.div
-              initial={{ y: '-100%' }}
-              animate={{ y: 0 }}
-              exit={{ y: '-100%' }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed inset-x-0 top-0 z-50 shadow-2xl"
+              initial={{ opacity: 0, y: -20, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -16, scale: 0.97 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              className="fixed inset-x-3 top-3 z-50 shadow-2xl"
               style={{
                 background: 'rgba(255,255,255,0.98)',
                 backdropFilter: 'blur(24px)',
                 WebkitBackdropFilter: 'blur(24px)',
-                borderBottom: '1px solid rgba(245,158,11,0.2)',
+                borderRadius: '24px',
+                border: '1px solid rgba(245,158,11,0.15)',
+                boxShadow: '0 20px 60px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.5)',
               }}
             >
               {/* Top bar: logo + close */}
@@ -218,16 +227,16 @@ export function Navbar({
               </div>
 
               {/* Nav links */}
-              <nav className="px-4 py-3">
+              <nav className="px-4 py-2">
                 {navLinks.map((link, i) => (
                   <motion.a
                     key={link.href}
                     href={link.href}
                     initial={{ opacity: 0, y: -6 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.1 + i * 0.05 }}
+                    transition={{ delay: 0.08 + i * 0.04 }}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex items-center justify-between px-4 py-3.5 text-base font-semibold rounded-xl transition-all ${
+                    className={`flex items-center justify-between px-4 py-3 text-sm font-semibold rounded-xl transition-all ${
                       activeHash === link.href
                         ? 'text-[#D97706] bg-amber-50'
                         : 'text-slate-700 hover:text-[#0D2347] hover:bg-slate-50'
@@ -239,25 +248,25 @@ export function Navbar({
               </nav>
 
               {/* Bottom actions */}
-              <div className="px-5 pb-6 pt-3 border-t border-slate-100 space-y-3">
+              <div className="px-5 pb-5 pt-2 border-t border-slate-100 space-y-2.5 mt-1">
                 <a href={`tel:${contactPhone.replace(/\s+/g, '')}`}
-                  className="flex items-center gap-2 text-sm font-semibold text-slate-600 tabular-nums py-1">
-                  <Phone className="w-4 h-4 text-[#F59E0B]" />
+                  className="flex items-center gap-2 text-xs font-semibold text-slate-500 tabular-nums py-1">
+                  <Phone className="w-3.5 h-3.5 text-[#F59E0B]" />
                   {contactPhone}
                 </a>
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-2 gap-2">
                   <button type="button"
                     onClick={() => { setMobileOpen(false); customer ? onOpenCustomerDashboard() : onOpenCustomerAuth(); }}
-                    className="flex items-center justify-center gap-1.5 py-3 text-sm font-bold text-white rounded-2xl cursor-pointer"
+                    className="flex items-center justify-center gap-1.5 py-2.5 text-sm font-bold text-white rounded-2xl cursor-pointer"
                     style={{ background: '#0D2347' }}>
-                    <User className="w-4 h-4" />
+                    <User className="w-3.5 h-3.5" />
                     {customer ? 'My Portal' : 'Sign In'}
                   </button>
                   <button type="button"
                     onClick={() => { setMobileOpen(false); onScrollToBooking(); }}
-                    className="btn-amber-pill flex items-center justify-center gap-1.5 py-3 text-sm font-black rounded-2xl cursor-pointer"
+                    className="btn-amber-pill flex items-center justify-center gap-1.5 py-2.5 text-sm font-black rounded-2xl cursor-pointer"
                     style={{ color: '#111827' }}>
-                    <CalendarCheck className="w-4 h-4" />
+                    <CalendarCheck className="w-3.5 h-3.5" />
                     Book Now
                   </button>
                 </div>
