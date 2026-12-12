@@ -103,6 +103,9 @@ function mapVehicle(row: Record<string, any>) {
     fuelType: row.fuel_type,
     ratePerKm: row.rate_per_km,
     baseFare: row.base_fare,
+    ratePerKmAc: row.rate_per_km_ac ?? null,
+    ratePerKmNonAc: row.rate_per_km_non_ac ?? null,
+    driverBetta: row.driver_betta ?? null,
     imageUrl: row.image_url,
     features: row.features,
     isAvailable: Boolean(row.is_available),
@@ -1642,6 +1645,9 @@ const vehicleSchema = z.object({
   fuelType: z.string().trim().min(2).max(40).default('Diesel'),
   ratePerKm: z.coerce.number().nonnegative().default(20),
   baseFare: z.coerce.number().nonnegative().default(2500),
+  ratePerKmAc: z.coerce.number().nonnegative().nullable().optional(),
+  ratePerKmNonAc: z.coerce.number().nonnegative().nullable().optional(),
+  driverBetta: z.coerce.number().nonnegative().nullable().optional(),
   imageUrl: z.string().trim().regex(SAFE_IMAGE_REGEX, 'Image URL must be an uploaded photo, local asset, or https:// URL'),
   features: z.string().trim().max(500).default(''),
   isAvailable: z.boolean().default(true),
@@ -1655,11 +1661,15 @@ apiRouter.post('/admin/vehicles', requireAdminAuth, (req, res) => {
   const info = db.prepare(`
     INSERT INTO vehicles (
       name, category_id, model, seating_capacity, luggage_capacity,
-      transmission, fuel_type, rate_per_km, base_fare, image_url, features, is_available, featured
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      transmission, fuel_type, rate_per_km, base_fare,
+      rate_per_km_ac, rate_per_km_non_ac, driver_betta,
+      image_url, features, is_available, featured
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `).run(
     d.name, d.categoryId, d.model, d.seatingCapacity, d.luggageCapacity,
-    d.transmission, d.fuelType, d.ratePerKm, d.baseFare, d.imageUrl, d.features,
+    d.transmission, d.fuelType, d.ratePerKm, d.baseFare,
+    d.ratePerKmAc ?? null, d.ratePerKmNonAc ?? null, d.driverBetta ?? null,
+    d.imageUrl, d.features,
     d.isAvailable ? 1 : 0, d.featured ? 1 : 0
   );
 
@@ -1701,8 +1711,9 @@ apiRouter.patch('/admin/vehicles/:id', requireAdminAuth, (req, res) => {
   db.prepare(`
     UPDATE vehicles
     SET name = ?, category_id = ?, model = ?, seating_capacity = ?, luggage_capacity = ?,
-        transmission = ?, fuel_type = ?, rate_per_km = ?, base_fare = ?, image_url = ?,
-        features = ?, is_available = ?, featured = ?
+        transmission = ?, fuel_type = ?, rate_per_km = ?, base_fare = ?,
+        rate_per_km_ac = ?, rate_per_km_non_ac = ?, driver_betta = ?,
+        image_url = ?, features = ?, is_available = ?, featured = ?
     WHERE id = ?
   `).run(
     d.name ?? existing.name,
@@ -1714,6 +1725,9 @@ apiRouter.patch('/admin/vehicles/:id', requireAdminAuth, (req, res) => {
     d.fuelType ?? existing.fuel_type,
     d.ratePerKm ?? existing.rate_per_km,
     d.baseFare ?? existing.base_fare,
+    d.ratePerKmAc !== undefined ? (d.ratePerKmAc ?? null) : (existing.rate_per_km_ac ?? null),
+    d.ratePerKmNonAc !== undefined ? (d.ratePerKmNonAc ?? null) : (existing.rate_per_km_non_ac ?? null),
+    d.driverBetta !== undefined ? (d.driverBetta ?? null) : (existing.driver_betta ?? null),
     d.imageUrl ?? existing.image_url,
     d.features ?? existing.features,
     d.isAvailable !== undefined ? (d.isAvailable ? 1 : 0) : existing.is_available,

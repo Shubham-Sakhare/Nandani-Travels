@@ -13,15 +13,31 @@ export function FloatingWhatsApp({ whatsappNumber, brandName }: FloatingWhatsApp
   );
 
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="WhatsApp Enquiry"
-      className="fixed bottom-5 right-5 z-40 hidden sm:inline-flex items-center gap-2.5 px-4 py-3 bg-[#10B981] hover:bg-[#059669] text-white rounded-full shadow-[0_14px_30px_-8px_rgba(16,185,129,0.55)] transition-all duration-150 hover:-translate-y-0.5"
-    >
-      <MessageCircle className="w-4 h-4 text-white" />
-      <span className="text-xs font-bold tracking-wide hidden sm:inline whitespace-nowrap">WhatsApp Enquiry</span>
-    </a>
+    <>
+      {/* ── MOBILE: Icon-only circle, bottom-right, always visible ── */}
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp Enquiry"
+        className="sm:hidden fixed bottom-5 right-4 z-50 w-14 h-14 rounded-full flex items-center justify-center btn-amber-pill transition-all hover:scale-110 active:scale-95"
+        style={{ boxShadow: '0 6px 24px rgba(245,158,11,0.5)' }}
+      >
+        <MessageCircle className="w-6 h-6" style={{ color: '#111827' }} />
+      </a>
+
+      {/* ── DESKTOP: Pill with text, bottom-right, always visible ── */}
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp Enquiry"
+        className="hidden sm:inline-flex fixed bottom-6 right-6 z-50 items-center gap-2 px-5 py-3 rounded-full font-black text-sm text-[#111827] btn-amber-pill transition-all hover:-translate-y-1 hover:scale-105 active:scale-95"
+        style={{ boxShadow: '0 8px 24px rgba(245,158,11,0.45)' }}
+      >
+        <MessageCircle style={{ width: 18, height: 18, color: '#111827' }} />
+        <span>WhatsApp Enquiry</span>
+      </a>
+    </>
   );
 }

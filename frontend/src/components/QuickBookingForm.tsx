@@ -1,33 +1,17 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import {
-  Calendar,
-  CheckCircle2,
-  ArrowRight,
-  MessageCircle,
-  MessageSquare,
-  Search,
-  AlertCircle,
-  Database,
-  Mail,
-  Copy,
-  Check,
-  Minus,
-  Plus,
+  Calendar, CheckCircle2, ArrowRight, MessageCircle, MessageSquare,
+  Search, AlertCircle, Database, Mail, Copy, Check, Minus, Plus,
+  Shield, Send, Car,
 } from 'lucide-react';
 import {
   JOURNEY_TYPES,
-  type Booking,
-  type BookingDispatchReport,
-  type JourneyType,
-  type Vehicle,
-  type WebsiteSettings,
+  type Booking, type BookingDispatchReport, type JourneyType,
+  type Vehicle, type WebsiteSettings,
 } from '../types/index.ts';
 import {
-  apiRequest,
-  buildSmsLink,
-  buildWhatsAppLink,
-  formatBookingTimestamp,
-  normalizeIndianMobileNumber,
+  apiRequest, buildSmsLink, buildWhatsAppLink,
+  formatBookingTimestamp, normalizeIndianMobileNumber,
 } from '../lib/api.ts';
 import { useAuth } from '../context/AuthContext.tsx';
 import { PlaceAutocompleteInput } from './maps/PlaceAutocompleteInput.tsx';
@@ -50,28 +34,54 @@ interface QuickBookingFormProps {
 }
 
 function getDateOffset(days: number): string {
-  const d = new Date();
-  d.setDate(d.getDate() + days);
+  const d = new Date(); d.setDate(d.getDate() + days);
   return d.toISOString().slice(0, 10);
 }
 
+// ── Design tokens ────────────────────────────────────────────────────────────
+const GOLD = '#D4AF37';
+const GOLD_LIGHT = '#F5C842';
+const NAVY = '#0A1628';
+const BLUE_MID = '#1A3A6E';
+
+const card = [
+  'bg-white rounded-2xl p-5 space-y-4',
+  'border border-white/80',
+  'shadow-[0_2px_16px_rgba(10,22,40,0.07)]',
+].join(' ');
+
+const label = 'block text-[10px] font-black uppercase tracking-[0.14em] text-slate-400 mb-1.5';
+
+const input = [
+  'w-full px-3.5 py-2.5 text-sm bg-white rounded-xl',
+  'border border-slate-200 text-slate-800 placeholder:text-slate-400',
+  'focus:outline-none focus:border-[#1A3A6E] focus:ring-2 focus:ring-[#1A3A6E]/10',
+  'transition-all shadow-[0_1px_3px_rgba(0,0,0,0.06)]',
+].join(' ');
+
+// ── Section header ────────────────────────────────────────────────────────────
+function SectionHead({ n, title, right }: { n: number; title: string; right?: React.ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-3 flex-wrap">
+      <div className="flex items-center gap-2.5">
+        <div className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 shadow-sm"
+          style={{ background: `linear-gradient(135deg, ${NAVY}, ${BLUE_MID})` }}>
+          <span className="text-white font-black text-[11px]">{n}</span>
+        </div>
+        <span className="text-sm font-black text-slate-700">{title}</span>
+      </div>
+      {right}
+    </div>
+  );
+}
+
 export function QuickBookingForm({
-  vehicles,
-  settings,
-  preselectedVehicle,
-  initialJourneyType,
-  initialPickup,
-  initialDestination,
-  initialPickupDate,
-  onBookingCreated,
-  onBookingReset,
-  onOpenDashboard,
-  onOpenTracker,
-  compact = false,
-  inModal = false,
+  vehicles, settings, preselectedVehicle,
+  initialJourneyType, initialPickup, initialDestination, initialPickupDate,
+  onBookingCreated, onBookingReset, onOpenDashboard, onOpenTracker,
+  compact = false, inModal = false,
 }: QuickBookingFormProps) {
   const { customer, customerToken } = useAuth();
-
   const today = getDateOffset(0);
   const tomorrow = getDateOffset(1);
 
@@ -90,7 +100,6 @@ export function QuickBookingForm({
   const [vehiclePreference, setVehiclePreference] = useState(preselectedVehicle || 'Innova Crysta');
   const [additionalRequirements, setAdditionalRequirements] = useState('');
   const [routeSummary, setRouteSummary] = useState<ComputedRouteSummary | null>(null);
-
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submittedBooking, setSubmittedBooking] = useState<Booking | null>(null);
@@ -99,340 +108,197 @@ export function QuickBookingForm({
 
   useEffect(() => {
     if (customer) {
-      setCustomerName((prev) => prev || customer.fullName);
-      setCustomerPhone((prev) => prev || customer.phone);
-      setCustomerEmail((prev) => prev || customer.email);
+      setCustomerName((p) => p || customer.fullName);
+      setCustomerPhone((p) => p || customer.phone);
+      setCustomerEmail((p) => p || customer.email);
     }
   }, [customer]);
 
-  useEffect(() => {
-    if (preselectedVehicle) {
-      setVehiclePreference(preselectedVehicle);
-    }
-  }, [preselectedVehicle]);
-
-  useEffect(() => {
-    if (initialJourneyType) setJourneyType(initialJourneyType);
-  }, [initialJourneyType]);
-
-  useEffect(() => {
-    if (initialPickup) setPickupLocation(initialPickup);
-  }, [initialPickup]);
-
-  useEffect(() => {
-    if (initialDestination) setDestination(initialDestination);
-  }, [initialDestination]);
-
-  useEffect(() => {
-    if (initialPickupDate) setPickupDate(initialPickupDate);
-  }, [initialPickupDate]);
+  useEffect(() => { if (preselectedVehicle) setVehiclePreference(preselectedVehicle); }, [preselectedVehicle]);
+  useEffect(() => { if (initialJourneyType) setJourneyType(initialJourneyType); }, [initialJourneyType]);
+  useEffect(() => { if (initialPickup) setPickupLocation(initialPickup); }, [initialPickup]);
+  useEffect(() => { if (initialDestination) setDestination(initialDestination); }, [initialDestination]);
+  useEffect(() => { if (initialPickupDate) setPickupDate(initialPickupDate); }, [initialPickupDate]);
 
   const showReturnDate = journeyType === 'Round Trip' || journeyType === 'Outstation';
 
-  const vehicleOptions = useMemo(
-    () =>
-      Array.from(
-        new Set([
-          ...vehicles.map((v) => `${v.name} (${v.categoryName})`),
-          'Sedan',
-          'SUV',
-          'Innova',
-          'Innova Crysta',
-          'Tempo Traveller',
-          'Luxury Cars',
-        ])
-      ),
-    [vehicles]
-  );
+  const vehicleOptions = useMemo(() =>
+    Array.from(new Set([
+      ...vehicles.map((v) => `${v.name} (${v.categoryName})`),
+      'Sedan', 'SUV', 'Innova', 'Innova Crysta', 'Tempo Traveller', 'Luxury Cars',
+    ])), [vehicles]);
 
   const selectedVehicleObj = useMemo(() => {
     const lower = vehiclePreference.toLowerCase();
-    return (
-      vehicles.find(
-        (v) =>
-          `${v.name} (${v.categoryName})`.toLowerCase() === lower ||
-          v.name.toLowerCase() === lower ||
-          v.categoryName.toLowerCase() === lower
-      ) || null
-    );
+    return vehicles.find((v) =>
+      `${v.name} (${v.categoryName})`.toLowerCase() === lower ||
+      v.name.toLowerCase() === lower ||
+      v.categoryName.toLowerCase() === lower
+    ) || null;
   }, [vehicles, vehiclePreference]);
 
   async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setError(null);
+    e.preventDefault(); setError(null);
     const normalizedPhone = normalizeIndianMobileNumber(customerPhone);
-    if (!normalizedPhone) {
-      setError('Enter a valid 10-digit Indian mobile number (starting with 6, 7, 8, or 9).');
-      return;
-    }
+    if (!normalizedPhone) { setError('Enter a valid 10-digit Indian mobile number.'); return; }
     setSubmitting(true);
-
     try {
-      const res = await apiRequest<{
-        booking: Booking;
-        dispatchReport?: BookingDispatchReport;
-      }>('/api/bookings', {
-        method: 'POST',
-        token: customerToken,
-        body: {
-          customerName,
-          customerPhone: normalizedPhone,
-          customerEmail,
-          pickupLocation,
-          destination,
-          journeyType,
-          pickupDate,
-          pickupTime,
-          returnDate: showReturnDate && returnDate ? returnDate : null,
-          passengers: Number(passengers),
-          vehiclePreference,
-          distanceKm: routeSummary?.distanceKm ?? null,
-          durationText: routeSummary?.durationText ?? null,
-          estimatedPrice: routeSummary?.estimatedPrice ?? null,
-          additionalRequirements: additionalRequirements.trim() || null,
-        },
-      });
-
+      const res = await apiRequest<{ booking: Booking; dispatchReport?: BookingDispatchReport }>(
+        '/api/bookings', {
+          method: 'POST', token: customerToken,
+          body: {
+            customerName, customerPhone: normalizedPhone, customerEmail,
+            pickupLocation, destination, journeyType, pickupDate, pickupTime,
+            returnDate: showReturnDate && returnDate ? returnDate : null,
+            passengers: Number(passengers), vehiclePreference,
+            distanceKm: routeSummary?.distanceKm ?? null,
+            durationText: routeSummary?.durationText ?? null,
+            estimatedPrice: routeSummary?.estimatedPrice ?? null,
+            additionalRequirements: additionalRequirements.trim() || null,
+          },
+        }
+      );
       setSubmittedBooking(res.booking);
       setDispatchReport(res.dispatchReport || null);
       onBookingCreated?.(res.booking);
     } catch (err: any) {
-      setError(err?.message || 'Unable to submit booking enquiry. Please review all required fields.');
-    } finally {
-      setSubmitting(false);
-    }
+      setError(err?.message || 'Unable to submit enquiry. Please check all fields.');
+    } finally { setSubmitting(false); }
   }
 
   function resetForm() {
-    setSubmittedBooking(null);
-    setDispatchReport(null);
-    onBookingReset?.();
-    setPickupLocation('');
-    setPickupCoords(null);
-    setDestination('');
-    setDestinationCoords(null);
-    setReturnDate('');
-    setAdditionalRequirements('');
-    setRouteSummary(null);
-    setError(null);
+    setSubmittedBooking(null); setDispatchReport(null); onBookingReset?.();
+    setPickupLocation(''); setPickupCoords(null);
+    setDestination(''); setDestinationCoords(null);
+    setReturnDate(''); setAdditionalRequirements('');
+    setRouteSummary(null); setError(null);
   }
 
   async function copyBookingRef(refId: string) {
-    try {
-      await navigator.clipboard.writeText(refId);
-      setCopiedId(true);
-      setTimeout(() => setCopiedId(false), 2000);
-    } catch {
-      // Ignore if clipboard API restricted
-    }
+    try { await navigator.clipboard.writeText(refId); setCopiedId(true); setTimeout(() => setCopiedId(false), 2000); }
+    catch { /* ignore */ }
   }
 
+  // ── Success screen ────────────────────────────────────────────────────────
   if (submittedBooking) {
-    const adminWhatsAppTarget = settings.whatsappNumber || settings.adminNotificationPhone;
-    const adminSmsTarget = settings.adminNotificationPhone || settings.contactPhone;
-
-    const alertMessage = [
+    const adminWA = settings.whatsappNumber || settings.adminNotificationPhone;
+    const adminSms = settings.adminNotificationPhone || settings.contactPhone;
+    const alertMsg = [
       `NEW BOOKING ENQUIRY — ${settings.brandName}`,
       `Ref: ${submittedBooking.bookingId}`,
       `Customer: ${submittedBooking.customerName} (${submittedBooking.customerPhone})`,
       `Route: ${submittedBooking.pickupLocation} -> ${submittedBooking.destination}`,
       `Journey: ${submittedBooking.journeyType} | ${submittedBooking.pickupDate} at ${submittedBooking.pickupTime}`,
       `Vehicle: ${submittedBooking.vehiclePreference} | Pax: ${submittedBooking.passengers}`,
-      submittedBooking.distanceKm
-        ? `Distance: ${submittedBooking.distanceKm} km${submittedBooking.durationText ? ` (${submittedBooking.durationText})` : ''}`
-        : '',
-      submittedBooking.estimatedPrice
-        ? `Indicative Fare: INR ${submittedBooking.estimatedPrice.toLocaleString('en-IN')}`
-        : '',
-    ]
-      .filter(Boolean)
-      .join('\n');
+      submittedBooking.distanceKm ? `Distance: ${submittedBooking.distanceKm} km` : '',
+      submittedBooking.estimatedPrice ? `Fare: INR ${submittedBooking.estimatedPrice.toLocaleString('en-IN')}` : '',
+    ].filter(Boolean).join('\n');
 
     const autoReplyText =
       dispatchReport?.customerAutoReply?.messageText ||
-      `Namaste ${submittedBooking.customerName}, thank you for choosing ${settings.brandName}! Your booking enquiry ${submittedBooking.bookingId} (${submittedBooking.pickupLocation} to ${submittedBooking.destination} on ${submittedBooking.pickupDate} at ${submittedBooking.pickupTime}) has been received. Our dispatch desk will confirm shortly.`;
+      `Namaste ${submittedBooking.customerName}, thank you for choosing ${settings.brandName}! Your enquiry ${submittedBooking.bookingId} has been received. Our dispatch desk will confirm shortly.`;
 
-    const channelLabel = (status?: 'sent' | 'not_configured' | 'failed') => {
-      if (status === 'sent') return { text: 'Sent Automatically', tone: 'text-emerald-700' };
-      if (status === 'failed') return { text: 'Delivery Retry Needed', tone: 'text-red-700' };
-      return { text: 'Logged (Gateway Pending)', tone: 'text-[#8A6A2C]' };
-    };
-
-    const emailSt = channelLabel(dispatchReport?.customerAutoReply?.email.status);
-    const waSt = channelLabel(dispatchReport?.customerAutoReply?.whatsapp.status);
-    const smsSt = channelLabel(dispatchReport?.customerAutoReply?.sms.status);
+    const chLabel = (s?: 'sent' | 'not_configured' | 'failed') =>
+      s === 'sent' ? { t: 'Sent', c: 'text-emerald-600' } :
+      s === 'failed' ? { t: 'Failed', c: 'text-red-500' } :
+      { t: 'Pending', c: 'text-amber-600' };
 
     return (
-      <div className="bg-white border border-[#E6E2D8] rounded-lg p-6 sm:p-8 lg:p-10 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 pb-6 border-b border-[#E6E2D8]">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 text-emerald-700 text-sm font-semibold">
-              <CheckCircle2 className="w-5 h-5" />
-              <span>Booking Enquiry Submitted Successfully</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <h3 className="font-serif-display text-3xl font-semibold text-[#111113]">
-                Reference{' '}
-                <span className="font-mono text-2xl tabular-nums text-[#8A6A2C]">
-                  {submittedBooking.bookingId}
-                </span>
-              </h3>
-              <button
-                type="button"
-                onClick={() => void copyBookingRef(submittedBooking.bookingId)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-neutral-700 border border-[#DDD7CB] hover:border-[#111113] rounded transition-colors cursor-pointer"
-              >
-                {copiedId ? <Check className="w-3.5 h-3.5 text-emerald-700" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedId ? 'Copied' : 'Copy ID'}</span>
-              </button>
-            </div>
-            <p className="text-sm text-neutral-600 max-w-2xl leading-relaxed">
-              Your request is saved in our Admin Panel as <strong>New Enquiry</strong>. Tap WhatsApp below to chat directly with our dispatch desk at <span className="font-semibold text-[#111113] tabular-nums">{settings.contactPhone}</span> for fastest confirmation.
-            </p>
-            <div className="max-w-2xl rounded-md border border-[#E6E2D8] bg-[#FAF9F6] px-3.5 py-3 text-xs leading-relaxed text-neutral-700">
-              <strong>Want to see full booking details later?</strong> Create an account or sign in with the same email entered in this booking to see it in My Dashboard. If you continue as a guest, use the Booking Reference ID above and the same email or mobile number in Track Booking.
-            </div>
-            <p className="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-500">
-              <Calendar className="h-3.5 w-3.5 text-[#8A6A2C]" />
-              Booking placed: {formatBookingTimestamp(submittedBooking.createdAt)}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={resetForm}
-            className="text-sm font-medium text-neutral-600 hover:text-[#111113] underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer self-start"
-          >
-            New Enquiry
-          </button>
-        </div>
-
-        {/* Route & Itinerary Summary */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 text-sm border-b border-[#EFECE5]">
-          <div>
-            <p className="text-xs text-neutral-500 mb-1">Route &amp; Journey</p>
-            <p className="font-semibold text-[#111113]">
-              {submittedBooking.pickupLocation} &rarr; {submittedBooking.destination}
-            </p>
-            <p className="text-neutral-600 mt-0.5 tabular-nums">
-              {submittedBooking.journeyType} · {submittedBooking.passengers} Passengers
-              {submittedBooking.distanceKm ? ` · ${submittedBooking.distanceKm} km` : ''}
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-neutral-500 mb-1">Pickup Schedule</p>
-            <p className="font-semibold text-[#111113] tabular-nums">
-              {submittedBooking.pickupDate} at {submittedBooking.pickupTime}
-            </p>
-            {submittedBooking.returnDate && (
-              <p className="text-neutral-600 mt-0.5 tabular-nums">Return: {submittedBooking.returnDate}</p>
-            )}
-            {submittedBooking.durationText && (
-              <p className="text-neutral-500 text-xs mt-0.5">Est. Drive Time: {submittedBooking.durationText}</p>
-            )}
-          </div>
-          <div>
-            <p className="text-xs text-neutral-500 mb-1">Selected Vehicle &amp; Estimate</p>
-            <p className="font-semibold text-[#111113]">{submittedBooking.vehiclePreference}</p>
-            {submittedBooking.estimatedPrice ? (
-              <p className="text-[#8A6A2C] font-mono font-semibold mt-0.5 tabular-nums">
-                Est. ₹{submittedBooking.estimatedPrice.toLocaleString('en-IN')}
+      <div className="space-y-4">
+        {/* Success banner */}
+        <div className="rounded-2xl p-6 border-2 border-emerald-200 bg-gradient-to-br from-emerald-50 to-green-50 shadow-sm">
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-2 text-emerald-700 text-sm font-bold">
+                <CheckCircle2 className="w-5 h-5" /> Booking Enquiry Submitted
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <h3 className="text-2xl font-black text-slate-900">
+                  Ref: <span className="font-mono" style={{ color: BLUE_MID }}>{submittedBooking.bookingId}</span>
+                </h3>
+                <button type="button" onClick={() => void copyBookingRef(submittedBooking.bookingId)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-slate-600 bg-white border border-slate-200 hover:border-slate-400 rounded-lg cursor-pointer transition-colors">
+                  {copiedId ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
+                  {copiedId ? 'Copied' : 'Copy'}
+                </button>
+              </div>
+              <p className="text-sm text-slate-600 max-w-xl leading-relaxed">
+                Saved as <strong>New Enquiry</strong>. WhatsApp our dispatch desk at{' '}
+                <span className="font-semibold tabular-nums">{settings.contactPhone}</span> for instant confirmation.
               </p>
-            ) : (
-              <p className="text-neutral-600 mt-0.5">{submittedBooking.customerEmail}</p>
-            )}
+              <p className="inline-flex items-center gap-1.5 text-xs text-slate-500">
+                <Calendar className="h-3.5 w-3.5" style={{ color: GOLD }} />
+                {formatBookingTimestamp(submittedBooking.createdAt)}
+              </p>
+            </div>
+            <button type="button" onClick={resetForm}
+              className="text-xs font-bold px-3.5 py-2 rounded-xl border cursor-pointer transition-all hover:-translate-y-0.5 whitespace-nowrap shrink-0 self-start btn-amber-pill"
+              style={{ color: '#111827' }}>
+              + New Enquiry
+            </button>
           </div>
         </div>
 
-        {/* Instant Customer Auto-Reply Confirmation */}
-        <div className="bg-[#FAF9F6] border border-[#E6E2D8] rounded-lg p-5 space-y-4">
+        {/* Summary */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          {[
+            { label: 'Route', primary: `${submittedBooking.pickupLocation} → ${submittedBooking.destination}`, secondary: `${submittedBooking.journeyType} · ${submittedBooking.passengers} Pax${submittedBooking.distanceKm ? ` · ${submittedBooking.distanceKm} km` : ''}` },
+            { label: 'Schedule', primary: `${submittedBooking.pickupDate} · ${submittedBooking.pickupTime}`, secondary: submittedBooking.returnDate ? `Return: ${submittedBooking.returnDate}` : submittedBooking.durationText ?? '' },
+            { label: 'Vehicle & Fare', primary: submittedBooking.vehiclePreference, secondary: submittedBooking.estimatedPrice ? `Est. ₹${submittedBooking.estimatedPrice.toLocaleString('en-IN')}` : submittedBooking.customerEmail, gold: !!submittedBooking.estimatedPrice },
+          ].map(({ label: lbl, primary, secondary, gold }) => (
+            <div key={lbl} className={card}>
+              <p className="text-[9px] font-black uppercase tracking-[0.16em] text-slate-400">{lbl}</p>
+              <p className="font-bold text-slate-900 text-sm leading-snug mt-1">{primary}</p>
+              {secondary && <p className={`text-xs mt-0.5 ${gold ? 'font-black font-mono' : 'text-slate-500'}`} style={gold ? { color: GOLD } : {}}>{secondary}</p>}
+            </div>
+          ))}
+        </div>
+
+        {/* Auto-reply panel */}
+        <div className={card + ' !space-y-3'}>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#8A6A2C]">
-              Customer Auto-Reply Confirmation
-            </p>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-neutral-600">
-              <span className="inline-flex items-center gap-1">
-                <Mail className="w-3.5 h-3.5 text-[#8A6A2C]" />
-                <span>Email:</span>
-                <strong className={emailSt.tone}>{emailSt.text}</strong>
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1">
-                <MessageCircle className="w-3.5 h-3.5 text-[#8A6A2C]" />
-                <span>WhatsApp:</span>
-                <strong className={waSt.tone}>{waSt.text}</strong>
-              </span>
-              <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1">
-                <MessageSquare className="w-3.5 h-3.5 text-[#8A6A2C]" />
-                <span>SMS:</span>
-                <strong className={smsSt.tone}>{smsSt.text}</strong>
-              </span>
+            <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Auto-Reply Status</p>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
+              {[{ icon: Mail, lbl: 'Email', st: chLabel(dispatchReport?.customerAutoReply?.email.status) },
+                { icon: MessageCircle, lbl: 'WA', st: chLabel(dispatchReport?.customerAutoReply?.whatsapp.status) },
+                { icon: MessageSquare, lbl: 'SMS', st: chLabel(dispatchReport?.customerAutoReply?.sms.status) },
+              ].map(({ icon: Icon, lbl, st }) => (
+                <span key={lbl} className="inline-flex items-center gap-1">
+                  <Icon className="w-3 h-3" style={{ color: BLUE_MID }} />
+                  {lbl}: <strong className={st.c}>{st.t}</strong>
+                </span>
+              ))}
             </div>
           </div>
-
-          <p className="text-xs sm:text-sm text-neutral-700 whitespace-pre-line leading-relaxed bg-white border border-[#EFECE5] rounded-md p-4">
-            {autoReplyText}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-neutral-600">
-            <span className="inline-flex items-center gap-1.5 font-medium text-emerald-700">
-              <Database className="w-3.5 h-3.5" />
-              <span>Admin Panel &amp; Backend Entry Saved</span>
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              Admin WhatsApp Alert:{' '}
-              <strong className={dispatchReport?.adminWhatsApp.status === 'sent' ? 'text-emerald-700' : 'text-[#8A6A2C]'}>
-                {dispatchReport?.adminWhatsApp.status === 'sent' ? 'Delivered' : '1-Click WhatsApp Ready'}
-              </strong>
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              Admin SMS Alert:{' '}
-              <strong className={dispatchReport?.adminSms.status === 'sent' ? 'text-emerald-700' : 'text-[#8A6A2C]'}>
-                {dispatchReport?.adminSms.status === 'sent' ? 'Delivered' : '1-Click SMS Ready'}
-              </strong>
-            </span>
+          <p className="text-sm text-slate-600 leading-relaxed bg-slate-50 rounded-xl px-4 py-3 border border-slate-100 whitespace-pre-line">{autoReplyText}</p>
+          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
+            <span className="inline-flex items-center gap-1 text-emerald-600 font-semibold"><Database className="w-3 h-3" /> Admin Panel Saved</span>
+            <span>· WA Alert: <strong className={dispatchReport?.adminWhatsApp.status === 'sent' ? 'text-emerald-600' : 'text-amber-600'}>{dispatchReport?.adminWhatsApp.status === 'sent' ? 'Delivered' : 'Ready'}</strong></span>
           </div>
         </div>
 
-        {/* Instant Customer & Admin Actions */}
-        <div className="pt-2 flex flex-wrap items-center gap-3">
-          <a
-            href={buildWhatsAppLink(adminWhatsAppTarget, alertMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-[#09090B] bg-[#C6A15B] hover:bg-[#D5B26E] rounded-md transition-colors whitespace-nowrap"
-          >
-            <MessageCircle className="w-4 h-4" />
-            <span>Confirm on WhatsApp ({settings.contactPhone})</span>
+        {/* Actions */}
+        <div className="flex flex-wrap gap-3">
+          <a href={buildWhatsAppLink(adminWA, alertMsg)} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-black rounded-2xl transition-all hover:-translate-y-0.5 whitespace-nowrap btn-amber-pill"
+            style={{ color: '#111827' }}>
+            <MessageCircle className="w-4 h-4" /> Confirm on WhatsApp
           </a>
-
-          <a
-            href={buildSmsLink(adminSmsTarget, alertMessage)}
-            className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#111113] hover:bg-neutral-800 rounded-md transition-colors whitespace-nowrap"
-          >
-            <MessageSquare className="w-4 h-4 text-[#C6A15B]" />
-            <span>Send Admin SMS</span>
+          <a href={buildSmsLink(adminSms, alertMsg)}
+            className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold bg-white border border-slate-200 hover:border-slate-400 text-slate-700 rounded-2xl transition-colors whitespace-nowrap shadow-sm">
+            <MessageSquare className="w-4 h-4" style={{ color: BLUE_MID }} /> Admin SMS
           </a>
-
           {customer && onOpenDashboard ? (
-            <button
-              type="button"
-              onClick={onOpenDashboard}
-              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#111113] border border-[#DDD7CB] hover:border-[#111113] rounded-md transition-colors whitespace-nowrap cursor-pointer"
-            >
-              <span>View in My Dashboard</span>
-              <ArrowRight className="w-4 h-4" />
+            <button type="button" onClick={onOpenDashboard}
+              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold rounded-2xl border cursor-pointer transition-all hover:-translate-y-0.5 whitespace-nowrap bg-white shadow-sm"
+              style={{ color: BLUE_MID, borderColor: `${BLUE_MID}30` }}>
+              Dashboard <ArrowRight className="w-4 h-4" />
             </button>
           ) : onOpenTracker ? (
-            <button
-              type="button"
-              onClick={() => onOpenTracker(submittedBooking.bookingId)}
-              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#111113] border border-[#DDD7CB] hover:border-[#111113] rounded-md transition-colors whitespace-nowrap cursor-pointer"
-            >
-              <Search className="w-4 h-4" />
-              <span>Track Booking Status</span>
+            <button type="button" onClick={() => onOpenTracker(submittedBooking.bookingId)}
+              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold rounded-2xl border cursor-pointer transition-all hover:-translate-y-0.5 whitespace-nowrap bg-white shadow-sm"
+              style={{ color: BLUE_MID, borderColor: `${BLUE_MID}30` }}>
+              <Search className="w-4 h-4" /> Track Booking
             </button>
           ) : null}
         </div>
@@ -440,338 +306,195 @@ export function QuickBookingForm({
     );
   }
 
-  const formContent = (
-    <form
-      onSubmit={handleSubmit}
-      className={
-        compact
-          ? 'space-y-6'
-          : 'bg-white border border-[#E6E2D8] rounded-lg p-5 sm:p-7 space-y-6 h-full flex flex-col justify-between'
-      }
-    >
-      <div className="space-y-6">
-        {!compact && !inModal && (
-          <div className="pb-5 border-b border-[#E6E2D8] space-y-1.5">
-            <p className="text-xs font-semibold tracking-[0.18em] text-[#8A6A2C]">
-              Reserve Your Chauffeur
-            </p>
-            <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#111113]">
-              Quick Booking Enquiry
-            </h2>
-            <p className="text-sm text-neutral-600">
-              Simple 3-part enquiry with live route distance, fare preview, and instant customer auto-reply.
-            </p>
-          </div>
-        )}
+  // ── Form ─────────────────────────────────────────────────────────────────
+  const form = (
+    <form onSubmit={handleSubmit} className={compact ? 'space-y-5' : 'space-y-4'}>
+      {/* Standalone header */}
+      {!compact && !inModal && (
+        <div className="pb-4 space-y-1">
+          <p className="text-xs font-black uppercase tracking-widest" style={{ color: GOLD }}>Reserve Your Chauffeur</p>
+          <h2 className="text-3xl font-black text-slate-900">Quick Booking Enquiry</h2>
+          <p className="text-sm text-slate-500">Live route, fare preview, and instant auto-reply.</p>
+        </div>
+      )}
 
-        {error && (
-          <div
-            className="flex items-start gap-2.5 p-4 bg-red-50 border border-red-200 rounded-md text-sm text-red-800"
-            role="alert"
-          >
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-            <span>{error}</span>
-          </div>
-        )}
+      {error && (
+        <div className="flex items-start gap-2.5 p-4 rounded-2xl text-sm text-red-700 bg-red-50 border border-red-200" role="alert">
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-500" />{error}
+        </div>
+      )}
 
-        {/* Section 01: Route & Journey */}
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-semibold text-[#111113]">
-              <span className="font-mono text-[#8A6A2C] mr-1.5">01.</span>
-              Trip Type &amp; Route
-            </p>
-            <div className="inline-flex flex-wrap gap-1 p-1 bg-[#F2EFE9] rounded-md">
-              {JOURNEY_TYPES.map((type) => (
-                <button
-                  key={type}
-                  type="button"
-                  onClick={() => setJourneyType(type)}
-                  className={`px-3.5 py-1.5 text-xs font-semibold rounded transition-colors cursor-pointer whitespace-nowrap ${
-                    journeyType === type
-                      ? 'bg-[#111113] text-[#E5C989]'
-                      : 'text-neutral-700 hover:text-[#111113]'
+      {/* ── 01 Trip Type & Route ── */}
+      <div className={card}>
+        <SectionHead n={1} title="Trip Type & Vehicle"
+          right={
+            <div className="flex flex-wrap gap-1.5">
+              {JOURNEY_TYPES.map((t) => (
+                <button key={t} type="button" onClick={() => setJourneyType(t)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer whitespace-nowrap ${
+                    journeyType === t ? 'btn-amber-pill' : ''
                   }`}
-                >
-                  {type}
+                  style={journeyType === t
+                    ? { color: '#111827' }
+                    : { background: '#F1F4FF', color: '#475569', border: '1px solid #E2E8F0' }}>
+                  {t}
                 </button>
               ))}
             </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <PlaceAutocompleteInput
-              id="bk-pickup"
-              label="Pickup Location *"
-              required
-              value={pickupLocation}
-              placeholder="Airport, Hotel, Railway Station, or Address"
-              onChangeText={(txt) => {
-                setPickupLocation(txt);
-                setPickupCoords(null);
-              }}
-              onPlaceSelected={(place) => {
-                setPickupLocation(place.address);
-                setPickupCoords(place.location);
-              }}
-            />
-            <PlaceAutocompleteInput
-              id="bk-dest"
-              label="Drop / Destination *"
-              required
-              value={destination}
-              placeholder="City, Resort, Office, or Airport"
-              onChangeText={(txt) => {
-                setDestination(txt);
-                setDestinationCoords(null);
-              }}
-              onPlaceSelected={(place) => {
-                setDestination(place.address);
-                setDestinationCoords(place.location);
-              }}
-            />
-          </div>
+          }
+        />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <PlaceAutocompleteInput
+            id="bk-pickup" label="Pickup Location *" required value={pickupLocation}
+            placeholder="Airport, Hotel, Railway Station..."
+            onChangeText={(t) => { setPickupLocation(t); setPickupCoords(null); }}
+            onPlaceSelected={(p) => { setPickupLocation(p.address); setPickupCoords(p.location); }}
+          />
+          <PlaceAutocompleteInput
+            id="bk-dest" label="Drop / Destination *" required value={destination}
+            placeholder="City, Resort, Office, or Airport"
+            onChangeText={(t) => { setDestination(t); setDestinationCoords(null); }}
+            onPlaceSelected={(p) => { setDestination(p.address); setDestinationCoords(p.location); }}
+          />
         </div>
+      </div>
 
-        {/* Section 02: Date, Time & Vehicle */}
-        <div className="space-y-4 pt-5 border-t border-[#EFECE5]">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-semibold text-[#111113]">
-              <span className="font-mono text-[#8A6A2C] mr-1.5">02.</span>
-              Date, Passengers &amp; Vehicle
-            </p>
-            <div className="flex items-center gap-1.5 text-xs">
-              <button
-                type="button"
-                onClick={() => setPickupDate(today)}
-                className={`px-2.5 py-1 rounded border transition-colors cursor-pointer ${
-                  pickupDate === today
-                    ? 'bg-[#111113] text-white border-[#111113]'
-                    : 'bg-[#FAF9F6] text-neutral-700 border-[#DDD7CB] hover:border-[#111113]'
-                }`}
-              >
-                Today
-              </button>
-              <button
-                type="button"
-                onClick={() => setPickupDate(tomorrow)}
-                className={`px-2.5 py-1 rounded border transition-colors cursor-pointer ${
-                  pickupDate === tomorrow
-                    ? 'bg-[#111113] text-white border-[#111113]'
-                    : 'bg-[#FAF9F6] text-neutral-700 border-[#DDD7CB] hover:border-[#111113]'
-                }`}
-              >
-                Tomorrow
-              </button>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label htmlFor="bk-date" className="block text-xs font-semibold text-neutral-700 mb-1.5">
-                Pickup Date *
-              </label>
-              <input
-                id="bk-date"
-                type="date"
-                required
-                min={today}
-                value={pickupDate}
-                onChange={(e) => setPickupDate(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md text-[#111113] focus:outline-none focus:border-[#8A6A2C] focus:bg-white tabular-nums"
-              />
-            </div>
-            <div>
-              <label htmlFor="bk-time" className="block text-xs font-semibold text-neutral-700 mb-1.5">
-                Pickup Time *
-              </label>
-              <input
-                id="bk-time"
-                type="time"
-                required
-                value={pickupTime}
-                onChange={(e) => setPickupTime(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md text-[#111113] focus:outline-none focus:border-[#8A6A2C] focus:bg-white tabular-nums"
-              />
-            </div>
-            <div>
-              <label htmlFor="bk-return" className="block text-xs font-semibold text-neutral-700 mb-1.5">
-                Return Date {journeyType === 'Round Trip' ? '*' : '(Optional)'}
-              </label>
-              <input
-                id="bk-return"
-                type="date"
-                min={pickupDate || today}
-                required={journeyType === 'Round Trip'}
-                disabled={!showReturnDate}
-                value={showReturnDate ? returnDate : ''}
-                onChange={(e) => setReturnDate(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md text-[#111113] disabled:opacity-45 focus:outline-none focus:border-[#8A6A2C] focus:bg-white tabular-nums"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <span className="block text-xs font-semibold text-neutral-700 mb-1.5">
-                Passengers *
-              </span>
-              <div className="flex items-center justify-between bg-[#FAF9F6] border border-[#DDD7CB] rounded-md h-[42px] px-1.5">
-                <button
-                  type="button"
-                  onClick={() => setPassengers((p) => Math.max(1, p - 1))}
-                  aria-label="Decrease passengers"
-                  className="w-8 h-8 inline-flex items-center justify-center rounded text-neutral-700 hover:bg-[#EFECE5] cursor-pointer"
-                >
-                  <Minus className="w-4 h-4" />
+      {/* ── 02 Date, Time, Vehicle ── */}
+      <div className={card}>
+        <SectionHead n={2} title="Date, Passenger & Time"
+          right={
+            <div className="flex gap-1.5">
+              {[{ l: 'Today', v: today }, { l: 'Tomorrow', v: tomorrow }].map(({ l, v }) => (
+                <button key={l} type="button" onClick={() => setPickupDate(v)}
+                  className={`px-3 py-1.5 text-xs font-black rounded-full border transition-all cursor-pointer ${pickupDate === v ? 'btn-amber-pill border-transparent' : ''}`}
+                  style={pickupDate === v
+                    ? { color: '#111827' }
+                    : { background: 'white', color: '#64748B', borderColor: '#E2E8F0' }}>
+                  {l}
                 </button>
-                <span className="font-mono text-sm font-semibold text-[#111113] tabular-nums">
-                  {passengers}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setPassengers((p) => Math.min(40, p + 1))}
-                  aria-label="Increase passengers"
-                  className="w-8 h-8 inline-flex items-center justify-center rounded text-neutral-700 hover:bg-[#EFECE5] cursor-pointer"
-                >
-                  <Plus className="w-4 h-4" />
-                </button>
-              </div>
+              ))}
             </div>
-
-            <div className="sm:col-span-2">
-              <label htmlFor="bk-vehicle" className="block text-xs font-semibold text-neutral-700 mb-1.5">
-                Preferred Car / Fleet *
-              </label>
-              <select
-                id="bk-vehicle"
-                required
-                value={vehiclePreference}
-                onChange={(e) => setVehiclePreference(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md text-[#111113] focus:outline-none focus:border-[#8A6A2C] focus:bg-white"
-              >
-                {vehicleOptions.map((opt) => (
-                  <option key={opt} value={opt}>
-                    {opt}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-        </div>
-
-        {/* Section 03: Customer Contact Details */}
-        <div className="space-y-4 pt-5 border-t border-[#EFECE5]">
-          <p className="text-xs font-semibold text-[#111113]">
-            <span className="font-mono text-[#8A6A2C] mr-1.5">03.</span>
-            Your Contact Details (for Instant Auto-Reply)
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label htmlFor="bk-name" className="block text-xs font-semibold text-neutral-700 mb-1.5">
-                Full Name *
-              </label>
-              <input
-                id="bk-name"
-                type="text"
-                required
-                value={customerName}
-                onChange={(e) => setCustomerName(e.target.value)}
-                placeholder="e.g. Aarav Sharma"
-                className="w-full px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md text-[#111113] placeholder:text-neutral-400 focus:outline-none focus:border-[#8A6A2C] focus:bg-white transition-colors"
-              />
-            </div>
-            <div>
-              <label htmlFor="bk-phone" className="block text-xs font-semibold text-neutral-700 mb-1.5">
-                Mobile / WhatsApp *
-              </label>
-              <input
-                id="bk-phone"
-                type="tel"
-                required
-                value={customerPhone}
-                onChange={(e) => setCustomerPhone(e.target.value)}
-                maxLength={18}
-                inputMode="tel"
-                autoComplete="tel"
-                placeholder="9096337434 or +91 90963 37434"
-                className="w-full px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md text-[#111113] placeholder:text-neutral-400 focus:outline-none focus:border-[#8A6A2C] focus:bg-white transition-colors tabular-nums"
-              />
-              <p className="mt-1 text-[11px] text-neutral-500">Enter exactly 10 valid Indian mobile digits; +91 prefix is accepted.</p>
-            </div>
-            <div>
-              <label htmlFor="bk-email" className="block text-xs font-semibold text-neutral-700 mb-1.5">
-                Email Address *
-              </label>
-              <input
-                id="bk-email"
-                type="email"
-                required
-                maxLength={160}
-                autoComplete="email"
-                spellCheck={false}
-                value={customerEmail}
-                onChange={(e) => setCustomerEmail(e.target.value)}
-                placeholder="name@example.com"
-                className="w-full px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md text-[#111113] placeholder:text-neutral-400 focus:outline-none focus:border-[#8A6A2C] focus:bg-white transition-colors"
-              />
-            </div>
-          </div>
-
+          }
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label htmlFor="bk-notes" className="block text-xs font-semibold text-neutral-700 mb-1.5">
-              Special Instructions (Optional)
+            <label htmlFor="bk-date" className={label}>Pickup Date *</label>
+            <input id="bk-date" type="date" required min={today} value={pickupDate}
+              onChange={(e) => setPickupDate(e.target.value)} className={input + ' tabular-nums'} />
+          </div>
+          <div>
+            <label htmlFor="bk-time" className={label}>Pickup Time *</label>
+            <input id="bk-time" type="time" required value={pickupTime}
+              onChange={(e) => setPickupTime(e.target.value)} className={input + ' tabular-nums'} />
+          </div>
+          <div>
+            <label htmlFor="bk-vehicle" className={label}>Vehicle Type *</label>
+            <select id="bk-vehicle" required value={vehiclePreference}
+              onChange={(e) => setVehiclePreference(e.target.value)} className={input}>
+              {vehicleOptions.map((o) => <option key={o} value={o}>{o}</option>)}
+            </select>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {/* Passengers stepper */}
+          <div>
+            <span className={label}>Passengers *</span>
+            <div className="flex items-center justify-between bg-white border border-slate-200 rounded-xl h-[42px] px-2 shadow-[0_1px_3px_rgba(0,0,0,0.06)]">
+              <button type="button" onClick={() => setPassengers((p) => Math.max(1, p - 1))}
+                aria-label="Less" className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-100 cursor-pointer transition-colors">
+                <Minus className="w-4 h-4" />
+              </button>
+              <span className="font-mono font-black text-slate-900 tabular-nums">{passengers}</span>
+              <button type="button" onClick={() => setPassengers((p) => Math.min(40, p + 1))}
+                aria-label="More" className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-100 cursor-pointer transition-colors">
+                <Plus className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="bk-return" className={label}>
+              Return Date {journeyType === 'Round Trip' ? '*' : '(Optional)'}
             </label>
-            <input
-              id="bk-notes"
-              type="text"
-              value={additionalRequirements}
-              onChange={(e) => setAdditionalRequirements(e.target.value)}
-              placeholder="Flight number, extra luggage, child seat, or multiple stops..."
-              className="w-full px-3.5 py-2.5 text-sm bg-[#FAF9F6] border border-[#DDD7CB] rounded-md text-[#111113] placeholder:text-neutral-400 focus:outline-none focus:border-[#8A6A2C] focus:bg-white transition-colors"
-            />
+            <input id="bk-return" type="date" min={pickupDate || today}
+              required={journeyType === 'Round Trip'} disabled={!showReturnDate}
+              value={showReturnDate ? returnDate : ''} onChange={(e) => setReturnDate(e.target.value)}
+              className={input + ' tabular-nums disabled:opacity-40 disabled:cursor-not-allowed'} />
           </div>
         </div>
       </div>
 
-      <div className="pt-4 border-t border-[#EFECE5] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div className="space-y-1.5">
-          <p className="text-xs text-neutral-500 flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-[#8A6A2C] shrink-0" />
-            <span>Zero advance needed. Instant auto-reply &amp; WhatsApp confirmation.</span>
-          </p>
-          <p className="max-w-2xl text-[11px] leading-relaxed text-neutral-500">
-            For My Dashboard, sign in or create an account with the same email used for this booking. Guest users can track with the Booking Reference ID and booking email or mobile.
-          </p>
+      {/* ── 03 Contact Details ── */}
+      <div className={card}>
+        <SectionHead n={3} title="Your Contact Details · Instant Auto-Reply" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label htmlFor="bk-name" className={label}>Full Name *</label>
+            <input id="bk-name" type="text" required value={customerName}
+              onChange={(e) => setCustomerName(e.target.value)}
+              placeholder="e.g. Aarav Sharma" className={input} />
+          </div>
+          <div>
+            <label htmlFor="bk-phone" className={label}>Mobile / WhatsApp *</label>
+            <input id="bk-phone" type="tel" required value={customerPhone}
+              onChange={(e) => setCustomerPhone(e.target.value)}
+              maxLength={18} inputMode="tel" autoComplete="tel"
+              placeholder="+91 90963 37434" className={input + ' tabular-nums'} />
+            <p className="mt-1 text-[10px] text-slate-400">Valid 10-digit Indian mobile; +91 prefix accepted.</p>
+          </div>
+          <div>
+            <label htmlFor="bk-email" className={label}>Email Address *</label>
+            <input id="bk-email" type="email" required maxLength={160} autoComplete="email"
+              spellCheck={false} value={customerEmail}
+              onChange={(e) => setCustomerEmail(e.target.value)}
+              placeholder="name@example.com" className={input} />
+          </div>
         </div>
-        <button
-          type="submit"
-          disabled={submitting}
-          className="inline-flex items-center justify-center gap-2 px-7 py-3 text-sm font-semibold text-[#09090B] bg-[#C6A15B] hover:bg-[#D5B26E] disabled:opacity-60 rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
-        >
-          <span>{submitting ? 'Submitting Enquiry...' : 'Submit Booking Enquiry'}</span>
-          <ArrowRight className="w-4 h-4" />
+        <div className="flex items-center gap-2 text-xs text-slate-500 pt-1">
+          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" style={{ color: BLUE_MID }} />
+          We'll use this to send booking updates and confirmations.
+        </div>
+        <div>
+          <label htmlFor="bk-notes" className={label}>Special Instructions (Optional)</label>
+          <input id="bk-notes" type="text" value={additionalRequirements}
+            onChange={(e) => setAdditionalRequirements(e.target.value)}
+            placeholder="Flight number, child seat, AC preference, multiple stops..."
+            className={input} />
+        </div>
+      </div>
+
+      {/* ── Footer / Submit ── */}
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-[0_2px_16px_rgba(10,22,40,0.07)] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start gap-2.5">
+          <div className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
+            style={{ background: `linear-gradient(135deg, ${NAVY}15, ${BLUE_MID}20)` }}>
+            <Shield className="w-4 h-4" style={{ color: BLUE_MID }} />
+          </div>
+          <div>
+            <p className="text-xs font-bold text-slate-700">Your information is secure with us.</p>
+            <p className="text-[10px] text-slate-400 mt-0.5">We never share your details with third parties.</p>
+          </div>
+        </div>
+        <button type="submit" disabled={submitting}
+          className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-black rounded-2xl transition-all cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-60 hover:-translate-y-0.5 active:scale-[0.98] btn-amber-pill"
+          style={{ color: '#111827' }}>
+          <Send className="w-4 h-4" />
+          <span>{submitting ? 'Submitting...' : 'Submit Booking Enquiry'}</span>
+          {!submitting && <ArrowRight className="w-4 h-4" />}
         </button>
       </div>
     </form>
   );
 
-  if (compact) {
-    return formContent;
-  }
+  if (compact) return form;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-      <div className="lg:col-span-7">{formContent}</div>
-      <div className="lg:col-span-5">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div className="lg:col-span-7">{form}</div>
+      <div className="lg:col-span-5 sticky top-4">
         <RouteMapPreview
-          pickupText={pickupLocation}
-          pickupLocation={pickupCoords}
-          destinationText={destination}
-          destinationLocation={destinationCoords}
-          journeyType={journeyType}
-          selectedVehicle={selectedVehicleObj}
+          pickupText={pickupLocation} pickupLocation={pickupCoords}
+          destinationText={destination} destinationLocation={destinationCoords}
+          journeyType={journeyType} selectedVehicle={selectedVehicleObj}
           onRouteComputed={setRouteSummary}
         />
       </div>

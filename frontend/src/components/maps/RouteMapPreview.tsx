@@ -271,21 +271,39 @@ export function RouteMapPreview({
   const hasApiKey = Boolean(import.meta.env.VITE_GOOGLE_MAPS_API_KEY);
 
   return (
-    <div className="bg-[#09090B] text-white border border-[#242429] rounded-lg overflow-hidden flex flex-col h-full">
-      <div className="px-5 py-4 border-b border-[#242429] flex items-center justify-between gap-3">
-        <div>
-          <p className="text-[11px] font-semibold tracking-[0.16em] text-[#C6A15B]">
-            Live Route Intelligence
-          </p>
-          <h3 className="font-serif-display text-xl font-semibold text-white mt-0.5">
+    <div className="flex flex-col h-full overflow-hidden"
+      style={{ background: 'white', borderRadius: '20px', border: '1px solid rgba(255,255,255,0.8)', boxShadow: '0 2px 16px rgba(10,22,40,0.07)' }}>
+
+      {/* Header */}
+      <div className="relative shrink-0 overflow-hidden px-5 py-4 flex items-center justify-between gap-3"
+        style={{ background: 'linear-gradient(135deg, #0A1628 0%, #0D2347 40%, #1A3A6E 100%)', borderRadius: '20px 20px 0 0' }}>
+        {/* Gold top edge */}
+        <div className="absolute top-0 left-0 right-0 h-[2px]"
+          style={{ background: 'linear-gradient(90deg, transparent, #D4AF37 30%, #F5C842 50%, #D4AF37 70%, transparent)' }} />
+        {/* Glow */}
+        <div className="absolute -top-6 right-16 w-32 h-20 rounded-full pointer-events-none opacity-20"
+          style={{ background: 'radial-gradient(ellipse, #D4AF37, transparent 70%)' }} />
+
+        <div className="relative z-10">
+          <div className="flex items-center gap-1.5 mb-0.5">
+            <div className="flex items-end gap-0.5 h-3">
+              {[0.5, 0.75, 1, 0.75].map((h, i) => (
+                <div key={i} className="w-1 rounded-full" style={{ height: `${h * 12}px`, background: '#D4AF37', opacity: 0.8 }} />
+              ))}
+            </div>
+            <span className="text-[9px] font-black uppercase tracking-[0.2em]" style={{ color: '#D4AF37' }}>
+              Live Route Intelligence
+            </span>
+          </div>
+          <h3 className="text-base font-black text-white leading-tight">
             Chauffeur Route &amp; Fare Estimator
           </h3>
         </div>
-        <Navigation className="w-5 h-5 text-[#C6A15B] shrink-0" />
+        <Navigation className="w-5 h-5 relative z-10 shrink-0 opacity-70" style={{ color: '#D4AF37' }} />
       </div>
 
-      {/* Interactive Google Map with explicit height */}
-      <div className="relative h-[320px] lg:h-[360px] w-full bg-[#121215]">
+      {/* Map */}
+      <div className="relative w-full bg-slate-100" style={{ height: '280px' }}>
         {hasApiKey ? (
           <GoogleMap
             mapId="DEMO_MAP_ID"
@@ -299,80 +317,90 @@ export function RouteMapPreview({
             className="w-full h-full"
           >
             <RouteLayer
-              origin={originVal}
-              destination={destinationVal}
-              originKey={originKey}
-              destinationKey={destinationKey}
-              onResult={setRawRoute}
-              onLoading={setLoading}
-              onError={setRouteError}
+              origin={originVal} destination={destinationVal}
+              originKey={originKey} destinationKey={destinationKey}
+              onResult={setRawRoute} onLoading={setLoading} onError={setRouteError}
             />
           </GoogleMap>
         ) : (
-          <div className="w-full h-full flex items-center justify-center p-6 text-center text-xs text-neutral-400">
-            Google Maps API key not loaded yet. Enter pickup and destination in the form to submit your enquiry.
+          <div className="w-full h-full flex items-center justify-center p-6">
+            <div className="text-center space-y-2">
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto"
+                style={{ background: 'linear-gradient(135deg, #EEF1FA, #E8EDFF)' }}>
+                <Navigation className="w-6 h-6" style={{ color: '#1A3A6E' }} />
+              </div>
+              <p className="text-xs text-slate-500 leading-relaxed max-w-[200px]">
+                Google Maps API key not loaded. Enter locations to submit your enquiry.
+              </p>
+            </div>
           </div>
         )}
-
         {loading && (
-          <div className="absolute top-3 left-3 bg-[#09090B]/90 border border-[#C6A15B]/40 text-xs text-[#C6A15B] px-3 py-1.5 rounded-md">
-            Calculating optimal driving route...
+          <div className="absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold shadow-sm"
+            style={{ background: 'rgba(255,255,255,0.95)', color: '#1A3A6E', border: '1px solid #E2E8F0' }}>
+            <div className="w-3 h-3 rounded-full border-2 border-t-transparent animate-spin" style={{ borderColor: '#1A3A6E', borderTopColor: 'transparent' }} />
+            Calculating route...
           </div>
         )}
       </div>
 
-      {/* Live Route Telemetry Strip */}
-      <div className="p-5 flex-1 flex flex-col justify-between gap-4 bg-[#0D0D10]">
+      {/* Stats + trust */}
+      <div className="p-4 flex-1 flex flex-col justify-between gap-4 bg-white">
         {routeError ? (
-          <div className="flex items-start gap-2 text-xs text-amber-300/90">
-            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-3">
+            <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-500" />
             <span>{routeError}</span>
           </div>
         ) : billedKm !== null && durationText && indicativeFare !== null ? (
-          <div className="space-y-4">
-            <div className="grid grid-cols-3 gap-3">
-              <div className="bg-[#15151A] border border-[#242429] rounded-md p-3">
-                <div className="flex items-center gap-1.5 text-[11px] text-neutral-400">
-                  <RouteIcon className="w-3.5 h-3.5 text-[#C6A15B]" />
-                  <span>{journeyType === 'Round Trip' ? 'Total Distance' : 'Distance'}</span>
+          <div className="space-y-3">
+            <div className="grid grid-cols-3 gap-2.5">
+              {[
+                { icon: RouteIcon, label: journeyType === 'Round Trip' ? 'Total Dist.' : 'Distance', value: `${billedKm} km`, gold: false },
+                { icon: Clock, label: 'Drive Time', value: durationText, gold: false },
+                { icon: IndianRupee, label: 'Est. Fare', value: `₹${indicativeFare.toLocaleString('en-IN')}`, gold: true },
+              ].map(({ icon: Icon, label: lbl, value, gold }) => (
+                <div key={lbl} className="rounded-xl p-3 border"
+                  style={gold
+                    ? { background: 'linear-gradient(135deg, #FFFBEB, #FEF3C7)', borderColor: 'rgba(245,158,11,0.4)' }
+                    : { background: '#F8FAFC', borderColor: '#E2E8F0' }}>
+                  <div className="flex items-center gap-1 mb-1 text-[9px] font-black uppercase tracking-widest"
+                    style={{ color: gold ? '#B45309' : '#94A3B8' }}>
+                    <Icon className="w-3 h-3" />
+                    {lbl}
+                  </div>
+                  <p className="font-mono font-black tabular-nums text-sm truncate"
+                    style={{ color: gold ? '#D97706' : '#1E293B' }}>
+                    {value}
+                  </p>
                 </div>
-                <p className="font-mono text-lg font-semibold text-white mt-1 tabular-nums">
-                  {billedKm} km
-                </p>
-              </div>
-              <div className="bg-[#15151A] border border-[#242429] rounded-md p-3">
-                <div className="flex items-center gap-1.5 text-[11px] text-neutral-400">
-                  <Clock className="w-3.5 h-3.5 text-[#C6A15B]" />
-                  <span>Drive Time</span>
-                </div>
-                <p className="font-mono text-base font-semibold text-white mt-1 tabular-nums truncate">
-                  {durationText}
-                </p>
-              </div>
-              <div className="bg-[#15151A] border border-[#C6A15B]/40 rounded-md p-3">
-                <div className="flex items-center gap-1.5 text-[11px] text-[#C6A15B]">
-                  <IndianRupee className="w-3.5 h-3.5" />
-                  <span>Est. Fare</span>
-                </div>
-                <p className="font-mono text-lg font-semibold text-[#C6A15B] mt-1 tabular-nums">
-                  ₹{indicativeFare.toLocaleString('en-IN')}
-                </p>
-              </div>
+              ))}
             </div>
-            <p className="text-[11px] text-neutral-400 leading-relaxed">
-              Indicative fare based on {selectedVehicle ? `${selectedVehicle.name} (₹${ratePerKm}/km)` : `standard ₹${ratePerKm}/km tariff`}. Final quote including tolls &amp; permits is confirmed by our Admin Desk.
+            <p className="text-[10px] text-slate-400 leading-relaxed">
+              Based on {selectedVehicle ? `${selectedVehicle.name} (₹${ratePerKm}/km)` : `₹${ratePerKm}/km`}. Final fare includes tolls &amp; permits — confirmed by Admin Desk.
             </p>
           </div>
         ) : (
-          <div className="space-y-2">
-            <p className="text-sm font-medium text-neutral-200">
-              Select Pickup &amp; Destination to Preview Your Journey
-            </p>
-            <p className="text-xs text-neutral-400 leading-relaxed">
-              Live Google Maps autocomplete calculates highway distance, driving time, and an indicative chauffeur tariff automatically before you submit.
+          <div className="space-y-1.5">
+            <p className="text-sm font-black text-slate-800">Select Pickup &amp; Destination</p>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              Get estimated fare, travel time, and route details for your journey with our premium chauffeur service.
             </p>
           </div>
         )}
+
+        {/* Trust badges */}
+        <div className="grid grid-cols-3 gap-2 pt-3 border-t border-slate-100">
+          {[
+            { emoji: '🛡️', label: 'Trusted Service' },
+            { emoji: '⏱️', label: 'On-Time Travel' },
+            { emoji: '🎧', label: '24×7 Support' },
+          ].map(({ emoji, label: lbl }) => (
+            <div key={lbl} className="flex flex-col items-center gap-1.5 py-2 rounded-xl bg-slate-50 border border-slate-100">
+              <span className="text-lg">{emoji}</span>
+              <span className="text-[9px] font-black text-slate-500 uppercase tracking-wider text-center leading-tight">{lbl}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

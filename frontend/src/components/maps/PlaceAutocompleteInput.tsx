@@ -147,109 +147,67 @@ export function PlaceAutocompleteInput({
 
   return (
     <div ref={containerRef} className="relative">
-      <label
-        htmlFor={id}
-        className={`block mb-1.5 ${
-          compact
-            ? 'text-[10px] font-bold uppercase tracking-[0.12em] text-slate-400'
-            : 'text-xs font-semibold text-neutral-700'
-        }`}
-      >
+      <label htmlFor={id}
+        className="block mb-1.5 text-[10px] font-black uppercase tracking-[0.14em] text-slate-400">
         {label}
       </label>
       <div className="relative">
-        <MapPin className="w-4 h-4 text-[#8A6A2C] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-        <input
-          id={id}
-          type="text"
-          required={required}
-          autoComplete="off"
-          value={value}
+        <MapPin className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+          style={{ color: '#1A3A6E' }} />
+        <input id={id} type="text" required={required} autoComplete="off" value={value}
           onFocus={() => setFocused(true)}
-          onChange={(e) => {
-            setSuppressFetch(false);
-            onChangeText(e.target.value);
-          }}
+          onChange={(e) => { setSuppressFetch(false); onChangeText(e.target.value); }}
           placeholder={placeholder}
-          className={`w-full pl-10 pr-9 text-sm text-[#111113] placeholder:text-neutral-400 focus:outline-none transition-colors ${
-            compact
-              ? 'py-2 bg-white border border-slate-200 rounded-xl focus:border-[#8A6A2C] focus:bg-white'
-              : 'py-2.5 bg-[#FAF9F6] border border-[#DDD7CB] rounded-md focus:border-[#8A6A2C] focus:bg-white'
-          }`}
+          className={`w-full pl-10 pr-9 py-2.5 text-sm bg-white rounded-xl text-slate-800 placeholder:text-slate-400
+            border border-slate-200 shadow-[0_1px_3px_rgba(0,0,0,0.06)]
+            focus:outline-none focus:border-[#1A3A6E] focus:ring-2 focus:ring-[#1A3A6E]/10 transition-all
+            ${compact ? 'py-2' : 'py-2.5'}`}
         />
         {(isLoading || managedLoading) && (
-          <Loader2 className="w-4 h-4 text-[#8A6A2C] animate-spin absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Loader2 className="w-4 h-4 animate-spin absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
+            style={{ color: '#1A3A6E' }} />
         )}
       </div>
       {!compact && (
-        <p className="mt-1 text-[11px] text-neutral-500">
-          Select a suggestion or type the correct place name if it is not listed.
+        <p className="mt-1 text-[10px] text-slate-400">
+          Select a suggestion or type the full place name.
         </p>
       )}
 
       {showDropdown && (
-        <ul
-          role="listbox"
-          className="absolute left-0 right-0 top-full mt-1.5 z-30 bg-white border border-[#DDD7CB] rounded-md shadow-xl max-h-60 overflow-y-auto divide-y divide-[#EFECE5]"
-        >
-          {managedSuggestions.map((location, index) => (
-            <li key={`managed-${location.id || location.displayName || 'location'}-${index}`}>
-              <button
-                type="button"
-                onMouseDown={(e) => {
-                  e.preventDefault();
-                  setSuppressFetch(true);
-                  setFocused(false);
-                  onChangeText(location.displayName);
-                  onPlaceSelected({ address: location.displayName, location: null });
-                  resetSession();
-                }}
-                className="w-full text-left px-3.5 py-2.5 hover:bg-[#FAF9F6] transition-colors flex items-start gap-2.5 cursor-pointer"
-              >
-                <MapPin className="w-3.5 h-3.5 text-[#8A6A2C] shrink-0 mt-1" />
+        <ul role="listbox"
+          className="absolute left-0 right-0 top-full mt-1.5 z-30 bg-white border border-slate-200 rounded-2xl shadow-[0_8px_32px_rgba(10,22,40,0.14)] max-h-60 overflow-y-auto divide-y divide-slate-100">
+          {managedSuggestions.map((loc, i) => (
+            <li key={`m-${loc.id || loc.displayName}-${i}`}>
+              <button type="button"
+                onMouseDown={(e) => { e.preventDefault(); setSuppressFetch(true); setFocused(false); onChangeText(loc.displayName); onPlaceSelected({ address: loc.displayName, location: null }); resetSession(); }}
+                className="w-full text-left px-4 py-2.5 hover:bg-slate-50 transition-colors flex items-start gap-2.5 cursor-pointer">
+                <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: '#1A3A6E' }} />
                 <span className="min-w-0">
-                  <span className="block text-sm font-medium text-[#111113] truncate">
-                    {location.name}
-                  </span>
-                  <span className="block text-xs text-neutral-500 truncate">
-                    {location.placeType === 'Country'
-                      ? 'Country'
-                      : [location.placeType, location.stateOrRegion, location.country].filter(Boolean).join(' · ')}
+                  <span className="block text-sm font-semibold text-slate-800 truncate">{loc.name}</span>
+                  <span className="block text-xs text-slate-400 truncate">
+                    {loc.placeType === 'Country' ? 'Country' : [loc.placeType, loc.stateOrRegion, loc.country].filter(Boolean).join(' · ')}
                   </span>
                 </span>
               </button>
             </li>
           ))}
           {managedError && (
-            <li className="px-3.5 py-2.5 text-xs text-red-700" role="status">
-              Saved place suggestions are temporarily unavailable. You can still enter the place manually.
-            </li>
+            <li className="px-4 py-2.5 text-xs text-red-500" role="status">Suggestions unavailable — type manually.</li>
           )}
-          {suggestions.map((suggestion, index) => {
-            const pred = suggestion.placePrediction;
-            if (!pred) return null;
-            const mainText = pred.mainText?.text || pred.text.text;
-            const secondaryText = pred.secondaryText?.text || '';
+          {suggestions.map((s, i) => {
+            const pred = s.placePrediction; if (!pred) return null;
+            const main = pred.mainText?.text || pred.text.text;
+            const sec = pred.secondaryText?.text || '';
             return (
-              <li key={`google-${pred.placeId || pred.text.text || 'suggestion'}-${index}`}>
-                <button
-                  type="button"
-                  onMouseDown={(e) => {
-                    e.preventDefault();
-                    void handleSelectSuggestion(suggestion);
-                  }}
-                  className="w-full text-left px-3.5 py-2.5 hover:bg-[#FAF9F6] transition-colors flex items-start gap-2.5 cursor-pointer"
-                >
-                  <MapPin className="w-3.5 h-3.5 text-[#8A6A2C] shrink-0 mt-1" />
+              <li key={`g-${pred.placeId || pred.text.text}-${i}`}>
+                <button type="button"
+                  onMouseDown={(e) => { e.preventDefault(); void handleSelectSuggestion(s); }}
+                  className="w-full text-left px-4 py-2.5 hover:bg-slate-50 transition-colors flex items-start gap-2.5 cursor-pointer">
+                  <MapPin className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: '#D4AF37' }} />
                   <span className="min-w-0">
-                    <span className="block text-sm font-medium text-[#111113] truncate">
-                      {mainText}
-                    </span>
-                    {secondaryText && (
-                      <span className="block text-xs text-neutral-500 truncate">
-                        {secondaryText}
-                      </span>
-                    )}
+                    <span className="block text-sm font-semibold text-slate-800 truncate">{main}</span>
+                    {sec && <span className="block text-xs text-slate-400 truncate">{sec}</span>}
                   </span>
                 </button>
               </li>
