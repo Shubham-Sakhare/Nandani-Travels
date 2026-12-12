@@ -123,6 +123,9 @@ export function AdminFleetTab({
     fuelType: 'Diesel',
     ratePerKm: 20,
     baseFare: 3000,
+    ratePerKmAc: '' as string | number,
+    ratePerKmNonAc: '' as string | number,
+    driverBetta: '' as string | number,
     imageUrl: PRESET_IMAGES[0].url,
     features: '',
     isAvailable: true,
@@ -155,6 +158,9 @@ export function AdminFleetTab({
       fuelType: 'Diesel',
       ratePerKm: 20,
       baseFare: 3000,
+      ratePerKmAc: '',
+      ratePerKmNonAc: '',
+      driverBetta: '',
       imageUrl: PRESET_IMAGES[0].url,
       features: '',
       isAvailable: true,
@@ -250,19 +256,26 @@ export function AdminFleetTab({
     e.preventDefault();
     setError(null);
     setSaving(true);
+    // Convert empty strings to null for optional numeric fields
+    const payload = {
+      ...vehForm,
+      ratePerKmAc: vehForm.ratePerKmAc === '' ? null : Number(vehForm.ratePerKmAc),
+      ratePerKmNonAc: vehForm.ratePerKmNonAc === '' ? null : Number(vehForm.ratePerKmNonAc),
+      driverBetta: vehForm.driverBetta === '' ? null : Number(vehForm.driverBetta),
+    };
     try {
       if (editingId) {
         await apiRequest(`/api/admin/vehicles/${editingId}`, {
           method: 'PATCH',
           token: adminToken,
-          body: vehForm,
+          body: payload,
         });
         onToast?.('Vehicle updated across website & Strapi.');
       } else {
         await apiRequest('/api/admin/vehicles', {
           method: 'POST',
           token: adminToken,
-          body: vehForm,
+          body: payload,
         });
         onToast?.('New vehicle added to fleet.');
       }
@@ -306,6 +319,9 @@ export function AdminFleetTab({
       fuelType: v.fuelType,
       ratePerKm: v.ratePerKm,
       baseFare: v.baseFare,
+      ratePerKmAc: v.ratePerKmAc ?? '',
+      ratePerKmNonAc: v.ratePerKmNonAc ?? '',
+      driverBetta: v.driverBetta ?? '',
       imageUrl: v.imageUrl,
       features: v.features,
       isAvailable: v.isAvailable,
@@ -653,6 +669,43 @@ export function AdminFleetTab({
                     required
                     value={vehForm.ratePerKm}
                     onChange={(e) => setVehForm((f) => ({ ...f, ratePerKm: Number(e.target.value) }))}
+                    className="w-full px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md tabular-nums"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-semibold text-neutral-600 mb-1">Per KM Cost (AC) <span className="text-neutral-400 font-normal">(Optional)</span></label>
+                  <input
+                    type="number"
+                    min={0}
+                    step="0.01"
+                    placeholder="e.g. 18"
+                    value={vehForm.ratePerKmAc}
+                    onChange={(e) => setVehForm((f) => ({ ...f, ratePerKmAc: e.target.value }))}
+                    className="w-full px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md tabular-nums"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold text-neutral-600 mb-1">Per KM Cost (Non-AC) <span className="text-neutral-400 font-normal">(Optional)</span></label>
+                  <input
+                    type="number"
+                    min={0}
+                    step="0.01"
+                    placeholder="e.g. 14"
+                    value={vehForm.ratePerKmNonAc}
+                    onChange={(e) => setVehForm((f) => ({ ...f, ratePerKmNonAc: e.target.value }))}
+                    className="w-full px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md tabular-nums"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold text-neutral-600 mb-1">Driver Betta (INR/day) <span className="text-neutral-400 font-normal">(Optional)</span></label>
+                  <input
+                    type="number"
+                    min={0}
+                    step="0.01"
+                    placeholder="e.g. 300"
+                    value={vehForm.driverBetta}
+                    onChange={(e) => setVehForm((f) => ({ ...f, driverBetta: e.target.value }))}
                     className="w-full px-3 py-2 text-sm bg-white border border-[#DDD7CB] rounded-md tabular-nums"
                   />
                 </div>

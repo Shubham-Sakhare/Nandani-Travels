@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, MessageCircle, Phone, Search, UserPlus } from 'lucide-react';
 import type { Booking, JourneyType, Vehicle, WebsiteSettings } from '../types/index.ts';
 import { buildWhatsAppLink } from '../lib/api.ts';
 import { useAuth } from '../context/AuthContext.tsx';
 import { QuickBookingForm } from './QuickBookingForm.tsx';
+import { NTLogo } from './Navbar.tsx';
 
 export interface BookingModalPrefill {
   vehicle?: string;
@@ -27,51 +28,28 @@ interface BookingEnquiryModalProps {
 }
 
 export function BookingEnquiryModal({
-  open,
-  vehicles,
-  settings,
-  prefill,
-  onClose,
-  onBookingCreated,
-  onOpenDashboard,
-  onOpenTracker,
-  onOpenCreateAccount,
+  open, vehicles, settings, prefill,
+  onClose, onBookingCreated, onOpenDashboard, onOpenTracker, onOpenCreateAccount,
 }: BookingEnquiryModalProps) {
   const { customer } = useAuth();
   const [submittedBooking, setSubmittedBooking] = useState<Booking | null>(null);
   const [closePromptOpen, setClosePromptOpen] = useState(false);
 
-  function closeBookingModal() {
-    setClosePromptOpen(false);
-    setSubmittedBooking(null);
-    onClose();
-  }
-
+  function closeBookingModal() { setClosePromptOpen(false); setSubmittedBooking(null); onClose(); }
   function requestClose() {
-    if (submittedBooking && !customer) {
-      setClosePromptOpen(true);
-      return;
-    }
+    if (submittedBooking && !customer) { setClosePromptOpen(true); return; }
     closeBookingModal();
   }
 
   useEffect(() => {
     if (!open) return;
-    const prevOverflow = document.body.style.overflow;
+    const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (closePromptOpen) closeBookingModal();
-        else requestClose();
-      }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { if (closePromptOpen) closeBookingModal(); else requestClose(); }
     };
-    window.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-    };
+    window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
   }, [open, onClose, submittedBooking, customer, closePromptOpen]);
 
   const directWaUrl = buildWhatsAppLink(
@@ -83,153 +61,173 @@ export function BookingEnquiryModal({
     <AnimatePresence>
       {open && (
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.18 }}
-          className="fixed inset-0 z-50 bg-[#09090B]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="booking-modal-heading"
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) requestClose();
-          }}
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4"
+          style={{ background: 'rgba(5,10,25,0.82)', backdropFilter: 'blur(12px)' }}
+          role="dialog" aria-modal="true" aria-labelledby="bm-heading"
+          onMouseDown={(e) => { if (e.target === e.currentTarget) requestClose(); }}
         >
           <motion.div
-            initial={{ opacity: 0, y: 18, scale: 0.985 }}
+            initial={{ opacity: 0, y: 32, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.985 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="bg-[#F8FAFC] border border-slate-200 rounded-[24px] w-full max-w-6xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl shadow-slate-900/40"
+            exit={{ opacity: 0, y: 20, scale: 0.97 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full max-w-6xl max-h-[95vh] flex flex-col overflow-hidden"
+            style={{
+              borderRadius: '24px',
+              background: 'linear-gradient(160deg, #F8F9FF 0%, #FFFFFF 50%, #F5F7FF 100%)',
+              boxShadow: '0 40px 100px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.15)',
+            }}
           >
-            {/* Crisp Slate & Amber Modal Header */}
-            <div className="px-5 sm:px-8 py-4 sm:py-5 bg-[#0F172A] text-white border-b border-slate-800 flex items-center justify-between gap-4 shrink-0">
-              <div className="min-w-0">
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FFB703]">
-                  {settings.brandName} · Chauffeur Dispatch
-                </p>
-                <h2
-                  id="booking-modal-heading"
-                  className="text-xl sm:text-2xl font-extrabold text-white truncate mt-0.5"
-                >
-                  Book Your Ride Enquiry
-                </h2>
-              </div>
+            {/* ═══ HEADER ═══ */}
+            {/* ═══ PREMIUM HEADER ═══ */}
+            <div className="relative shrink-0 overflow-hidden" style={{ borderRadius: '24px 24px 0 0' }}>
 
-              <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-                <a
-                  href={`tel:${settings.contactPhone.replace(/\s+/g, '')}`}
-                  className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-300 hover:text-[#FFB703] transition-colors tabular-nums whitespace-nowrap"
-                >
-                  <Phone className="w-3.5 h-3.5 text-[#FFB703]" />
-                  <span>{settings.contactPhone}</span>
+              {/* ── Layered background ── */}
+              <div className="absolute inset-0" style={{ background: 'linear-gradient(120deg, #060D1C 0%, #0B1D3A 30%, #0E2550 55%, #091830 80%, #060D1C 100%)' }} />
+              {/* Diagonal blue shimmer */}
+              <div className="absolute inset-0 pointer-events-none" style={{ background: 'linear-gradient(108deg, transparent 15%, rgba(56,120,255,0.1) 45%, rgba(100,160,255,0.06) 60%, transparent 80%)' }} />
+              {/* Amber shimmer top */}
+              <div className="absolute top-0 left-0 right-0 h-[3px]" style={{ background: 'linear-gradient(90deg, transparent 0%, #EA8A00 15%, #FFC300 40%, #F5C842 50%, #FFC300 60%, #EA8A00 85%, transparent 100%)' }} />
+              {/* Bottom hairline */}
+              <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: 'linear-gradient(90deg, transparent 5%, rgba(245,158,11,0.3) 50%, transparent 95%)' }} />
+              {/* Left warm radial behind logo */}
+              <div className="absolute -left-10 top-1/2 -translate-y-1/2 w-48 h-48 rounded-full pointer-events-none" style={{ background: 'radial-gradient(ellipse, rgba(245,158,11,0.14) 0%, transparent 65%)' }} />
+              {/* Right cool radial */}
+              <div className="absolute right-0 top-0 h-full w-72 pointer-events-none" style={{ background: 'radial-gradient(ellipse at 90% 50%, rgba(59,130,246,0.11) 0%, transparent 60%)' }} />
+              {/* Fine dot grid */}
+              <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
+
+              {/* ── Content ── */}
+              <div className="relative z-10 flex items-stretch h-[72px]">
+
+                {/* LOGO ZONE */}
+                <a href="#" onClick={(e) => e.preventDefault()}
+                  className="flex items-center gap-3 px-5 shrink-0 transition-opacity hover:opacity-90"
+                  style={{ borderRight: '1px solid rgba(255,255,255,0.07)', background: 'linear-gradient(105deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%)' }}
+                  aria-label="Nandini Travel">
+                  {/* Logo with subtle glow plate */}
+                  <div className="relative">
+                    <div className="absolute inset-0 rounded-full blur-md" style={{ background: 'rgba(245,158,11,0.25)', transform: 'scale(0.85)' }} />
+                    <NTLogo size={48} />
+                  </div>
+                  <div className="hidden sm:flex flex-col leading-none gap-1">
+                    <span id="bm-heading" className="font-black text-white leading-none" style={{ fontSize: 'clamp(14px,1.8vw,18px)', letterSpacing: '-0.01em' }}>
+                      {settings.brandName}
+                    </span>
+                    <span className="text-[9.5px] font-semibold tracking-wider uppercase" style={{ color: 'rgba(245,158,11,0.65)' }}>
+                      Premium Chauffeur Service
+                    </span>
+                  </div>
                 </a>
-                <a
-                  href={directWaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 text-xs font-bold text-[#FFD166] border border-[#FFB703]/45 hover:bg-[#FFB703]/15 rounded-full transition-colors whitespace-nowrap"
-                >
-                  <MessageCircle className="w-3.5 h-3.5 text-[#FFB703]" />
-                  <span>WhatsApp Desk</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={requestClose}
-                  aria-label="Close booking enquiry popup"
-                  className="w-9 h-9 inline-flex items-center justify-center rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                >
-                  <X className="w-5 h-5" />
-                </button>
+
+                {/* BLUE ACCENT STRIPE */}
+                <div className="w-[3px] self-stretch my-3 rounded-full shrink-0" style={{ background: 'linear-gradient(to bottom, #93C5FD, #3B82F6, #1D4ED8)' }} />
+
+                {/* CENTER — title */}
+                <div className="flex-1 min-w-0 flex flex-col justify-center px-5 hidden md:flex">
+                  <div className="flex items-center gap-2">
+                    <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: '#FFC300', boxShadow: '0 0 8px rgba(255,195,0,0.9)' }} />
+                    <span className="text-[10px] font-black uppercase tracking-[0.2em]" style={{ color: 'rgba(255,195,0,0.9)' }}>
+                      Chauffeur Dispatch
+                    </span>
+                    <span className="text-white/15 select-none">|</span>
+                    <span className="text-[11px] font-semibold text-white/40 truncate">
+                      Book Your Ride Enquiry
+                    </span>
+                  </div>
+                </div>
+
+                {/* RIGHT ACTIONS — amber zone matching navbar */}
+                <div className="flex items-center gap-2.5 px-4 shrink-0 ml-auto"
+                  style={{ background: 'linear-gradient(to left, rgba(255,195,0,0.07) 0%, transparent 100%)', borderLeft: '1px solid rgba(255,255,255,0.06)' }}>
+
+                  {/* Phone pill */}
+                  <a href={`tel:${settings.contactPhone.replace(/\s+/g, '')}`}
+                    className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11.5px] font-semibold whitespace-nowrap transition-all hover:bg-white/10 active:scale-95"
+                    style={{ background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.75)', border: '1px solid rgba(255,255,255,0.1)' }}>
+                    <Phone className="w-3.5 h-3.5 shrink-0" style={{ color: '#FFC300' }} />
+                    {settings.contactPhone}
+                  </a>
+
+                  {/* WhatsApp — full amber pill */}
+                  <a href={directWaUrl} target="_blank" rel="noopener noreferrer"
+                    className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[11.5px] font-black whitespace-nowrap btn-amber-pill transition-all hover:scale-105 active:scale-95"
+                    style={{ color: '#111827' }}>
+                    <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                    WhatsApp Desk
+                  </a>
+
+                  {/* Close */}
+                  <button type="button" onClick={requestClose} aria-label="Close"
+                    className="w-9 h-9 rounded-full flex items-center justify-center cursor-pointer transition-all hover:bg-white/12 hover:scale-105 active:scale-95"
+                    style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.5)' }}>
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
 
-            {/* Scrollable Body */}
-            <div className="p-4 sm:p-6 lg:p-8 overflow-y-auto flex-1">
-              <QuickBookingForm
-                vehicles={vehicles}
-                settings={settings}
-                preselectedVehicle={prefill?.vehicle || ''}
-                initialJourneyType={prefill?.journeyType}
-                initialPickup={prefill?.pickupLocation}
-                initialDestination={prefill?.destination}
-                initialPickupDate={prefill?.pickupDate}
-                inModal
-                onBookingCreated={(booking) => {
-                  setSubmittedBooking(booking);
-                  onBookingCreated?.(booking);
-                }}
-                onBookingReset={() => setSubmittedBooking(null)}
-                onOpenDashboard={() => {
-                  closeBookingModal();
-                  onOpenDashboard?.();
-                }}
-                onOpenTracker={(bookingId) => {
-                  closeBookingModal();
-                  onOpenTracker?.(bookingId);
-                }}
-              />
+
+            {/* ══ BODY ══ */}
+            <div className="flex-1 overflow-y-auto" style={{ background: '#EEF1FA' }}>
+              <div className="p-4 sm:p-5 lg:p-6">
+                <QuickBookingForm
+                  vehicles={vehicles} settings={settings}
+                  preselectedVehicle={prefill?.vehicle || ''}
+                  initialJourneyType={prefill?.journeyType}
+                  initialPickup={prefill?.pickupLocation}
+                  initialDestination={prefill?.destination}
+                  initialPickupDate={prefill?.pickupDate}
+                  inModal
+                  onBookingCreated={(b) => { setSubmittedBooking(b); onBookingCreated?.(b); }}
+                  onBookingReset={() => setSubmittedBooking(null)}
+                  onOpenDashboard={() => { closeBookingModal(); onOpenDashboard?.(); }}
+                  onOpenTracker={(id) => { closeBookingModal(); onOpenTracker?.(id); }}
+                />
+              </div>
             </div>
           </motion.div>
         </motion.div>
       )}
+
+      {/* ══ CLOSE PROMPT ══ */}
       {open && closePromptOpen && submittedBooking && (
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#09090B]/75 p-4 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="booking-followup-title"
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+          role="dialog" aria-modal="true" aria-labelledby="followup-title"
         >
           <motion.div
-            initial={{ opacity: 0, y: 12, scale: 0.98 }}
+            initial={{ opacity: 0, y: 12, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            className="w-full max-w-md rounded-2xl border border-[#E6E2D8] bg-white p-6 shadow-2xl"
+            className="w-full max-w-md rounded-3xl bg-white p-7 shadow-2xl"
+            style={{ border: '1px solid rgba(212,175,55,0.3)', boxShadow: '0 24px 60px rgba(0,0,0,0.3)' }}
           >
-            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#FAF5E9] text-[#8A6A2C]">
-              <UserPlus className="h-5 w-5" />
+            <div className="mb-5 w-12 h-12 rounded-2xl flex items-center justify-center btn-amber-pill">
+              <UserPlus className="h-5 w-5" style={{ color: '#111827' }} />
             </div>
-            <h2 id="booking-followup-title" className="font-serif-display text-2xl font-semibold text-[#111113]">
-              Keep track of your booking
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-              Your enquiry <strong className="font-mono text-[#111113]">{submittedBooking.bookingId}</strong> is saved. Create an account or sign in with the same booking email to see full details in My Dashboard. Or track as a guest using this reference and the same email or mobile number.
+            <h2 id="followup-title" className="text-xl font-black text-slate-900">Keep track of your booking</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-500">
+              Enquiry <strong className="font-mono text-slate-800">{submittedBooking.bookingId}</strong> is saved. Sign in with the same email to track in My Dashboard, or use the reference ID as a guest.
             </p>
-            <div className="mt-6 grid gap-2 sm:grid-cols-2">
-              <button
-                type="button"
-                onClick={() => {
-                  const email = submittedBooking.customerEmail;
-                  closeBookingModal();
-                  onOpenCreateAccount?.(email);
-                }}
-                className="inline-flex items-center justify-center gap-2 rounded-md bg-[#C6A15B] px-4 py-3 text-sm font-semibold text-[#09090B] hover:bg-[#D5B26E]"
-              >
-                <UserPlus className="h-4 w-4" />
-                Create Account
+            <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
+              <button type="button"
+                onClick={() => { closeBookingModal(); onOpenCreateAccount?.(submittedBooking.customerEmail); }}
+                className="inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-black cursor-pointer transition-all hover:-translate-y-0.5 btn-amber-pill"
+                style={{ color: '#111827' }}>
+                <UserPlus className="h-4 w-4" /> Create Account
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  const bookingId = submittedBooking.bookingId;
-                  closeBookingModal();
-                  onOpenTracker?.(bookingId);
-                }}
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-[#DDD7CB] px-4 py-3 text-sm font-semibold text-[#111113] hover:border-[#111113]"
-              >
-                <Search className="h-4 w-4" />
-                Track as Guest
+              <button type="button"
+                onClick={() => { const id = submittedBooking.bookingId; closeBookingModal(); onOpenTracker?.(id); }}
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-bold text-slate-700 cursor-pointer transition-colors hover:border-slate-400"
+                style={{ borderColor: '#E2E8F0' }}>
+                <Search className="h-4 w-4" /> Track as Guest
               </button>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                closeBookingModal();
-              }}
-              className="mt-3 w-full rounded-md px-4 py-2 text-xs font-medium text-neutral-500 hover:bg-neutral-50 hover:text-neutral-800"
-            >
+            <button type="button" onClick={closeBookingModal}
+              className="mt-3 w-full rounded-xl px-4 py-2 text-xs font-medium text-slate-400 hover:text-slate-600 cursor-pointer transition-colors">
               Close for now
             </button>
           </motion.div>

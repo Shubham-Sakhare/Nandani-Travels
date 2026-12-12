@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   X, AlertCircle, CheckCircle2, Eye, EyeOff,
@@ -23,15 +23,15 @@ type AuthTab = 'login' | 'register' | 'forgot' | 'reset' | 'otp-send' | 'otp-ver
 
 // Brand colors: gold=#F59E0B, dark=#0F172A, teal=#073B4C
 const inputCls =
-  'w-full pl-10 pr-4 py-3 text-sm bg-[#F8FAFC] border border-slate-200 rounded-xl ' +
-  'focus:outline-none focus:bg-white focus:border-[#F59E0B] focus:ring-2 focus:ring-[#F59E0B]/20 ' +
-  'transition-all placeholder:text-slate-400 text-slate-800';
+  'w-full pl-10 pr-4 py-3.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-2xl ' +
+  'focus:outline-none focus:bg-white focus:border-[#F59E0B] focus:ring-2 focus:ring-[#F59E0B]/25 ' +
+  'transition-all placeholder:text-slate-400 text-slate-800 shadow-sm';
 
 const btnPrimary =
-  'w-full py-3 px-4 rounded-xl font-bold text-sm transition-all cursor-pointer disabled:opacity-50 ' +
-  'flex items-center justify-center gap-2 ' +
+  'w-full py-3.5 px-4 rounded-2xl font-extrabold text-sm transition-all cursor-pointer disabled:opacity-50 ' +
+  'flex items-center justify-center gap-2.5 ' +
   'bg-gradient-to-r from-[#F59E0B] via-[#FBBF24] to-[#F59E0B] hover:from-[#D97706] hover:via-[#F59E0B] hover:to-[#D97706] ' +
-  'text-[#0F172A] shadow-lg shadow-amber-200/50 active:scale-[0.98]';
+  'text-[#0F172A] shadow-xl shadow-amber-300/40 active:scale-[0.97] hover:shadow-amber-300/60 hover:-translate-y-0.5';
 
 function FieldIcon({ icon: Icon }: { icon: React.ElementType }) {
   return <Icon className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />;
@@ -263,19 +263,62 @@ export function CustomerAuthModal({
             ══════════════════════════════════ */}
             <div className="flex-1 bg-white flex flex-col overflow-hidden min-w-0">
 
-              {/* Mobile top brand bar */}
-              <div className="lg:hidden flex items-center gap-2.5 px-5 pt-5 pb-3 border-b border-slate-100">
-                <div className="w-8 h-8 bg-gradient-to-br from-[#F59E0B] to-[#D97706] rounded-xl flex items-center justify-center">
-                  <Car className="w-4 h-4 text-white" />
+              {/* Mobile top brand bar — premium redesign */}
+              <div className="lg:hidden relative overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A] via-[#073B4C] to-[#0A4D5E]" />
+                <div className="absolute -top-6 -right-6 w-32 h-32 bg-[#F59E0B]/20 rounded-full blur-2xl" />
+                <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-[#F59E0B]/10 rounded-full blur-xl" />
+                <div className="absolute inset-0 opacity-[0.05]"
+                  style={{ backgroundImage: 'linear-gradient(#ffffff 1px,transparent 1px),linear-gradient(90deg,#ffffff 1px,transparent 1px)', backgroundSize: '20px 20px' }} />
+                <div className="relative z-10 px-5 pt-4 pb-5">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-9 h-9 bg-gradient-to-br from-[#F59E0B] to-[#D97706] rounded-xl flex items-center justify-center shadow-lg shadow-amber-500/30">
+                        <Car className="w-4 h-4 text-white" />
+                      </div>
+                      <div>
+                        <div className="text-white font-extrabold text-xs tracking-widest">NANDINI TRAVEL</div>
+                        <div className="text-white/50 text-[9px] tracking-wide">Premium Chauffeur Service</div>
+                      </div>
+                    </div>
+                    <button onClick={onClose} aria-label="Close"
+                      className="p-1.5 text-white/50 hover:text-white hover:bg-white/10 rounded-lg cursor-pointer transition-colors">
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <div>
+                    <h3 className="text-white text-lg font-extrabold tracking-tight leading-tight">
+                      {tab === 'login' && <><span>Welcome </span><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F59E0B] to-[#FCD34D]">Back!</span></>}
+                      {tab === 'register' && <><span>Create Your </span><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F59E0B] to-[#FCD34D]">Account</span></>}
+                      {tab === 'forgot' && 'Reset Password'}
+                      {tab === 'reset' && 'Set New Password'}
+                      {tab === 'otp-send' && 'Login with OTP'}
+                      {tab === 'otp-verify' && 'Verify Code'}
+                    </h3>
+                    <p className="text-white/50 text-[11px] mt-0.5">
+                      {tab === 'login' && 'Your bookings await — sign in to continue'}
+                      {tab === 'register' && 'Join thousands of happy travellers'}
+                      {tab === 'forgot' && "We'll send a reset code to your email"}
+                      {tab === 'reset' && 'Enter the code sent to your email'}
+                      {tab === 'otp-send' && "We'll send a 6-digit code to your email"}
+                      {tab === 'otp-verify' && `Code sent to ${otpEmail}`}
+                    </p>
+                  </div>
+                  {isLoginOrReg && (
+                    <div className="flex gap-2 mt-3 flex-wrap">
+                      {[
+                        { icon: ShieldCheck, label: 'Safe & Verified' },
+                        { icon: Star, label: '5★ Rated' },
+                        { icon: Headphones, label: '24/7 Support' },
+                      ].map(({ icon: Icon, label }) => (
+                        <div key={label} className="flex items-center gap-1 bg-white/10 border border-white/15 rounded-full px-2.5 py-1">
+                          <Icon className="w-2.5 h-2.5 text-[#F59E0B]" />
+                          <span className="text-white/80 text-[9px] font-semibold">{label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
-                <div>
-                  <div className="text-slate-900 font-extrabold text-xs tracking-wider">NANDINI TRAVEL</div>
-                  <div className="text-slate-400 text-[9px]">Premium Chauffeur Service</div>
-                </div>
-                <button onClick={onClose} aria-label="Close"
-                  className="ml-auto p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg cursor-pointer">
-                  <X className="w-4 h-4" />
-                </button>
               </div>
 
               {/* Form header (desktop) */}
@@ -304,24 +347,10 @@ export function CustomerAuthModal({
                 </button>
               </div>
 
-              {/* Mobile form header */}
-              <div className="lg:hidden px-5 pt-4 pb-2">
-                <h3 className="text-base font-extrabold text-slate-900">
-                  {tab === 'login' && 'Sign In'}
-                  {tab === 'register' && 'Create Account'}
-                  {tab === 'forgot' && 'Reset Password'}
-                  {tab === 'reset' && 'Set New Password'}
-                  {tab === 'otp-send' && 'Login with OTP'}
-                  {tab === 'otp-verify' && 'Verify Code'}
-                </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  {tab === 'login' && 'Welcome back to Nandini Travel'}
-                  {tab === 'otp-verify' && `Code sent to ${otpEmail}`}
-                </p>
-              </div>
+
 
               {/* Scrollable form body */}
-              <div className="flex-1 overflow-y-auto px-5 lg:px-7 pb-6 space-y-4">
+              <div className="flex-1 overflow-y-auto px-5 lg:px-7 pt-5 pb-6 space-y-4">
 
                 {/* Tab switcher */}
                 {isLoginOrReg && (
@@ -388,7 +417,7 @@ export function CustomerAuthModal({
 
                     {/* Primary CTA */}
                     <button type="submit" disabled={loading} className={btnPrimary}>
-                      {loading ? <Spinner /> : <><span>Sign In</span><ArrowRight className="w-4 h-4" /></>}
+                      {loading ? <Spinner /> : <><span className="text-lg">🚗</span><span>Sign In</span><ArrowRight className="w-4 h-4" /></>}
                     </button>
 
                     {/* Divider */}

@@ -48,6 +48,9 @@ export interface Vehicle {
   fuelType: string;
   ratePerKm: number;
   baseFare: number;
+  ratePerKmAc: number | null;
+  ratePerKmNonAc: number | null;
+  driverBetta: number | null;
   imageUrl: string;
   features: string;
   isAvailable: boolean;

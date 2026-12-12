@@ -245,6 +245,9 @@ export function initializeDatabase() {
   ensureColumn('bookings', 'reminders_stopped', 'INTEGER NOT NULL DEFAULT 0');
   ensureColumn('bookings', 'reminders_stopped_at', 'TEXT');
   ensureColumn('vehicles', 'strapi_document_id', 'TEXT');
+  ensureColumn('vehicles', 'rate_per_km_ac', 'REAL');
+  ensureColumn('vehicles', 'rate_per_km_non_ac', 'REAL');
+  ensureColumn('vehicles', 'driver_betta', 'REAL');
   ensureColumn('vehicle_categories', 'strapi_document_id', 'TEXT');
   ensureColumn('drivers', 'strapi_document_id', 'TEXT');
   ensureColumn('testimonials', 'strapi_document_id', 'TEXT');

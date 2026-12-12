@@ -230,11 +230,20 @@ export function FleetSection({
                       { label: 'Passengers', value: `${vehicle.seatingCapacity} Seats`, icon: Users },
                       { label: 'Luggage', value: `${vehicle.luggageCapacity} Bags`, icon: Briefcase },
                       { label: 'Rate', value: `₹${vehicle.ratePerKm}/km`, icon: Tag },
+                      ...(vehicle.ratePerKmAc != null
+                        ? [{ label: 'AC Rate', value: `₹${vehicle.ratePerKmAc}/km`, icon: Tag }]
+                        : []),
+                      ...(vehicle.ratePerKmNonAc != null
+                        ? [{ label: 'Non-AC', value: `₹${vehicle.ratePerKmNonAc}/km`, icon: Tag }]
+                        : []),
+                      ...(vehicle.driverBetta != null
+                        ? [{ label: 'Driver Betta', value: `₹${vehicle.driverBetta}/day`, icon: Tag }]
+                        : []),
                     ].map((spec) => {
                       const Icon = spec.icon;
                       return (
                         <div key={spec.label} className="flex min-w-0 items-center gap-2 rounded-xl bg-slate-50 px-2.5 py-2">
-                          <Icon className={`h-4 w-4 shrink-0 ${spec.label === 'Rate' ? 'text-[#D97706]' : 'text-slate-500'}`} />
+                          <Icon className={`h-4 w-4 shrink-0 ${spec.label === 'Rate' || spec.label === 'AC Rate' || spec.label === 'Non-AC' || spec.label === 'Driver Betta' ? 'text-[#D97706]' : 'text-slate-500'}`} />
                           <span className="min-w-0">
                             <span className="block text-[9px] font-semibold uppercase tracking-wide text-slate-400">
                               {spec.label}
@@ -361,6 +370,21 @@ export function FleetSection({
                     <p className="text-xs font-mono font-semibold text-[#D97706] tabular-nums">
                       ₹{previewVehicle.ratePerKm}/km outstation reference
                     </p>
+                    {previewVehicle.ratePerKmAc != null && (
+                      <p className="text-xs font-mono font-semibold text-[#D97706] tabular-nums">
+                        ₹{previewVehicle.ratePerKmAc}/km (AC)
+                      </p>
+                    )}
+                    {previewVehicle.ratePerKmNonAc != null && (
+                      <p className="text-xs font-mono font-semibold text-slate-500 tabular-nums">
+                        ₹{previewVehicle.ratePerKmNonAc}/km (Non-AC)
+                      </p>
+                    )}
+                    {previewVehicle.driverBetta != null && (
+                      <p className="text-xs font-mono font-semibold text-slate-500 tabular-nums">
+                        Driver Betta: ₹{previewVehicle.driverBetta}/day
+                      </p>
+                    )}
                   </div>
                 </div>
 
