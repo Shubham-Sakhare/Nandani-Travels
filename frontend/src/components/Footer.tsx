@@ -108,6 +108,26 @@ export function Footer({
             </a>
           </div>
         </div>
+
+        {/* Bottom bar: website link + VTechEasy credit */}
+        <div className="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <a
+            href="https://nandani-travels.onrender.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs text-slate-400 hover:text-[#D97706] transition-colors"
+          >
+            🌐 nandinitravels.com
+          </a>
+          <a
+            href="https://vtecheasy.great-site.net/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs text-slate-400 hover:text-[#111827] transition-colors"
+          >
+            Developed by <span className="font-bold text-[#D97706]">VTechEasy</span>
+          </a>
+        </div>
       </div>
     </footer>
   );

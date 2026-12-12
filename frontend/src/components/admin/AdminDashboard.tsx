@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+﻿import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   ClipboardList,
@@ -55,6 +55,7 @@ import { AdminLocationsTab } from './AdminLocationsTab.tsx';
 import { AdminRemindersTab } from './AdminRemindersTab.tsx';
 import { AdminSettingsTab } from './AdminSettingsTab.tsx';
 import { AdminStrapiSyncTab } from './AdminStrapiSyncTab.tsx';
+import { NTLogo } from '../Navbar.tsx';
 
 interface AdminDashboardProps {
   categories: VehicleCategory[];
@@ -474,19 +475,16 @@ export function AdminDashboard({
   const sidebarContent = (
     <div className="flex flex-col justify-between h-full">
       <div className="overflow-y-auto obsidian-scroll">
-        <div className="px-5 py-5 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div className="px-4 py-4 border-b border-slate-800 flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
-            <span
-              aria-hidden="true"
-              className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#FFC300] to-[#F48C06] flex items-center justify-center text-xs font-extrabold tracking-wider text-white shrink-0 shadow-sm"
-            >
-              NT
-            </span>
+            <div className="shrink-0 w-9 h-9 flex items-center justify-center">
+              <NTLogo size={36} />
+            </div>
             <div className="min-w-0">
-              <p className="text-base font-extrabold tracking-tight text-white truncate">
+              <p className="text-sm font-extrabold tracking-tight text-white truncate">
                 {settings.brandName}
               </p>
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#FFB703]">
+              <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#FFB703]">
                 Dispatch Console
               </p>
             </div>
@@ -619,29 +617,56 @@ export function AdminDashboard({
 
       {/* Main Admin Workspace */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Sticky SaaS Top Header */}
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 px-4 sm:px-6 lg:px-10 py-4 flex items-center justify-between gap-4">
+        {/* Premium Top Header */}
+        <header className="sticky top-0 z-30 border-b border-slate-200/80 px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3"
+          style={{ background: 'rgba(255,255,255,0.97)', backdropFilter: 'blur(12px)' }}>
           <div className="flex items-center gap-3 min-w-0">
+            {/* Mobile menu trigger */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 -ml-1 text-[#111827] hover:bg-slate-100 rounded-lg border border-slate-200 cursor-pointer"
+              className="lg:hidden w-9 h-9 flex items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 border border-slate-200 cursor-pointer transition-colors"
               aria-label="Open navigation menu"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4.5 h-4.5" style={{ width: 18, height: 18 }} />
             </button>
-            <div className="min-w-0">
-              <p className="text-[11px] font-semibold text-slate-400 truncate">
+
+            {/* Mobile logo */}
+            <div className="lg:hidden shrink-0">
+              <NTLogo size={32} />
+            </div>
+
+            <div className="min-w-0 hidden sm:block">
+              <p className="text-[10px] font-semibold text-slate-400 truncate">
                 {settings.brandName} <span className="mx-1 text-slate-300">/</span> Admin Console
-                <span className="hidden sm:inline text-slate-400"> · {formattedToday}</span>
+                <span className="hidden md:inline"> · {formattedToday}</span>
               </p>
-              <h1 className="text-xl sm:text-2xl font-extrabold text-[#111827] truncate leading-tight">
+              <h1 className="text-lg sm:text-xl font-extrabold text-[#111827] truncate leading-tight">
                 {currentNav?.label}
               </h1>
             </div>
+            {/* Mobile page title */}
+            <h1 className="sm:hidden text-base font-extrabold text-[#111827] truncate">{currentNav?.label}</h1>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
+            {/* 🔔 Notification Bell — new enquiries */}
+            <button
+              type="button"
+              onClick={() => setActiveTab('bookings')}
+              aria-label={`${stats.pendingEnquiries} new enquiries`}
+              className="relative w-9 h-9 flex items-center justify-center rounded-xl text-slate-600 hover:bg-amber-50 hover:text-[#D97706] border border-slate-200 hover:border-amber-300 cursor-pointer transition-all"
+            >
+              <Bell className="w-4 h-4" />
+              {stats.pendingEnquiries > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] rounded-full flex items-center justify-center text-[10px] font-black text-white px-1"
+                  style={{ background: 'linear-gradient(135deg, #FFC300, #EA8A00)', boxShadow: '0 2px 6px rgba(245,158,11,0.5)' }}>
+                  {stats.pendingEnquiries > 99 ? '99+' : stats.pendingEnquiries}
+                </span>
+              )}
+            </button>
+
+            {/* Sync */}
             <button
               type="button"
               onClick={async () => {
@@ -649,23 +674,26 @@ export function AdminDashboard({
                 showToast('Live dispatch data refreshed.');
               }}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-bold text-slate-700 bg-white border border-slate-200 hover:border-slate-400 rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-60"
+              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 text-xs font-bold text-slate-700 bg-white border border-slate-200 hover:border-slate-400 rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-60"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-              <span className="hidden sm:inline">Sync Live</span>
+              <span className="hidden md:inline">Sync Live</span>
             </button>
+
+            {/* New Booking */}
             <button
               type="button"
               onClick={() => setNewBookingOpen(true)}
-              className="btn-amber-pill inline-flex items-center gap-1.5 h-9 px-4 sm:px-5 text-xs font-bold rounded-full cursor-pointer whitespace-nowrap shrink-0"
+              className="btn-amber-pill inline-flex items-center gap-1.5 h-9 px-3 sm:px-5 text-xs font-bold rounded-full cursor-pointer whitespace-nowrap shrink-0"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>New Booking</span>
+              <span className="hidden xs:inline">New Booking</span>
+              <span className="xs:hidden">New</span>
             </button>
           </div>
         </header>
 
-        <main className="p-4 sm:p-6 lg:p-10 max-w-7xl w-full space-y-6">
+        <main className="p-4 sm:p-5 lg:p-8 max-w-7xl w-full space-y-5">
           {/* BOOKINGS & STATS TAB */}
           {activeTab === 'bookings' && (
             <>
@@ -740,7 +768,7 @@ export function AdminDashboard({
               )}
 
               {/* Clickable KPI Strip */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-9 gap-px bg-[#E6E2D8] border border-[#E6E2D8] rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(9,9,11,0.04)]">
+              <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-px bg-slate-200 border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
                 {[
                   {
                     label: 'Total Enquiries',
@@ -820,15 +848,15 @@ export function AdminDashboard({
                     key={kpi.label}
                     type="button"
                     onClick={kpi.onClick}
-                    className={`bg-white hover:bg-[#FAF9F6] p-4 text-left transition-colors cursor-pointer relative ${
-                      kpi.active ? 'bg-[#FAF9F6]' : ''
+                    className={`bg-white hover:bg-amber-50/40 p-3 sm:p-4 text-left transition-all cursor-pointer relative ${
+                      kpi.active ? 'bg-amber-50/50' : ''
                     }`}
                   >
-                    {kpi.active && <span className="absolute inset-x-0 top-0 h-0.5 bg-[#C6A15B]" />}
-                    <p className="text-[11px] font-medium text-neutral-500 truncate">{kpi.label}</p>
+                    {kpi.active && <span className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#FFC300] to-[#F59E0B]" />}
+                    <p className="text-[9px] sm:text-[10px] font-black text-slate-400 truncate uppercase tracking-wide leading-tight">{kpi.label}</p>
                     <p
-                      className={`font-mono text-2xl font-semibold mt-1 tabular-nums ${
-                        kpi.accent ? 'text-[#8A6A2C]' : 'text-[#111113]'
+                      className={`font-mono text-lg sm:text-2xl font-black mt-1 tabular-nums leading-none ${
+                        kpi.accent ? 'text-[#D97706]' : 'text-[#111113]'
                       }`}
                     >
                       {kpi.val}

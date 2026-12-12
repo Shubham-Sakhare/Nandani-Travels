@@ -594,15 +594,45 @@ export async function notifyBookingCreated(booking: {
     : '';
 
   const customerAutoReplyMsg = [
-    `Namaste ${booking.customerName}, thank you for choosing ${brand}!`,
-    `Your booking enquiry ${booking.bookingId} has been received.`,
-    receivedAt ? `Booking placed: ${receivedAt}` : '',
-    `Route: ${booking.pickupLocation} to ${booking.destination}${distPart}`,
-    `Pickup: ${booking.pickupDate} at ${booking.pickupTime} | Vehicle: ${booking.vehiclePreference}${farePart}`,
-    `Our dispatch team is reviewing chauffeur availability and will confirm shortly. Need quick help? Call or WhatsApp us at ${contactPhone}.`,
-  ].join('\n');
+    `🙏 Namaste ${booking.customerName}!`,
+    ``,
+    `Thank you for choosing *${brand}* – Premium Chauffeur Service.`,
+    ``,
+    `✅ *Booking Enquiry Received*`,
+    `📋 Reference: *${booking.bookingId}*`,
+    receivedAt ? `🕐 Placed: ${receivedAt}` : '',
+    ``,
+    `📍 *Route:* ${booking.pickupLocation} → ${booking.destination}${distPart}`,
+    `📅 *Pickup:* ${booking.pickupDate} at ${booking.pickupTime}`,
+    `🚗 *Vehicle:* ${booking.vehiclePreference}${farePart}`,
+    ``,
+    `Our dispatch team is reviewing availability and will confirm your booking shortly.`,
+    ``,
+    `📞 *Need help?* Call or WhatsApp us:`,
+    `${contactPhone}`,
+    ``,
+    `🌐 Track your booking at: https://nandani-travels.onrender.com/`,
+    ``,
+    `– ${brand} Dispatch Team`,
+  ].filter(s => s !== null).join('\n');
 
-  const adminMsg = `NEW BOOKING ${booking.bookingId}${receivedAt ? ` | Received: ${receivedAt}` : ''} | ${booking.customerName} (${booking.customerPhone}) | ${booking.pickupLocation} -> ${booking.destination}${distPart} | ${booking.pickupDate} ${booking.pickupTime} | ${booking.vehiclePreference}${farePart}. Open Admin Panel to Accept/Reject.`;
+  const adminMsg = [
+    `🔔 *NEW BOOKING ENQUIRY – ${brand}*`,
+    ``,
+    `📋 Ref: *${booking.bookingId}*${receivedAt ? ` | 🕐 ${receivedAt}` : ''}`,
+    ``,
+    `👤 *Customer:* ${booking.customerName}`,
+    `📱 *Phone:* ${booking.customerPhone}`,
+    ``,
+    `📍 *Route:* ${booking.pickupLocation} → ${booking.destination}${distPart}`,
+    `📅 *Pickup:* ${booking.pickupDate} at ${booking.pickupTime}`,
+    `🚗 *Vehicle:* ${booking.vehiclePreference}${farePart}`,
+    ``,
+    `👉 Open Admin Panel to Accept/Reject:`,
+    `https://nandani-travels.onrender.com/admin`,
+    ``,
+    `📞 Admin: ${contactPhone}`,
+  ].join('\n');
 
   const adminPhone = settings?.admin_notification_phone || contactPhone;
   const adminWhatsAppTarget =
